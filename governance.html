@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Governance — United Community Support Initiative (UCSI)</title>
+    <meta
+      name="description"
+      content="Explore the governance structure of United Community Support Initiative (UCSI) across its three arms: Board of Trustees, Advisory Board, and Management Team."
+    />
+    <meta property="og:title" content="Governance — United Community Support Initiative (UCSI)" />
+    <meta
+      property="og:description"
+      content="Board of Trustees, Advisory Board, and Management Team guiding UCSI's community development and humanitarian work across Nigeria."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Google Fonts: Plus Jakarta Sans & DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5.3.3 & Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+
+    <style>
+      :root {
+        --ucsi-navy: #1E293B;
+        --ucsi-navy-dark: #0F172A;
+        --ucsi-blue: #1D4ED8;
+        --ucsi-forest: #166534;
+        --ucsi-green: #20754b;
+        --ucsi-green-bright: #258052;
+        --ucsi-ivory: #F8FAFC;
+        --ucsi-beige: #F1F5F9;
+        --ucsi-charcoal: #1E293B;
+        --ucsi-muted: #64748B;
+        --ucsi-white: #FFFFFF;
+        --ucsi-hairline: #E2E8F0;
+        --ucsi-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.05);
+        --ucsi-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.08);
+        --ucsi-radius: 8px;
+        --ucsi-font-sans: "Plus Jakarta Sans", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        --ucsi-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 96px;
+        overflow-x: clip;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--ucsi-font-sans);
+        font-size: 1rem;
+        line-height: 1.7;
+        color: var(--ucsi-charcoal);
+        background-color: var(--ucsi-white);
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      img {
+        max-width: 100%;
+      }
+
+      h1, h2, h3, h4, h5, .font-heading {
+        font-family: var(--ucsi-font-sans);
+        color: var(--ucsi-charcoal);
+        letter-spacing: -0.02em;
+        font-weight: 700;
+      }
+
+      a {
+        color: var(--ucsi-blue);
+        transition: color 0.18s var(--ucsi-ease);
+        text-decoration: none;
+      }
+
+      a:hover {
+        color: var(--ucsi-navy);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--ucsi-blue);
+        outline-offset: 2px;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        z-index: 9999;
+        padding: 0.75rem 1.25rem;
+        background: var(--ucsi-navy);
+        color: var(--ucsi-white);
+        font-weight: 600;
+      }
+
+      .skip-link:focus {
+        left: 1rem;
+        top: 1rem;
+      }
+
+      /* -----------------------------------------------------------
+         STICKY TOP NAVIGATION BAR (Matches index.html)
+      ----------------------------------------------------------- */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 1030;
+        background-color: var(--ucsi-navy-dark);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .navbar-ucsi {
+        min-height: 84px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+
+      .brand-lockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.85rem;
+        text-decoration: none;
+        flex-shrink: 0;
+      }
+
+      .brand-logo-img {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+        background: white;
+        border-radius: 50%;
+        padding: 3px;
+      }
+
+      .brand-text-col {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.15;
+      }
+
+      .brand-title-text {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+      }
+
+      .brand-sub-text {
+        font-size: 0.625rem;
+        font-weight: 600;
+        color: #94A3B8;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+        text-transform: uppercase;
+      }
+
+      .desktop-nav {
+        display: none;
+        align-items: center;
+        gap: 1.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      @media (min-width: 992px) {
+        .desktop-nav {
+          display: flex;
+        }
+      }
+
+      .nav-item-ucsi {
+        position: relative;
+      }
+
+      .nav-link-ucsi {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.5rem 0;
+        font-size: 0.925rem;
+        font-weight: 600;
+        color: #E2E8F0;
+        text-decoration: none;
+        white-space: nowrap;
+        background: transparent;
+        border: 0;
+      }
+
+      .nav-link-ucsi:hover,
+      .nav-link-ucsi:focus-visible,
+      .nav-link-ucsi.is-active {
+        color: #FFFFFF;
+      }
+
+      .nav-dropdown-panel {
+        position: absolute;
+        top: calc(100% + 0.4rem);
+        left: 0;
+        min-width: 245px;
+        background-color: var(--ucsi-white);
+        border: 1px solid var(--ucsi-hairline);
+        border-radius: var(--ucsi-radius);
+        box-shadow: var(--ucsi-shadow-md);
+        padding: 0.45rem 0;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(6px);
+        transition: opacity 0.18s var(--ucsi-ease), transform 0.18s var(--ucsi-ease), visibility 0.18s;
+        z-index: 1050;
+      }
+
+      .nav-item-ucsi.has-dropdown::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        height: 12px;
+      }
+
+      @media (min-width: 992px) {
+        .nav-item-ucsi.has-dropdown:hover .nav-dropdown-panel,
+        .nav-item-ucsi.has-dropdown:focus-within .nav-dropdown-panel,
+        .nav-item-ucsi.has-dropdown.is-open .nav-dropdown-panel {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+        }
+      }
+
+      .nav-dropdown-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 0.55rem 1.15rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--ucsi-charcoal);
+        text-decoration: none;
+        background: transparent;
+        border: 0;
+        text-align: left;
+      }
+
+      .nav-dropdown-item:hover,
+      .nav-dropdown-item:focus-visible,
+      .nav-dropdown-item.is-current {
+        background-color: #F8FAFC;
+        color: var(--ucsi-blue);
+      }
+
+      .nav-dropdown-group-label {
+        padding: 0.35rem 1.15rem 0.15rem;
+        font-size: 0.6875rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #64748B;
+      }
+
+      .nav-dropdown-subitem {
+        padding-left: 1.85rem;
+        font-size: 0.825rem;
+        font-weight: 500;
+        color: #475569;
+      }
+
+      .nav-dropdown-divider {
+        margin: 0.35rem 0;
+        border-top: 1px solid var(--ucsi-hairline);
+      }
+
+      .nav-cta-group {
+        display: none;
+        align-items: center;
+        gap: 0.75rem;
+        flex-shrink: 0;
+      }
+
+      @media (min-width: 992px) {
+        .nav-cta-group {
+          display: flex;
+        }
+      }
+
+      .btn-nav-member {
+        background-color: transparent;
+        color: #FFFFFF;
+        border: 1.5px solid rgba(255, 255, 255, 0.4);
+        border-radius: var(--ucsi-radius);
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: background-color 0.18s, border-color 0.18s;
+      }
+
+      .btn-nav-member:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-color: #FFFFFF;
+        color: #FFFFFF;
+      }
+
+      .btn-nav-donate {
+        background-color: var(--ucsi-blue);
+        color: #FFFFFF;
+        border: 1.5px solid var(--ucsi-blue);
+        border-radius: var(--ucsi-radius);
+        padding: 0.5rem 1.15rem;
+        font-size: 0.875rem;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: background-color 0.18s;
+      }
+
+      .btn-nav-donate:hover {
+        background-color: #1E40AF;
+        color: #FFFFFF;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: var(--ucsi-radius);
+        background-color: transparent;
+        color: #FFFFFF;
+      }
+
+      @media (min-width: 992px) {
+        .mobile-menu-btn {
+          display: none;
+        }
+      }
+
+      .offcanvas-ucsi {
+        background-color: var(--ucsi-white);
+        max-width: 340px;
+      }
+
+      .mobile-nav-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .mobile-nav-item {
+        border-bottom: 1px solid var(--ucsi-hairline);
+      }
+
+      .mobile-nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 50px;
+        padding: 0.75rem 0.25rem;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--ucsi-charcoal);
+        text-decoration: none;
+        background: transparent;
+        border: 0;
+        text-align: left;
+      }
+
+      .mobile-submenu {
+        display: none;
+        padding: 0 0 0.75rem 0.75rem;
+      }
+
+      .mobile-submenu.is-open {
+        display: block;
+      }
+
+      .mobile-submenu a {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 0.45rem 0.5rem;
+        font-size: 0.9375rem;
+        color: var(--ucsi-muted);
+        text-decoration: none;
+      }
+
+      .mobile-submenu a.nav-dropdown-subitem {
+        padding-left: 1.35rem;
+        font-size: 0.875rem;
+      }
+
+      /* -----------------------------------------------------------
+         GOVERNANCE PAGE LAYOUT (Matches UCSI Editorial Structure)
+      ----------------------------------------------------------- */
+      .gov-hero-band {
+        position: relative;
+        padding: 48px 0 40px;
+        background: #f7f9f7;
+        border-bottom: 1px solid #e6ece7;
+        overflow: hidden;
+      }
+
+      .gov-breadcrumb {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: #6b7b70;
+        margin-bottom: 0.9rem;
+      }
+
+      .gov-breadcrumb a {
+        color: #20754b;
+      }
+
+      .gov-breadcrumb a:hover {
+        text-decoration: underline;
+      }
+
+      .gov-page-title {
+        margin: 0;
+        color: #142c21;
+        font-size: clamp(30px, 3.8vw, 46px);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -1.4px;
+      }
+
+      .gov-page-title span {
+        color: #278052;
+      }
+
+      /* Tabs Toolbar (Matches .governance-tabs in index.html) */
+      .gov-tabs-wrap {
+        background: #fff;
+        border-bottom: 1px solid #e9eee9;
+        padding: 24px 0;
+      }
+
+      .governance-tabs {
+        display: flex;
+        align-items: stretch;
+        gap: 7px;
+        padding: 7px;
+        border: 1px solid #e7eee8;
+        border-radius: 7px;
+        background: #f8faf8;
+      }
+
+      .governance-tab {
+        position: relative;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 12px;
+        border: 0;
+        border-radius: 5px;
+        background: transparent;
+        color: #758279;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all .25s ease;
+      }
+
+      .governance-tab i {
+        font-size: 16px;
+      }
+
+      .governance-tab:hover {
+        background: #edf5ef;
+        color: #20754b;
+      }
+
+      .governance-tab.is-active {
+        background: #20754b;
+        color: #fff;
+        box-shadow: 0 5px 14px rgba(32, 117, 75, .15);
+      }
+
+      /* Arm Sections */
+      .gov-arms-container {
+        padding: 56px 0 84px;
+        background: #fff;
+      }
+
+      .gov-arm-section {
+        scroll-margin-top: 104px;
+        padding-bottom: 56px;
+        margin-bottom: 56px;
+        border-bottom: 1px solid #e9eee9;
+        animation: governanceFade .35s ease both;
+      }
+
+      .gov-arm-section:last-of-type {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .gov-arm-section.is-hidden {
+        display: none;
+      }
+
+      @keyframes governanceFade {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .governance-heading {
+        margin-bottom: 28px;
+      }
+
+      .governance-heading h2 {
+        margin: 0;
+        color: #193a29;
+        font-size: clamp(24px, 2.8vw, 32px);
+        font-weight: 800;
+        letter-spacing: -.6px;
+      }
+
+      /* Cards Grid (Strictly People & Position) */
+      .gov-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .gov-member-card {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        border: 1px solid #e8eee9;
+        border-radius: 7px;
+        background: #fff;
+        overflow: hidden;
+        transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+      }
+
+      .gov-member-card:hover {
+        transform: translateY(-4px);
+        border-color: #c7dfce;
+        box-shadow: 0 14px 32px rgba(23, 69, 42, .08);
+      }
+
+      .gov-person-photo {
+        width: 100%;
+        height: 260px;
+        background: #f3f8f4;
+        border-bottom: 1px solid #e8eee9;
+        display: grid;
+        place-items: center;
+        color: #20754b;
+        font-size: 56px;
+        overflow: hidden;
+      }
+
+      .gov-person-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        display: block;
+      }
+
+      .gov-person-info {
+        padding: 20px 22px;
+        text-align: center;
+      }
+
+      .gov-person-info h3 {
+        margin: 0 0 6px;
+        color: #193a29;
+        font-size: 18px;
+        font-weight: 800;
+        line-height: 1.35;
+      }
+
+      .gov-person-info p {
+        margin: 0;
+        color: #278052;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      /* -----------------------------------------------------------
+         FOOTER (Matches index.html)
+      ----------------------------------------------------------- */
+      .ucsi-footer {
+        background-color: #0F172A;
+        color: #F8FAFC;
+      }
+
+      .footer-main-band {
+        padding-top: 4rem;
+        padding-bottom: 3.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .footer-col-title {
+        font-size: 0.8125rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #93C5FD;
+        margin-bottom: 1.25rem;
+      }
+
+      .footer-links-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .footer-links-list li {
+        margin-bottom: 0.65rem;
+      }
+
+      .footer-links-list a,
+      .footer-links-list button {
+        color: #CBD5E1;
+        text-decoration: none;
+        font-size: 0.9375rem;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        text-align: left;
+      }
+
+      .footer-links-list a:hover,
+      .footer-links-list button:hover {
+        color: #FFFFFF;
+        text-decoration: underline;
+      }
+
+      .footer-bottom-band {
+        padding-top: 1.75rem;
+        padding-bottom: 1.75rem;
+        font-size: 0.875rem;
+        color: #94A3B8;
+      }
+
+      /* -----------------------------------------------------------
+         RESPONSIVE BREAKPOINTS
+      ----------------------------------------------------------- */
+      @media (min-width: 992px) and (max-width: 1199.98px) {
+        .navbar-ucsi { gap: 0.75rem; }
+        .brand-lockup { gap: 0.6rem; }
+        .brand-logo-img { width: 40px; height: 40px; }
+        .brand-title-text { font-size: 1.05rem; }
+        .brand-sub-text { font-size: 0.55rem; }
+        .desktop-nav { gap: 0.9rem; }
+        .nav-link-ucsi { font-size: 0.825rem; }
+        .nav-cta-group { gap: 0.5rem; }
+        .btn-nav-member, .btn-nav-donate {
+          padding: 0.45rem 0.75rem;
+          font-size: 0.8rem;
+        }
+      }
+
+      @media (max-width: 991.98px) {
+        .gov-cards-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 767.98px) {
+        .gov-hero-band {
+          padding: 38px 0 32px;
+        }
+        .gov-arms-container {
+          padding: 40px 0 56px;
+        }
+        .governance-tabs {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .governance-tab {
+          justify-content: flex-start;
+          padding: 12px;
+          font-size: 12px;
+        }
+        .gov-cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .gov-person-photo {
+          height: 240px;
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .navbar-ucsi {
+          min-height: 72px;
+          gap: 0.75rem;
+        }
+        .brand-lockup {
+          min-width: 0;
+          flex: 1 1 auto;
+          gap: 0.6rem;
+        }
+        .brand-logo-img {
+          width: 40px;
+          height: 40px;
+          flex-shrink: 0;
+        }
+        .brand-text-col {
+          min-width: 0;
+        }
+        .brand-title-text {
+          font-size: 1.05rem;
+        }
+        .brand-sub-text {
+          white-space: normal;
+          font-size: 0.58rem;
+        }
+        .governance-tabs {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ===========================================================
+         STICKY TOP NAVIGATION BAR (Same header as index.html)
+    ============================================================ -->
+    <header id="site-header" class="site-header">
+      <div class="container">
+        <nav class="navbar-ucsi" aria-label="Main navigation">
+          <a
+            href="index.html#hero"
+            class="brand-lockup"
+            aria-label="United Community Support Initiative (UCSI) — Home"
+          >
+            <img
+              src="/images/brand/logo.jpeg"
+              class="brand-logo-img"
+              alt="UCSI Emblem"
+              referrerpolicy="no-referrer"
+            />
+            <span class="brand-text-col">
+              <span class="brand-title-text">UNITED</span>
+              <span class="brand-sub-text">Community Support Initiative</span>
+            </span>
+          </a>
+
+          <ul class="desktop-nav">
+            <li class="nav-item-ucsi">
+              <a class="nav-link-ucsi" href="index.html#hero">Home</a>
+            </li>
+
+            <li class="nav-item-ucsi has-dropdown">
+              <a
+                class="nav-link-ucsi is-active"
+                href="index.html#about"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                About Us <i class="bi bi-chevron-down small" aria-hidden="true"></i>
+              </a>
+              <div class="nav-dropdown-panel" role="menu">
+                <a class="nav-dropdown-item" href="index.html#about" role="menuitem">Who We Are</a>
+                <div class="nav-dropdown-divider" role="separator"></div>
+                <a class="nav-dropdown-item is-current" href="governance.html" role="menuitem">
+                  <span>Governance</span>
+                  <i class="bi bi-arrow-right small" aria-hidden="true"></i>
+                </a>
+                <a class="nav-dropdown-item nav-dropdown-subitem" href="#board-of-trustees" data-arm-jump="board-of-trustees" role="menuitem">Board of Trustees</a>
+                <a class="nav-dropdown-item nav-dropdown-subitem" href="#advisory-board" data-arm-jump="advisory-board" role="menuitem">Advisory Board</a>
+                <a class="nav-dropdown-item nav-dropdown-subitem" href="#management-team" data-arm-jump="management-team" role="menuitem">Management Team</a>
+              </div>
+            </li>
+
+            <li class="nav-item-ucsi">
+              <a class="nav-link-ucsi" href="index.html#programmes">Our Programmes</a>
+            </li>
+
+            <li class="nav-item-ucsi">
+              <a class="nav-link-ucsi" href="index.html#girls-unit">P2P Girls</a>
+            </li>
+
+            <li class="nav-item-ucsi">
+              <a class="nav-link-ucsi" href="index.html#news">News &amp; Updates</a>
+            </li>
+
+            <li class="nav-item-ucsi">
+              <a class="nav-link-ucsi" href="index.html#contact">Contact Us</a>
+            </li>
+          </ul>
+
+          <div class="nav-cta-group">
+            <button
+              type="button"
+              class="btn btn-nav-member"
+              data-bs-toggle="modal"
+              data-bs-target="#memberModal"
+            >
+              Join Us
+            </button>
+            <button
+              type="button"
+              class="btn btn-nav-donate"
+              data-bs-toggle="modal"
+              data-bs-target="#donateModal"
+            >
+              Donate
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#mobileNavDrawer"
+            aria-controls="mobileNavDrawer"
+            aria-label="Open navigation menu"
+          >
+            <i class="bi bi-list fs-4" aria-hidden="true"></i>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div
+      class="offcanvas offcanvas-end offcanvas-ucsi"
+      tabindex="-1"
+      id="mobileNavDrawer"
+      aria-labelledby="mobileNavDrawerLabel"
+    >
+      <div class="offcanvas-header border-bottom">
+        <div class="d-flex align-items-center gap-2" id="mobileNavDrawerLabel">
+          <img
+            src="/images/brand/logo.jpeg"
+            style="width: 36px; height: 36px; object-fit: contain;"
+            alt="Logo"
+          />
+          <span class="fw-bold text-dark">UNITED Menu</span>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column justify-content-between">
+        <ul class="mobile-nav-list">
+          <li class="mobile-nav-item">
+            <a href="index.html#hero" class="mobile-nav-link" data-mobile-nav-close>Home</a>
+          </li>
+          <li class="mobile-nav-item">
+            <button
+              type="button"
+              class="mobile-nav-link"
+              data-mobile-accordion="mobile-about-sub"
+              aria-expanded="true"
+            >
+              <span>About Us</span>
+              <i class="bi bi-chevron-down small" aria-hidden="true"></i>
+            </button>
+            <div id="mobile-about-sub" class="mobile-submenu is-open">
+              <a href="index.html#about" data-mobile-nav-close>Who We Are</a>
+              <a href="governance.html" class="fw-bold text-primary" data-mobile-nav-close>Governance</a>
+              <a href="#board-of-trustees" class="nav-dropdown-subitem" data-arm-jump="board-of-trustees" data-mobile-nav-close>Board of Trustees</a>
+              <a href="#advisory-board" class="nav-dropdown-subitem" data-arm-jump="advisory-board" data-mobile-nav-close>Advisory Board</a>
+              <a href="#management-team" class="nav-dropdown-subitem" data-arm-jump="management-team" data-mobile-nav-close>Management Team</a>
+            </div>
+          </li>
+
+          <li class="mobile-nav-item">
+            <a href="index.html#programmes" class="mobile-nav-link" data-mobile-nav-close>Our Programmes</a>
+          </li>
+          <li class="mobile-nav-item">
+            <a href="index.html#girls-unit" class="mobile-nav-link" data-mobile-nav-close>P2P Girls</a>
+          </li>
+          <li class="mobile-nav-item">
+            <a href="index.html#news" class="mobile-nav-link" data-mobile-nav-close>News &amp; Updates</a>
+          </li>
+          <li class="mobile-nav-item">
+            <a href="index.html#contact" class="mobile-nav-link" data-mobile-nav-close>Contact Us</a>
+          </li>
+        </ul>
+
+        <div class="d-grid gap-2 pt-4">
+          <button
+            type="button"
+            class="btn btn-outline-primary"
+            data-bs-dismiss="offcanvas"
+            data-bs-toggle="modal"
+            data-bs-target="#memberModal"
+          >
+            Join Us
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-bs-dismiss="offcanvas"
+            data-bs-toggle="modal"
+            data-bs-target="#donateModal"
+          >
+            Donate
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- ===========================================================
+           GOVERNANCE PAGE HEADER
+      ============================================================ -->
+      <section class="gov-hero-band" aria-labelledby="governance-page-title">
+        <div class="container">
+          <nav class="gov-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html#about">About Us</a>
+            <span aria-hidden="true">/</span>
+            <span>Governance</span>
+          </nav>
+
+          <h1 id="governance-page-title" class="gov-page-title">
+            Our <span>Governance</span>
+          </h1>
+        </div>
+      </section>
+
+      <!-- ===========================================================
+           GOVERNANCE ARMS FILTER BAR
+      ============================================================ -->
+      <section class="gov-tabs-wrap" aria-label="Governance arm filter">
+        <div class="container">
+          <div class="governance-tabs" role="tablist" aria-label="Filter governance arms">
+            <button type="button" class="governance-tab is-active" data-arm-tab="all" role="tab" aria-selected="true">
+              <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+              <span>All Governance Arms</span>
+            </button>
+            <button type="button" class="governance-tab" data-arm-tab="board-of-trustees" role="tab" aria-selected="false">
+              <i class="bi bi-shield-check" aria-hidden="true"></i>
+              <span>Board of Trustees</span>
+            </button>
+            <button type="button" class="governance-tab" data-arm-tab="advisory-board" role="tab" aria-selected="false">
+              <i class="bi bi-compass" aria-hidden="true"></i>
+              <span>Advisory Board</span>
+            </button>
+            <button type="button" class="governance-tab" data-arm-tab="management-team" role="tab" aria-selected="false">
+              <i class="bi bi-people" aria-hidden="true"></i>
+              <span>Management Team</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================================================
+           THREE GOVERNANCE ARMS — PEOPLE & POSITION CARDS
+      ============================================================ -->
+      <section class="gov-arms-container">
+        <div class="container">
+
+          <!-- ARM 1: BOARD OF TRUSTEES -->
+          <div id="board-of-trustees" class="gov-arm-section" data-arm-section="board-of-trustees">
+            <div class="governance-heading">
+              <h2>Board of Trustees</h2>
+            </div>
+
+            <div class="gov-cards-grid">
+              <article class="gov-member-card">
+                <div class="gov-person-photo" aria-hidden="true">
+                  <i class="bi bi-person"></i>
+                </div>
+                <div class="gov-person-info">
+                  <h3>Board Chairperson</h3>
+                  <p>Chairperson, Board of Trustees</p>
+                </div>
+              </article>
+
+              <article class="gov-member-card">
+                <div class="gov-person-photo" aria-hidden="true">
+                  <i class="bi bi-person"></i>
+                </div>
+                <div class="gov-person-info">
+                  <h3>Board Treasurer</h3>
+                  <p>Financial Oversight Trustee</p>
+                </div>
+              </article>
+
+              <article class="gov-member-card">
+                <div class="gov-person-photo" aria-hidden="true">
+                  <i class="bi bi-person"></i>
+                </div>
+                <div class="gov-person-info">
+                  <h3>Board Secretary</h3>
+                  <p>Secretary, Board of Trustees</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- ARM 2: ADVISORY BOARD -->
+          <div id="advisory-board" class="gov-arm-section" data-arm-section="advisory-board">
+            <div class="governance-heading">
+              <h2>Advisory Board</h2>
+            </div>
+
+            <div class="gov-cards-grid">
+              <article class="gov-member-card">
+                <div class="gov-person-photo" aria-hidden="true">
+                  <i class="bi bi-person"></i>
+                </div>
+                <div class="gov-person-info">
+                  <h3>Advisory Member</h3>
+                  <p>Vocational &amp; Livelihoods Advisor</p>
+                </div>
+              </article>
+
+              <article class="gov-member-card">
+                <div class="gov-person-photo" aria-hidden="true">
+                  <i class="bi bi-person"></i>
+                </div>
+                <div class="gov-person-info">
+                  <h3>Advisory Member</h3>
+                  <p>Public Health &amp; Environment Advisor</p>
+                </div>
+              </article>
+
+              <article class="gov-member-card">
+                <div class="gov-person-photo" aria-hidden="true">
+                  <i class="bi bi-person"></i>
+                </div>
+                <div class="gov-person-info">
+                  <h3>Advisory Member</h3>
+                  <p>Social Justice &amp; Partnerships Advisor</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- ARM 3: MANAGEMENT TEAM -->
+          <div id="management-team" class="gov-arm-section" data-arm-section="management-team">
+            <div class="governance-heading">
+              <h2>Management Team</h2>
+            </div>
+
+            <div class="gov-cards-grid">
+              <article class="gov-member-card">
+                <div class="gov-person-photo" aria-hidden="true">
+                  <i class="bi bi-person"></i>
+                </div>
+                <div class="gov-person-info">
+                  <h3>Executive Director</h3>
+                  <p>Executive Director / CEO</p>
+                </div>
+              </article>
+
+              <article class="gov-member-card">
+                <div class="gov-person-photo">
+                  <img src="/images/p2p-girls/girls2.jpeg" alt="Mrs. Aisha Aliyu Gambo" />
+                </div>
+                <div class="gov-person-info">
+                  <h3>Mrs. Aisha Aliyu Gambo</h3>
+                  <p>Manager, Peer-to-Peer Girls Unit</p>
+                </div>
+              </article>
+
+              <article class="gov-member-card">
+                <div class="gov-person-photo">
+                  <img src="/images/p2p-girls/girls1.jpeg" alt="Mrs. Blessing Luka" />
+                </div>
+                <div class="gov-person-info">
+                  <h3>Mrs. Blessing Luka</h3>
+                  <p>Deputy Manager, Peer-to-Peer Girls Unit</p>
+                </div>
+              </article>
+
+              <article class="gov-member-card">
+                <div class="gov-person-photo" aria-hidden="true">
+                  <i class="bi bi-person"></i>
+                </div>
+                <div class="gov-person-info">
+                  <h3>Programmes Lead</h3>
+                  <p>Director of Programmes</p>
+                </div>
+              </article>
+
+              <article class="gov-member-card">
+                <div class="gov-person-photo" aria-hidden="true">
+                  <i class="bi bi-person"></i>
+                </div>
+                <div class="gov-person-info">
+                  <h3>Research &amp; Evaluation Lead</h3>
+                  <p>Social Investigation &amp; M&amp;E Lead</p>
+                </div>
+              </article>
+
+              <article class="gov-member-card">
+                <div class="gov-person-photo" aria-hidden="true">
+                  <i class="bi bi-person"></i>
+                </div>
+                <div class="gov-person-info">
+                  <h3>Operations Lead</h3>
+                  <p>Operations &amp; Finance Lead</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- ===========================================================
+         FOOTER (Matches index.html)
+    ============================================================ -->
+    <footer class="ucsi-footer">
+      <div class="footer-main-band">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <img
+                  src="/images/brand/logo.jpeg"
+                  style="width: 40px; height: 40px; object-fit: contain; background: white; border-radius: 50%; padding: 2px;"
+                  alt="Logo"
+                />
+                <div>
+                  <div class="font-heading fw-bold text-white">UNITED</div>
+                  <div class="small text-light opacity-75">Community Support Initiative</div>
+                </div>
+              </div>
+              <p class="small text-light opacity-75 mb-0" style="max-width: 40ch;">
+                Building stronger communities together across Nigeria through practical skills, health and environmental stewardship, and inclusive humanitarian support.
+              </p>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-3">
+              <div class="footer-col-title">Quick Links</div>
+              <ul class="footer-links-list">
+                <li><a href="index.html#hero">Home</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="governance.html">Governance</a></li>
+                <li><a href="index.html#programmes">Our Programmes</a></li>
+                <li><a href="index.html#girls-unit">P2P Girls</a></li>
+                <li><a href="index.html#contact">Contact Us</a></li>
+              </ul>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-4">
+              <div class="footer-col-title">Governance Arms</div>
+              <ul class="footer-links-list">
+                <li><a href="#board-of-trustees" data-arm-jump="board-of-trustees">Board of Trustees</a></li>
+                <li><a href="#advisory-board" data-arm-jump="advisory-board">Advisory Board</a></li>
+                <li><a href="#management-team" data-arm-jump="management-team">Management Team</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-band">
+        <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+          <div>&copy; 2026 United Community Support Initiative (UCSI).</div>
+          <div><a href="index.html" class="text-light opacity-75">Return to Homepage</a></div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===========================================================
+         MODALS (Same as index.html)
+    ============================================================ -->
+    <div class="modal fade" id="memberModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header border-bottom">
+            <h2 class="modal-title h5 font-heading">Join as a Member (Prototype)</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p class="small text-secondary mb-3">Submit your interest to volunteer or collaborate with UCSI.</p>
+            <div id="member-feedback" class="alert d-none" role="alert"></div>
+            <form id="member-form" novalidate>
+              <div class="mb-3">
+                <label for="member-name" class="form-label small fw-bold">Full Name *</label>
+                <input type="text" class="form-control" id="member-name" required />
+              </div>
+              <div class="mb-3">
+                <label for="member-email" class="form-label small fw-bold">Email Address *</label>
+                <input type="email" class="form-control" id="member-email" required />
+              </div>
+              <div class="mb-3">
+                <label for="member-pillar" class="form-label small fw-bold">Area of Interest</label>
+                <select class="form-select" id="member-pillar">
+                  <option value="Skill Acquisition">Skill Acquisition &amp; Mentorship</option>
+                  <option value="Health & Climate">Health, Environment &amp; Climate</option>
+                  <option value="Humanitarian">Humanitarian Support &amp; Social Justice</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary w-100">Submit Application</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="donateModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header border-bottom">
+            <h2 class="modal-title h5 font-heading">Support UCSI Initiatives</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p class="small text-secondary mb-3">Demonstration pledge form (no real payment is processed).</p>
+            <div id="donate-feedback" class="alert d-none" role="alert"></div>
+            <form id="donate-form" novalidate>
+              <div class="mb-3">
+                <label class="form-label small fw-bold d-block">Sample Amount (NGN)</label>
+                <div class="d-flex gap-2 flex-wrap">
+                  <button type="button" class="btn btn-sm btn-outline-secondary donate-preset-btn" data-amount="5000">&#8358;5,000</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary donate-preset-btn" data-amount="15000">&#8358;15,000</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary donate-preset-btn" data-amount="50000">&#8358;50,000</button>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="donate-amount" class="form-label small fw-bold">Custom Amount (NGN) *</label>
+                <input type="number" min="500" class="form-control" id="donate-amount" value="15000" required />
+              </div>
+              <div class="mb-3">
+                <label for="donate-email" class="form-label small fw-bold">Supporter Email *</label>
+                <input type="email" class="form-control" id="donate-email" placeholder="supporter@example.org" required />
+              </div>
+              <button type="submit" class="btn btn-primary w-100">Confirm Demonstration Pledge</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // Mobile drawer close
+        document.querySelectorAll("[data-mobile-nav-close]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            const drawer = document.getElementById("mobileNavDrawer");
+            if (drawer && window.bootstrap) {
+              window.bootstrap.Offcanvas.getInstance(drawer)?.hide();
+            }
+          });
+        });
+
+        // Mobile accordions
+        document.querySelectorAll("[data-mobile-accordion]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const target = document.getElementById(btn.getAttribute("data-mobile-accordion"));
+            if (target) {
+              const open = target.classList.toggle("is-open");
+              btn.setAttribute("aria-expanded", String(open));
+            }
+          });
+        });
+
+        // Governance arm tabs & hash navigation
+        const armTabs = Array.from(document.querySelectorAll("[data-arm-tab]"));
+        const armSections = Array.from(document.querySelectorAll("[data-arm-section]"));
+
+        function selectArm(armKey, shouldScroll) {
+          const validKeys = ["all", "board-of-trustees", "advisory-board", "management-team"];
+          const targetKey = validKeys.includes(armKey) ? armKey : "all";
+
+          armTabs.forEach(function (tab) {
+            const active = tab.getAttribute("data-arm-tab") === targetKey;
+            tab.classList.toggle("is-active", active);
+            tab.setAttribute("aria-selected", String(active));
+          });
+
+          armSections.forEach(function (section) {
+            const name = section.getAttribute("data-arm-section");
+            const visible = targetKey === "all" || name === targetKey;
+            section.classList.toggle("is-hidden", !visible);
+          });
+
+          if (shouldScroll && targetKey !== "all") {
+            const sectionEl = document.getElementById(targetKey);
+            if (sectionEl) {
+              sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+        }
+
+        armTabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            selectArm(tab.getAttribute("data-arm-tab"), false);
+          });
+        });
+
+        document.querySelectorAll("[data-arm-jump]").forEach(function (link) {
+          link.addEventListener("click", function (e) {
+            const targetArm = link.getAttribute("data-arm-jump");
+            if (!targetArm) return;
+            e.preventDefault();
+            selectArm("all", false);
+            const targetSection = document.getElementById(targetArm);
+            if (targetSection) {
+              targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        });
+
+        // Support direct hash links like governance.html#board-of-trustees
+        const initialHash = window.location.hash.replace("#", "");
+        if (["board-of-trustees", "advisory-board", "management-team"].includes(initialHash)) {
+          selectArm("all", false);
+          setTimeout(function () {
+            document.getElementById(initialHash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 80);
+        }
+
+        // Donate preset buttons
+        document.querySelectorAll(".donate-preset-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const input = document.getElementById("donate-amount");
+            if (input) input.value = btn.getAttribute("data-amount") || "15000";
+          });
+        });
+
+        // Member modal form feedback
+        const memberForm = document.getElementById("member-form");
+        const memberFeedback = document.getElementById("member-feedback");
+        if (memberForm && memberFeedback) {
+          memberForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const name = document.getElementById("member-name").value.trim();
+            const email = document.getElementById("member-email").value.trim();
+            if (name.length < 2 || !email.includes("@")) {
+              memberFeedback.className = "alert alert-danger";
+              memberFeedback.textContent = "Please enter your full name and a valid email address.";
+              return;
+            }
+            memberFeedback.className = "alert alert-success";
+            memberFeedback.textContent = "Thank you, " + name + ". Your membership interest was recorded (prototype).";
+            memberForm.reset();
+          });
+        }
+
+        // Donate modal form feedback
+        const donateForm = document.getElementById("donate-form");
+        const donateFeedback = document.getElementById("donate-feedback");
+        if (donateForm && donateFeedback) {
+          donateForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const amount = Number(document.getElementById("donate-amount").value);
+            const email = document.getElementById("donate-email").value.trim();
+            if (!Number.isFinite(amount) || amount < 500 || !email.includes("@")) {
+              donateFeedback.className = "alert alert-danger";
+              donateFeedback.textContent = "Please enter an amount of at least 500 NGN and a valid email address.";
+              return;
+            }
+            donateFeedback.className = "alert alert-success";
+            donateFeedback.textContent = "Thank you for your demonstration pledge of ₦" + amount.toLocaleString() + ".";
+            donateForm.reset();
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
