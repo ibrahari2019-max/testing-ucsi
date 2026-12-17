@@ -58,21 +58,275 @@
       }
 
       
-      /* MEMBERSHIP PORTAL */
+      /* MEMBERSHIP PORTAL — SPLIT CARD WITH CREST & CRAFT DISPLAY */
       .portal-section {
         padding: 4.5rem 0 5.5rem;
-        background: var(--ucsi-ivory);
+        background:
+          radial-gradient(circle at 10% 15%, rgba(29, 78, 216, 0.05), transparent 36%),
+          radial-gradient(circle at 90% 85%, rgba(22, 101, 52, 0.06), transparent 38%),
+          var(--ucsi-ivory);
         border-top: 1px solid var(--ucsi-hairline);
       }
 
       .portal-shell {
-        max-width: 820px;
+        max-width: 1080px;
         margin: 0 auto;
         background: var(--ucsi-white);
         border: 1px solid var(--ucsi-hairline);
-        border-radius: 12px;
-        box-shadow: var(--ucsi-shadow-md);
+        border-radius: 16px;
+        box-shadow: 0 20px 48px rgba(15, 23, 42, 0.1);
         overflow: hidden;
+        display: grid;
+        grid-template-columns: minmax(310px, 0.92fr) 1.08fr;
+      }
+
+      /* LEFT DISPLAY PANEL (Crests & Craft Blend) */
+      .portal-showcase {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 2.6rem 2.25rem;
+        color: #FFFFFF;
+        background:
+          linear-gradient(155deg, #0F172A 0%, #162844 54%, #123D2B 100%);
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      /* Subtle woven craft geometric lattice blended into backdrop */
+      .portal-showcase::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        opacity: 0.16;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%2393C5FD' stroke-width='0.9'%3E%3Cpath d='M32 0L64 32L32 64L0 32Z'/%3E%3Cpath d='M32 10L54 32L32 54L10 32Z' stroke='%2386EFAC'/%3E%3Ccircle cx='32' cy='32' r='5' stroke='%23FDE68A'/%3E%3Cpath d='M0 0L16 16M64 0L48 16M0 64L16 48M64 64L48 48'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: 64px 64px;
+      }
+
+      /* Soft radial light & ornamental corner crest watermark */
+      .portal-showcase::after {
+        content: "";
+        position: absolute;
+        width: 340px;
+        height: 340px;
+        right: -130px;
+        bottom: -130px;
+        z-index: -1;
+        border-radius: 50%;
+        border: 1px dashed rgba(253, 230, 138, 0.25);
+        background: radial-gradient(circle, rgba(29, 78, 216, 0.24) 0%, transparent 70%);
+        pointer-events: none;
+      }
+
+      .showcase-craft-watermark {
+        position: absolute;
+        right: -28px;
+        top: -28px;
+        width: 185px;
+        height: 185px;
+        opacity: 0.1;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .showcase-crest-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding-bottom: 1.4rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .showcase-crest-medallion {
+        position: relative;
+        width: 70px;
+        height: 70px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+      }
+
+      .showcase-crest-ring {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .showcase-crest-img {
+        width: 50px;
+        height: 50px;
+        object-fit: contain;
+        background: #FFFFFF;
+        border-radius: 50%;
+        padding: 4px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      }
+
+      .showcase-crest-kicker {
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #FDE68A;
+        margin-bottom: 0.2rem;
+      }
+
+      .showcase-crest-org {
+        font-size: 1rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        line-height: 1.25;
+      }
+
+      .showcase-crest-sub {
+        font-size: 0.78rem;
+        color: #CBD5E1;
+      }
+
+      .showcase-body {
+        padding: 1.75rem 0;
+      }
+
+      .showcase-pane {
+        display: none;
+        animation: showcaseFadeIn 0.28s var(--ucsi-ease) both;
+      }
+
+      .showcase-pane.is-active {
+        display: block;
+      }
+
+      @keyframes showcaseFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .showcase-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(253, 230, 138, 0.35);
+        color: #FEF3C7;
+        margin-bottom: 1rem;
+      }
+
+      .showcase-title {
+        font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+        font-weight: 800;
+        color: #FFFFFF;
+        line-height: 1.22;
+        margin-bottom: 0.75rem;
+      }
+
+      .showcase-desc {
+        font-size: 0.92rem;
+        line-height: 1.7;
+        color: #CBD5E1;
+        margin-bottom: 1.5rem;
+      }
+
+      .showcase-highlights {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.9rem;
+      }
+
+      .showcase-highlight-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.85rem;
+        padding: 0.85rem 1rem;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(6px);
+      }
+
+      .showcase-highlight-crest {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: rgba(253, 230, 138, 0.14);
+        border: 1px solid rgba(253, 230, 138, 0.32);
+        color: #FDE68A;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .showcase-highlight-title {
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        margin-bottom: 0.1rem;
+      }
+
+      .showcase-highlight-text {
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: #CBD5E1;
+      }
+
+      .showcase-footer {
+        padding-top: 1.25rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        font-size: 0.78rem;
+        color: #CBD5E1;
+      }
+
+      .showcase-craft-divider {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #FDE68A;
+        font-weight: 700;
+      }
+
+      /* RIGHT FORM PANEL */
+      .portal-form-pane {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background: var(--ucsi-white);
+        overflow: hidden;
+      }
+
+      .portal-form-craft-corner {
+        position: absolute;
+        right: -18px;
+        bottom: -18px;
+        width: 150px;
+        height: 150px;
+        opacity: 0.055;
+        pointer-events: none;
+        color: var(--ucsi-navy);
       }
 
       .portal-tabs {
@@ -80,13 +334,15 @@
         grid-template-columns: 1fr 1fr;
         background: var(--ucsi-beige);
         border-bottom: 1px solid var(--ucsi-hairline);
+        position: relative;
+        z-index: 1;
       }
 
       .portal-tab-btn {
         border: 0;
         background: transparent;
         padding: 1.15rem 1rem;
-        font-size: 0.95rem;
+        font-size: 0.92rem;
         font-weight: 700;
         color: var(--ucsi-muted);
         cursor: pointer;
@@ -111,10 +367,24 @@
       .portal-panel {
         padding: 2.25rem;
         display: none;
+        position: relative;
+        z-index: 1;
       }
 
       .portal-panel.is-active {
         display: block;
+      }
+
+      .portal-panel-crest-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ucsi-forest);
+        margin-bottom: 0.45rem;
       }
 
       .file-upload-box {
@@ -156,7 +426,20 @@
         display: block;
       }
 
+      @media (max-width: 991.98px) {
+        .portal-shell {
+          grid-template-columns: 1fr;
+          max-width: 720px;
+        }
+        .portal-showcase {
+          padding: 2rem 1.75rem;
+        }
+      }
+
       @media (max-width: 575.98px) {
+        .portal-showcase {
+          padding: 1.6rem 1.35rem;
+        }
         .contact-form-panel,
         .portal-panel {
           padding: 1.4rem;
@@ -225,9 +508,16 @@
         color: #FFFFFF;
       }
     </style>
+    <noscript><style>#ucsi-preloader{display:none!important;}body.preloader-active{overflow:auto!important;}</style></noscript>
   </head>
-  <body>
+  <body class="preloader-active">
     <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div id="ucsi-preloader" role="status" aria-live="polite" aria-label="Loading Join Us">
+      <div class="preloader-inner">
+        <img src="logo.jpeg" class="preloader-logo-img" alt="UCSI Logo" referrerpolicy="no-referrer" />
+        <div class="preloader-progress-track" aria-hidden="true"><div id="preloader-progress-bar" class="preloader-progress-bar"></div></div>
+      </div>
+    </div>
 
     <header id="site-header" class="site-header">
       <div class="container">
@@ -378,181 +668,320 @@
           </div>
 
           <div class="portal-shell ucsi-reveal">
-            <div class="portal-tabs" role="tablist" aria-label="Membership Portal Tabs">
-              <button
-                type="button"
-                id="tabMemberLogin"
-                class="portal-tab-btn is-active"
-                role="tab"
-                aria-selected="true"
-                aria-controls="panelMemberLogin"
-                data-portal-tab="login"
-              >
-                <i class="bi bi-person-badge" aria-hidden="true"></i>
-                <span>Member Login</span>
-              </button>
-              <button
-                type="button"
-                id="tabMemberRegister"
-                class="portal-tab-btn"
-                role="tab"
-                aria-selected="false"
-                aria-controls="panelMemberRegister"
-                data-portal-tab="register"
-              >
-                <i class="bi bi-person-plus" aria-hidden="true"></i>
-                <span>New Member Registration</span>
-              </button>
-            </div>
+            <!-- LEFT CREST & CRAFT DISPLAY PANEL -->
+            <aside class="portal-showcase" aria-label="UCSI Membership Overview">
+              <!-- Ornamental woven craft crest watermark -->
+              <svg class="showcase-craft-watermark" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                <circle cx="100" cy="100" r="88" stroke="white" stroke-width="2" stroke-dasharray="6 6" />
+                <circle cx="100" cy="100" r="68" stroke="#FDE68A" stroke-width="1.5" />
+                <path d="M100 18L118 82L182 100L118 118L100 182L82 118L18 100L82 82Z" stroke="white" stroke-width="1.4" />
+                <path d="M42 42L100 72L158 42L128 100L158 158L100 128L42 158L72 100Z" stroke="#93C5FD" stroke-width="1.2" />
+              </svg>
 
-            <!-- TAB ONE: MEMBER LOGIN -->
-            <div
-              id="panelMemberLogin"
-              class="portal-panel is-active"
-              role="tabpanel"
-              aria-labelledby="tabMemberLogin"
-            >
-              <h3 class="h4 mb-1">Existing Member Login</h3>
-              <p class="small text-muted mb-4">
-                Sign in using the official Member ID Number and password!
-              </p>
-
-              <div id="loginFeedback" class="alert d-none mb-3" role="alert" aria-live="polite"></div>
-
-              <form id="memberLoginForm" novalidate>
-                <div class="mb-3">
-                  <label for="loginMemberId" class="form-label small fw-bold">Member ID Number *</label>
-                  <input
-                    type="text"
-                    class="form-control"
-                    id="loginMemberId"
-                    name="memberId"
-                    placeholder="e.g. UCSI-2026-001"
-                    autocomplete="username"
-                    required
-                  />
-                  <div class="invalid-feedback-ucsi" id="loginMemberIdError">Please enter your assigned Member ID Number.</div>
+              <div>
+                <div class="showcase-crest-header">
+                  <div class="showcase-crest-medallion">
+                    <svg class="showcase-crest-ring" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                      <circle cx="50" cy="50" r="47" stroke="#FDE68A" stroke-opacity="0.7" stroke-width="1.5" stroke-dasharray="4 3" />
+                      <circle cx="50" cy="50" r="41" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="1" />
+                    </svg>
+                    <img src="logo.jpeg" class="showcase-crest-img" alt="UCSI Official Crest" />
+                  </div>
+                  <div>
+                    <div class="showcase-crest-kicker">Official Seal &amp; Portal</div>
+                    <div class="showcase-crest-org">United Community Support Initiative</div>
+                    <div class="showcase-crest-sub">Zaria · Kaduna State · Nigeria</div>
+                  </div>
                 </div>
 
-                <div class="mb-3">
-                  <label for="loginPassword" class="form-label small fw-bold">Password *</label>
-                  <div class="input-group">
+                <div class="showcase-body">
+                  <!-- LEFT DISPLAY FOR SIGN IN -->
+                  <div id="showcaseLogin" class="showcase-pane is-active" data-showcase-pane="login">
+                    <div class="showcase-badge">
+                      <i class="bi bi-shield-check" aria-hidden="true"></i>
+                      <span>Existing Member Sign In</span>
+                    </div>
+                    <h3 class="showcase-title">Welcome Back to the UCSI Community</h3>
+                    <p class="showcase-desc">
+                      Sign in with your Secretariat-issued Member ID and password to stay aligned with
+                      UCSI field programmes, governance updates, and regional impact initiatives.
+                    </p>
+                    <ul class="showcase-highlights">
+                      <li class="showcase-highlight-item">
+                        <div class="showcase-highlight-crest" aria-hidden="true"><i class="bi bi-patch-check"></i></div>
+                        <div>
+                          <div class="showcase-highlight-title">Verified Member Credentials</div>
+                          <div class="showcase-highlight-text">Member IDs follow the official UCSI-YYYY-NNN registry format.</div>
+                        </div>
+                      </li>
+                      <li class="showcase-highlight-item">
+                        <div class="showcase-highlight-crest" aria-hidden="true"><i class="bi bi-compass"></i></div>
+                        <div>
+                          <div class="showcase-highlight-title">Programme &amp; Chapter Coordination</div>
+                          <div class="showcase-highlight-text">Engage across skill acquisition, health, climate, and P2P Girls outreach.</div>
+                        </div>
+                      </li>
+                      <li class="showcase-highlight-item">
+                        <div class="showcase-highlight-crest" aria-hidden="true"><i class="bi bi-headset"></i></div>
+                        <div>
+                          <div class="showcase-highlight-title">Secretariat Assistance</div>
+                          <div class="showcase-highlight-text">Need ID recovery? Contact info@ucsi.org.ng or +234 803 177 4446.</div>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- LEFT DISPLAY FOR REGISTER -->
+                  <div id="showcaseRegister" class="showcase-pane" data-showcase-pane="register" hidden>
+                    <div class="showcase-badge">
+                      <i class="bi bi-award" aria-hidden="true"></i>
+                      <span>New Member Application</span>
+                    </div>
+                    <h3 class="showcase-title">Craft Lasting Impact Across Communities</h3>
+                    <p class="showcase-desc">
+                      Apply to join UCSI's network of community builders, educators, and advocates.
+                      Every application is carefully reviewed by our Secretariat.
+                    </p>
+                    <ul class="showcase-highlights">
+                      <li class="showcase-highlight-item">
+                        <div class="showcase-highlight-crest" aria-hidden="true"><i class="bi bi-file-earmark-medical"></i></div>
+                        <div>
+                          <div class="showcase-highlight-title">1. Submit Profile &amp; Certificate</div>
+                          <div class="showcase-highlight-text">Share your motivation and upload your academic or vocational credential.</div>
+                        </div>
+                      </li>
+                      <li class="showcase-highlight-item">
+                        <div class="showcase-highlight-crest" aria-hidden="true"><i class="bi bi-person-check"></i></div>
+                        <div>
+                          <div class="showcase-highlight-title">2. Manual Secretariat Review</div>
+                          <div class="showcase-highlight-text">Applications are vetted individually to uphold community safeguarding standards.</div>
+                        </div>
+                      </li>
+                      <li class="showcase-highlight-item">
+                        <div class="showcase-highlight-crest" aria-hidden="true"><i class="bi bi-card-heading"></i></div>
+                        <div>
+                          <div class="showcase-highlight-title">3. Official Member ID Issuance</div>
+                          <div class="showcase-highlight-text">Approved members receive their official UCSI Member ID directly.</div>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase-footer">
+                <div class="showcase-craft-divider">
+                  <i class="bi bi-stars" aria-hidden="true"></i>
+                  <span>Building Stronger Communities Together</span>
+                </div>
+                <span>info@ucsi.org.ng</span>
+              </div>
+            </aside>
+
+            <!-- RIGHT FORM PANEL -->
+            <div class="portal-form-pane">
+              <svg class="portal-form-craft-corner" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+                <circle cx="110" cy="110" r="72" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5" />
+                <path d="M110 46L124 96L174 110L124 124L110 174L96 124L46 110L96 96Z" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+
+              <div class="portal-tabs" role="tablist" aria-label="Membership Portal Tabs">
+                <button
+                  type="button"
+                  id="tabMemberLogin"
+                  class="portal-tab-btn is-active"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="panelMemberLogin"
+                  data-portal-tab="login"
+                >
+                  <i class="bi bi-person-badge" aria-hidden="true"></i>
+                  <span>Member Login</span>
+                </button>
+                <button
+                  type="button"
+                  id="tabMemberRegister"
+                  class="portal-tab-btn"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panelMemberRegister"
+                  data-portal-tab="register"
+                >
+                  <i class="bi bi-person-plus" aria-hidden="true"></i>
+                  <span>New Member Registration</span>
+                </button>
+              </div>
+
+              <!-- TAB ONE: MEMBER LOGIN -->
+              <div
+                id="panelMemberLogin"
+                class="portal-panel is-active"
+                role="tabpanel"
+                aria-labelledby="tabMemberLogin"
+              >
+                <div class="portal-panel-crest-tag">
+                  <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                  <span>Member Access</span>
+                </div>
+                <h3 class="h4 mb-1">Existing Member Login</h3>
+                <p class="small text-muted mb-4">
+                  Sign in using your official Member ID Number and password.
+                </p>
+
+                <div id="loginFeedback" class="alert d-none mb-3" role="alert" aria-live="polite"></div>
+
+                <form id="memberLoginForm" novalidate>
+                  <div class="mb-3">
+                    <label for="loginMemberId" class="form-label small fw-bold">Member ID Number *</label>
                     <input
-                      type="password"
+                      type="text"
                       class="form-control"
-                      id="loginPassword"
-                      name="password"
-                      placeholder="Enter your password"
-                      autocomplete="current-password"
+                      id="loginMemberId"
+                      name="memberId"
+                      placeholder="e.g. UCSI-2026-001"
+                      autocomplete="username"
                       required
                     />
-                    <button
-                      type="button"
-                      class="btn btn-outline-secondary"
-                      id="toggleLoginPassword"
-                      aria-label="Show password"
-                    >
-                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    <div class="invalid-feedback-ucsi" id="loginMemberIdError">Please enter your assigned Member ID Number.</div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="loginPassword" class="form-label small fw-bold">Password *</label>
+                    <div class="input-group">
+                      <input
+                        type="password"
+                        class="form-control"
+                        id="loginPassword"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                      />
+                      <button
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        id="toggleLoginPassword"
+                        aria-label="Show password"
+                      >
+                        <i class="bi bi-eye" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                    <div class="invalid-feedback-ucsi" id="loginPasswordError">Please enter your password (at least 6 characters).</div>
+                  </div>
+
+                  <button type="submit" id="loginSubmitBtn" class="btn-ucsi-primary w-100 mt-2">
+                    <span class="btn-label">Log In to Member Portal</span>
+                  </button>
+
+                  <p class="small text-muted text-center mt-3 mb-0">
+                    Not yet registered?
+                    <button type="button" class="btn btn-link btn-sm p-0 align-baseline fw-semibold" data-switch-portal="register">
+                      Apply for New Membership
                     </button>
-                  </div>
-                  <div class="invalid-feedback-ucsi" id="loginPasswordError">Please enter your password (at least 6 characters).</div>
+                  </p>
+                </form>
+              </div>
+
+              <!-- TAB TWO: NEW MEMBER REGISTRATION -->
+              <div
+                id="panelMemberRegister"
+                class="portal-panel"
+                role="tabpanel"
+                aria-labelledby="tabMemberRegister"
+                hidden
+              >
+                <div class="portal-panel-crest-tag">
+                  <i class="bi bi-feather" aria-hidden="true"></i>
+                  <span>Membership Application</span>
                 </div>
+                <h3 class="h4 mb-1">New Member Registration</h3>
+                <p class="small text-muted mb-4">
+                  Submit your membership application and supporting qualification or certificate for administrator review.
+                  Applications are reviewed manually and are not automatically approved.
+                </p>
 
-                  
-                <button type="submit" id="loginSubmitBtn" class="btn-ucsi-primary w-100">
-                  <span class="btn-label">Log In to Member Portal</span>
-                </button>
-              </form>
-            </div>
+                <div id="registerFeedback" class="alert d-none mb-3" role="alert" aria-live="polite"></div>
 
-            <!-- TAB TWO: NEW MEMBER REGISTRATION -->
-            <div
-              id="panelMemberRegister"
-              class="portal-panel"
-              role="tabpanel"
-              aria-labelledby="tabMemberRegister"
-              hidden
-            >
-              <h3 class="h4 mb-1">New Member Registration</h3>
-              <p class="small text-muted mb-4">
-                Submit your membership application and supporting qualification or certificate for administrator review.
-                Applications are reviewed manually and are not automatically approved.
-              </p>
-
-              <div id="registerFeedback" class="alert d-none mb-3" role="alert" aria-live="polite"></div>
-
-              <form id="memberRegisterForm" novalidate>
-                <div class="mb-3">
-                  <label for="regFullName" class="form-label small fw-bold">Full Name *</label>
-                  <input
-                    type="text"
-                    class="form-control"
-                    id="regFullName"
-                    name="fullName"
-                    placeholder="Enter your full legal name"
-                    required
-                  />
-                  <div class="invalid-feedback-ucsi" id="regFullNameError">Please enter your full name (at least 2 characters).</div>
-                </div>
-
-                <div class="mb-3">
-                  <label for="regMotivation" class="form-label small fw-bold">Why do you want to join UCSI? *</label>
-                  <textarea
-                    class="form-control"
-                    id="regMotivation"
-                    name="motivation"
-                    rows="4"
-                    placeholder="Describe your interest in UCSI's mission, community work, and how you hope to contribute..."
-                    required
-                  ></textarea>
-                  <div class="invalid-feedback-ucsi" id="regMotivationError">Please explain why you want to join UCSI (at least 20 characters).</div>
-                </div>
-
-                <div class="mb-3">
-                  <label for="regQualification" class="form-label small fw-bold">Qualification *</label>
-                  <input
-                    type="text"
-                    class="form-control"
-                    id="regQualification"
-                    name="qualification"
-                    placeholder="e.g. B.Sc. Community Development, NCE, OND, Vocational Certificate"
-                    required
-                  />
-                  <div class="invalid-feedback-ucsi" id="regQualificationError">Please state your relevant qualification.</div>
-                </div>
-
-                <div class="mb-3">
-                  <label for="regCertificate" class="form-label small fw-bold">Upload Qualification or Certificate *</label>
-                  <div class="file-upload-box" id="certificateUploadBox">
+                <form id="memberRegisterForm" novalidate>
+                  <div class="mb-3">
+                    <label for="regFullName" class="form-label small fw-bold">Full Name *</label>
                     <input
-                      type="file"
+                      type="text"
                       class="form-control"
-                      id="regCertificate"
-                      name="certificate"
-                      accept=".pdf,application/pdf,.jpg,.jpeg,image/jpeg,.png,image/png"
+                      id="regFullName"
+                      name="fullName"
+                      placeholder="Enter your full legal name"
                       required
                     />
-                    <div class="form-text mt-2">
-                      Accepted formats: PDF, JPG, JPEG, or PNG. Maximum file size: 5 MB.
-                    </div>
-                    <div class="file-selected-meta d-none" id="selectedFileMeta">
-                      <div>
-                        <i class="bi bi-file-earmark-check text-primary me-1" aria-hidden="true"></i>
-                        <strong id="selectedFileName"></strong>
-                        <span class="text-muted ms-1" id="selectedFileSize"></span>
-                      </div>
-                      <button type="button" class="btn btn-sm btn-outline-secondary" id="clearCertificateBtn">Remove</button>
-                    </div>
+                    <div class="invalid-feedback-ucsi" id="regFullNameError">Please enter your full name (at least 2 characters).</div>
                   </div>
-                  <div class="invalid-feedback-ucsi" id="regCertificateError">
-                    Please upload a valid PDF or image (JPG/PNG) certificate up to 5 MB.
-                  </div>
-                </div>
 
-                <button type="submit" id="registerSubmitBtn" class="btn-ucsi-forest w-100">
-                  <span class="btn-label">Submit Application for Review</span>
-                </button>
-              </form>
+                  <div class="mb-3">
+                    <label for="regMotivation" class="form-label small fw-bold">Why do you want to join UCSI? *</label>
+                    <textarea
+                      class="form-control"
+                      id="regMotivation"
+                      name="motivation"
+                      rows="3"
+                      placeholder="Describe your interest in UCSI's mission, community work, and how you hope to contribute..."
+                      required
+                    ></textarea>
+                    <div class="invalid-feedback-ucsi" id="regMotivationError">Please explain why you want to join UCSI (at least 20 characters).</div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="regQualification" class="form-label small fw-bold">Qualification *</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="regQualification"
+                      name="qualification"
+                      placeholder="e.g. B.Sc. Community Development, NCE, OND, Vocational Certificate"
+                      required
+                    />
+                    <div class="invalid-feedback-ucsi" id="regQualificationError">Please state your relevant qualification.</div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="regCertificate" class="form-label small fw-bold">Upload Qualification or Certificate *</label>
+                    <div class="file-upload-box" id="certificateUploadBox">
+                      <input
+                        type="file"
+                        class="form-control"
+                        id="regCertificate"
+                        name="certificate"
+                        accept=".pdf,application/pdf,.jpg,.jpeg,image/jpeg,.png,image/png"
+                        required
+                      />
+                      <div class="form-text mt-2">
+                        Accepted formats: PDF, JPG, JPEG, or PNG. Maximum file size: 5 MB.
+                      </div>
+                      <div class="file-selected-meta d-none" id="selectedFileMeta">
+                        <div>
+                          <i class="bi bi-file-earmark-check text-primary me-1" aria-hidden="true"></i>
+                          <strong id="selectedFileName"></strong>
+                          <span class="text-muted ms-1" id="selectedFileSize"></span>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="clearCertificateBtn">Remove</button>
+                      </div>
+                    </div>
+                    <div class="invalid-feedback-ucsi" id="regCertificateError">
+                      Please upload a valid PDF or image (JPG/PNG) certificate up to 5 MB.
+                    </div>
+                  </div>
+
+                  <button type="submit" id="registerSubmitBtn" class="btn-ucsi-forest w-100">
+                    <span class="btn-label">Submit Application for Review</span>
+                  </button>
+
+                  <p class="small text-muted text-center mt-3 mb-0">
+                    Already have an official Member ID?
+                    <button type="button" class="btn btn-link btn-sm p-0 align-baseline fw-semibold" data-switch-portal="login">
+                      Sign in here
+                    </button>
+                  </p>
+                </form>
+              </div>
             </div>
           </div>
         </div>
@@ -738,12 +1167,16 @@
         }
 
         // ---------------------------------------------------------
-        // 2. MEMBERSHIP PORTAL TABS
+        // 2. MEMBERSHIP PORTAL TABS & LEFT SHOWCASE SYNC
         // ---------------------------------------------------------
         const tabButtons = Array.from(document.querySelectorAll("[data-portal-tab]"));
         const panels = {
           login: document.getElementById("panelMemberLogin"),
           register: document.getElementById("panelMemberRegister")
+        };
+        const showcases = {
+          login: document.getElementById("showcaseLogin"),
+          register: document.getElementById("showcaseRegister")
         };
 
         function activatePortalTab(tabKey) {
@@ -760,6 +1193,13 @@
             panel.classList.toggle("is-active", isMatch);
             panel.hidden = !isMatch;
           });
+          Object.keys(showcases).forEach(function (key) {
+            const showcase = showcases[key];
+            if (!showcase) return;
+            const isMatch = key === activeKey;
+            showcase.classList.toggle("is-active", isMatch);
+            showcase.hidden = !isMatch;
+          });
         }
 
         tabButtons.forEach(function (btn, index) {
@@ -774,6 +1214,12 @@
               nextBtn.focus();
               activatePortalTab(nextBtn.getAttribute("data-portal-tab"));
             }
+          });
+        });
+
+        document.querySelectorAll("[data-switch-portal]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activatePortalTab(btn.getAttribute("data-switch-portal"));
           });
         });
 
@@ -994,7 +1440,12 @@
               return;
             }
 
-            
+            setTimeout(function () {
+              regFeedback.className = "alert alert-warning mb-3";
+              regFeedback.innerHTML =
+                `<strong>Application Validated (Awaiting Backend Storage Integration):</strong> Your details and certificate (<strong>${file.name}</strong>, ${formatFileSize(file.size)}) passed client-side validation. Because no backend server or protected file storage is connected in this static frontend, your application has <strong>not</strong> been stored or approved yet. Please send your application directly to <a href="mailto:info@ucsi.org.ng" class="alert-link">info@ucsi.org.ng</a> or contact <strong>+234 803 177 4446</strong>.`;
+              setButtonLoading(regSubmitBtn, false, "Submit Application for Review", "");
+            }, 450);
           });
         }
       })();

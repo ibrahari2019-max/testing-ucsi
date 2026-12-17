@@ -1,7 +1,36 @@
 (function () {
   "use strict";
 
+  function initPreloader() {
+    const preloader = document.getElementById("ucsi-preloader");
+    const progressBar = document.getElementById("preloader-progress-bar");
+    if (!preloader) return;
+
+    let preloaderDone = false;
+    function dismissPreloader() {
+      if (preloaderDone) return;
+      preloaderDone = true;
+      if (progressBar) progressBar.style.width = "100%";
+      setTimeout(function () {
+        preloader.classList.add("is-hidden");
+        document.body.classList.remove("preloader-active");
+      }, 180);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (params.get("autostart") === "1" || reduced || document.readyState === "complete") {
+      dismissPreloader();
+    } else {
+      window.addEventListener("load", function () {
+        setTimeout(dismissPreloader, 240);
+      });
+      setTimeout(dismissPreloader, 1500);
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    initPreloader();
     const yearEl = document.getElementById("currentYear");
     if (yearEl) {
       yearEl.textContent = String(new Date().getFullYear());

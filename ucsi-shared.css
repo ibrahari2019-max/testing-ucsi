@@ -42,8 +42,65 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+body.preloader-active {
+  overflow: hidden;
+}
+
 img {
   max-width: 100%;
+}
+
+/* -----------------------------------------------------------
+   PRELOADER
+----------------------------------------------------------- */
+#ucsi-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ucsi-white);
+  padding: 1.5rem;
+  transition: opacity 0.45s var(--ucsi-ease), visibility 0.45s var(--ucsi-ease);
+}
+
+#ucsi-preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-inner {
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+}
+
+.preloader-logo-img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin: 0 auto 1.25rem;
+  display: block;
+}
+
+.preloader-progress-track {
+  width: 100%;
+  max-width: 220px;
+  height: 3px;
+  margin: 0 auto;
+  background-color: #E2E8F0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.preloader-progress-bar {
+  height: 100%;
+  width: 28%;
+  background-color: var(--ucsi-blue);
+  border-radius: 2px;
+  transition: width 0.25s var(--ucsi-ease);
 }
 
 h1, h2, h3, h4, h5, .font-heading {
@@ -746,7 +803,9 @@ a:hover {
   .btn-ucsi-primary,
   .btn-ucsi-forest,
   .btn-ucsi-outline,
-  .nav-link-ucsi::after {
+  .nav-link-ucsi::after,
+  #ucsi-preloader,
+  .preloader-progress-bar {
     transition: none;
   }
 }

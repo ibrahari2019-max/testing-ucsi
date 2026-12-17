@@ -305,9 +305,16 @@
         }
       }
     </style>
+    <noscript><style>#ucsi-preloader{display:none!important;}body.preloader-active{overflow:auto!important;}</style></noscript>
   </head>
-  <body>
+  <body class="preloader-active">
     <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div id="ucsi-preloader" role="status" aria-live="polite" aria-label="Loading News and Updates">
+      <div class="preloader-inner">
+        <img src="logo.jpeg" class="preloader-logo-img" alt="UCSI Logo" referrerpolicy="no-referrer" />
+        <div class="preloader-progress-track" aria-hidden="true"><div id="preloader-progress-bar" class="preloader-progress-bar"></div></div>
+      </div>
+    </div>
 
     <header id="site-header" class="site-header">
       <div class="container">

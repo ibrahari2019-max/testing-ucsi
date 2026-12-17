@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<noscript><style>#ucsi-preloader{display:none!important;}body.preloader-active{overflow:auto!important;}</style></noscript>
 
 <style>
 :root {
@@ -47,6 +48,85 @@ body {
     color: var(--ink);
     background: var(--white);
     overflow-x: clip;
+}
+
+body.preloader-active {
+    overflow: hidden;
+}
+
+/* =========================
+   PRELOADER
+========================= */
+#ucsi-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cream);
+    padding: 24px;
+    transition: opacity .42s ease, visibility .42s ease;
+}
+
+#ucsi-preloader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.preloader-inner {
+    max-width: 340px;
+    width: 100%;
+    text-align: center;
+}
+
+.p2p-preloader-emblem {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--plum);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    box-shadow: 0 0 0 6px rgba(231, 124, 105, 0.18);
+}
+
+.p2p-preloader-label {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--plum);
+    margin-bottom: 4px;
+}
+
+.p2p-preloader-sub {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.preloader-progress-track {
+    width: 100%;
+    max-width: 210px;
+    height: 3px;
+    margin: 0 auto;
+    background: rgba(67, 35, 62, 0.14);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.preloader-progress-bar {
+    height: 100%;
+    width: 28%;
+    background: linear-gradient(90deg, var(--plum) 0%, var(--coral) 100%);
+    border-radius: 2px;
+    transition: width .25s ease;
 }
 
 a {
@@ -192,6 +272,7 @@ header {
     top: 0;
     z-index: 1000;
     background: rgba(255,255,255,.97);
+    -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
     transition: box-shadow .3s ease;
@@ -343,6 +424,15 @@ header.scrolled {
     color: var(--plum);
     font-size: 23px;
     cursor: pointer;
+    padding: 6px;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-toggle i {
+    pointer-events: none;
 }
 
 /* =========================
@@ -1431,7 +1521,7 @@ footer {
     }
 
     .menu-toggle {
-        display: block;
+        display: inline-flex;
     }
 
     .nav-links {
@@ -1778,7 +1868,20 @@ footer {
 </style>
 </head>
 
-<body>
+<body class="preloader-active">
+
+<div id="ucsi-preloader" role="status" aria-live="polite" aria-label="Loading P2P Girls">
+    <div class="preloader-inner">
+        <div class="p2p-preloader-emblem" aria-hidden="true">
+            <i class="fas fa-people-group"></i>
+        </div>
+        <div class="p2p-preloader-label">P2P Girls</div>
+        <div class="p2p-preloader-sub">A UCSI Initiative</div>
+        <div class="preloader-progress-track" aria-hidden="true">
+            <div id="preloader-progress-bar" class="preloader-progress-bar"></div>
+        </div>
+    </div>
+</div>
 
 <!-- TOP BAR -->
 <div class="topbar">
@@ -2498,6 +2601,8 @@ footer {
                     <textarea id="message" placeholder="Tell us a little about your school and what you need..."></textarea>
                 </div>
 
+                <div id="schoolFormFeedback" style="display:none;padding:12px 14px;border-radius:6px;margin-bottom:14px;font-size:13px;line-height:1.6;" role="alert" aria-live="polite"></div>
+
                 <button type="submit" class="btn btn-primary">
                     <i class="fab fa-whatsapp"></i> Send School Invitation
                 </button>
@@ -2582,13 +2687,45 @@ footer {
 
 <script>
 /* =========================
+   PRELOADER
+========================= */
+
+(function () {
+    const preloader = document.getElementById('ucsi-preloader');
+    const progressBar = document.getElementById('preloader-progress-bar');
+    if (!preloader) return;
+
+    let preloaderDone = false;
+    function dismissPreloader() {
+        if (preloaderDone) return;
+        preloaderDone = true;
+        if (progressBar) progressBar.style.width = '100%';
+        setTimeout(() => {
+            preloader.classList.add('is-hidden');
+            document.body.classList.remove('preloader-active');
+        }, 180);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (params.get('autostart') === '1' || reduced || document.readyState === 'complete') {
+        dismissPreloader();
+    } else {
+        window.addEventListener('load', () => {
+            setTimeout(dismissPreloader, 240);
+        });
+        setTimeout(dismissPreloader, 1500);
+    }
+})();
+
+/* =========================
    STICKY HEADER SHADOW
 ========================= */
 
 const header = document.getElementById('header');
 
 window.addEventListener('scroll', () => {
-    header.classList.toggle('scrolled', window.scrollY > 30);
+    if (header) header.classList.toggle('scrolled', window.scrollY > 30);
 });
 
 /* =========================
@@ -2598,36 +2735,51 @@ window.addEventListener('scroll', () => {
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
 
-menuToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('active');
-
-    menuToggle.innerHTML = isOpen
-        ? '<i class="fas fa-xmark"></i>'
-        : '<i class="fas fa-bars"></i>';
-
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-});
-
-/* Close navigation when a link is clicked */
-
-document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-
-        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
-        menuToggle.setAttribute('aria-expanded', 'false');
-    });
-});
-
-/* Close menus when clicking outside */
-
-document.addEventListener('click', (e) => {
-    if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
-        navLinks.classList.remove('active');
-        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
-        menuToggle.setAttribute('aria-expanded', 'false');
+function setMenuState(isOpen) {
+    if (!menuToggle || !navLinks) return;
+    navLinks.classList.toggle('active', isOpen);
+    const icon = menuToggle.querySelector('i');
+    if (icon) {
+        icon.className = isOpen ? 'fas fa-xmark' : 'fas fa-bars';
+    } else {
+        menuToggle.innerHTML = isOpen
+            ? '<i class="fas fa-xmark"></i>'
+            : '<i class="fas fa-bars"></i>';
     }
-});
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+}
+
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMenuState(!navLinks.classList.contains('active'));
+    });
+
+    /* Close navigation when a link is clicked */
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            setMenuState(false);
+        });
+    });
+
+    /* Close menus when clicking outside */
+    document.addEventListener('click', (e) => {
+        if (!navLinks.classList.contains('active')) return;
+        const target = e.target;
+        const clickedToggle = target === menuToggle || menuToggle.contains(target) || (target.closest && target.closest('#menuToggle'));
+        if (!navLinks.contains(target) && !clickedToggle) {
+            setMenuState(false);
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+            setMenuState(false);
+            menuToggle.focus();
+        }
+    });
+}
 
 /* =========================
    SCROLL REVEAL
@@ -2652,21 +2804,30 @@ document.querySelectorAll('.reveal').forEach(element => {
    SCHOOL FORM TO WHATSAPP
 ========================= */
 
-document.getElementById('schoolForm').addEventListener('submit', function(e) {
-    e.preventDefault();
+const schoolForm = document.getElementById('schoolForm');
+const schoolFormFeedback = document.getElementById('schoolFormFeedback');
+if (schoolForm) {
+    schoolForm.addEventListener('submit', function(e) {
+        e.preventDefault();
 
-    const school = document.getElementById('schoolName').value.trim();
-    const contact = document.getElementById('contactPerson').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const girls = document.getElementById('girlsCount').value;
-    const message = document.getElementById('message').value.trim();
+        const school = document.getElementById('schoolName').value.trim();
+        const contact = document.getElementById('contactPerson').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const girls = document.getElementById('girlsCount').value;
+        const message = document.getElementById('message').value.trim();
 
-    if (!school || !contact || !phone || !girls) {
-        alert('Please complete all required fields.');
-        return;
-    }
+        if (!school || !contact || !phone || !girls) {
+            if (schoolFormFeedback) {
+                schoolFormFeedback.style.display = 'block';
+                schoolFormFeedback.style.background = '#fef2f2';
+                schoolFormFeedback.style.border = '1px solid #fecaca';
+                schoolFormFeedback.style.color = '#991b1b';
+                schoolFormFeedback.textContent = 'Please complete all required fields before sending your school invitation.';
+            }
+            return;
+        }
 
-    const whatsappMessage =
+        const whatsappMessage =
 `Hello P2P Girls / UCSI Team,
 
 I would like to invite P2P Girls to our school.
@@ -2685,21 +2846,38 @@ We look forward to hearing from your team.
 
 Thank you.`;
 
-    // UCSI's first contact number, without the + sign.
-    const whatsappNumber = '2347040221995';
+        // UCSI's first contact number, without the + sign.
+        const whatsappNumber = '2347040221995';
 
-    const whatsappURL =
-        'https://wa.me/' + whatsappNumber +
-        '?text=' + encodeURIComponent(whatsappMessage);
+        const whatsappURL =
+            'https://wa.me/' + whatsappNumber +
+            '?text=' + encodeURIComponent(whatsappMessage);
 
-    window.open(whatsappURL, '_blank', 'noopener,noreferrer');
-});
+        if (schoolFormFeedback) {
+            schoolFormFeedback.style.display = 'block';
+            schoolFormFeedback.style.background = '#faf6f0';
+            schoolFormFeedback.style.border = '1px solid #e77c69';
+            schoolFormFeedback.style.color = '#43233e';
+            schoolFormFeedback.innerHTML =
+                '<strong>Invitation Prepared:</strong> Opening WhatsApp to send your school enquiry to UCSI (+234 704 022 1995). <a href="' + whatsappURL + '" target="_blank" rel="noopener noreferrer" style="color:var(--plum);font-weight:700;text-decoration:underline;">Click here if WhatsApp did not open automatically.</a>';
+        }
+
+        try {
+            window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+        } catch (err) {
+            // Inline fallback link already rendered above
+        }
+    });
+}
 
 /* =========================
    CURRENT YEAR
 ========================= */
 
-document.getElementById('year').textContent = new Date().getFullYear();
+const yearEl = document.getElementById('year');
+if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+}
 
 </script>
 

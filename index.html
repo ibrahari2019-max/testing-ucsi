@@ -4016,6 +4016,7 @@
         height: auto;
       }
     </style>
+    <noscript><style>#ucsi-preloader{display:none!important;}body.preloader-active{overflow:auto!important;}</style></noscript>
   </head>
   <body class="preloader-active">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -6044,13 +6045,14 @@ document.addEventListener("DOMContentLoaded", function () {
           }, 200);
         }
 
-        if (new URLSearchParams(window.location.search).get("autostart") === "1") {
+        const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (new URLSearchParams(window.location.search).get("autostart") === "1" || reducedMotion || document.readyState === "complete") {
           dismissPreloader();
         } else {
           window.addEventListener("load", function () {
             setTimeout(dismissPreloader, 300);
           });
-          setTimeout(dismissPreloader, 1800);
+          setTimeout(dismissPreloader, 1500);
         }
 
         // Mobile drawer close

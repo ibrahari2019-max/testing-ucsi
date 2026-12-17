@@ -1140,12 +1140,74 @@
         transition-duration: .01ms !important;
       }
     }
+
+    body.preloader-active {
+      overflow: hidden;
+    }
+
+    #ucsi-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FFFFFF;
+      padding: 1.5rem;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #ucsi-preloader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-inner {
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .preloader-logo-img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin: 0 auto 1.25rem;
+      display: block;
+    }
+
+    .preloader-progress-track {
+      width: 100%;
+      max-width: 220px;
+      height: 3px;
+      margin: 0 auto;
+      background-color: #E2E8F0;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .preloader-progress-bar {
+      height: 100%;
+      width: 28%;
+      background-color: var(--ucsi-blue);
+      border-radius: 2px;
+      transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
   </style>
+  <noscript><style>#ucsi-preloader{display:none!important;}body.preloader-active{overflow:auto!important;}</style></noscript>
 </head>
 
-<body>
+<body class="preloader-active">
 
 <a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div id="ucsi-preloader" role="status" aria-live="polite" aria-label="Loading Our Programmes">
+  <div class="preloader-inner">
+    <img src="logo.jpeg" class="preloader-logo-img" alt="UCSI Logo" referrerpolicy="no-referrer" />
+    <div class="preloader-progress-track" aria-hidden="true"><div id="preloader-progress-bar" class="preloader-progress-bar"></div></div>
+  </div>
+</div>
 
 <!-- =========================================
      MAIN NAVIGATION
@@ -1908,6 +1970,28 @@
 <script>
 (function () {
   "use strict";
+
+  const preloader = document.getElementById("ucsi-preloader");
+  const progressBar = document.getElementById("preloader-progress-bar");
+  let preloaderDone = false;
+  function dismissPreloader() {
+    if (preloaderDone || !preloader) return;
+    preloaderDone = true;
+    if (progressBar) progressBar.style.width = "100%";
+    setTimeout(function () {
+      preloader.classList.add("is-hidden");
+      document.body.classList.remove("preloader-active");
+    }, 180);
+  }
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (new URLSearchParams(window.location.search).get("autostart") === "1" || reducedMotion || document.readyState === "complete") {
+    dismissPreloader();
+  } else {
+    window.addEventListener("load", function () {
+      setTimeout(dismissPreloader, 240);
+    });
+    setTimeout(dismissPreloader, 1500);
+  }
 
   /* =========================================
      GENERAL ELEMENTS

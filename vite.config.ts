@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
@@ -32,7 +33,7 @@ export default defineConfig(() => {
               if (/\.(png|jpe?g|webp|svg|ico)$/i.test(file) || /^(ucsi-shared|p2p-shared)\.(css|js)$/.test(file)) {
                 const srcFile = path.resolve(__dirname, file);
                 const destFile = path.resolve(distDir, file);
-                if (fs.statSync(srcFile).isFile() && !fs.existsSync(destFile)) {
+                if (fs.statSync(srcFile).isFile()) {
                   fs.copyFileSync(srcFile, destFile);
                 }
               }
