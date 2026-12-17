@@ -1,0 +1,2764 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Programmes & Events | UCSI</title>
+  <meta name="description" content="Explore the programmes, community activities and development initiatives of United Community Support Initiative.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --ucsi-navy: #1E293B;
+      --ucsi-navy-dark: #0F172A;
+      --ucsi-blue: #1D4ED8;
+      --ucsi-green: #20754b;
+      --ucsi-green-bright: #258052;
+      --ucsi-ivory: #F8FAFC;
+      --ucsi-charcoal: #1E293B;
+      --ucsi-muted: #64748B;
+      --ucsi-hairline: #E2E8F0;
+      --ucsi-font: "Plus Jakarta Sans", sans-serif;
+      --ucsi-radius: 8px;
+      --ucsi-shadow: 0 12px 32px rgba(0,0,0,.07);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--ucsi-font);
+      color: var(--ucsi-charcoal);
+      background: #fff;
+      line-height: 1.7;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--ucsi-font);
+      letter-spacing: -.025em;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ucsi-blue);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(100% - 40px, 1200px);
+      max-width: 1200px;
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 9999;
+      padding: 12px 20px;
+      background: var(--ucsi-navy);
+      color: white;
+    }
+
+    .skip-link:focus {
+      left: 15px;
+      top: 15px;
+    }
+
+    /* =========================================
+       NAVIGATION
+    ========================================= */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+      background: var(--ucsi-navy-dark);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+    }
+
+    .navbar-ucsi {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: .85rem;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      background: white;
+      border-radius: 50%;
+      padding: 3px;
+    }
+
+    .brand-text-col {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: white;
+      letter-spacing: .03em;
+    }
+
+    .brand-sub-text {
+      font-size: .625rem;
+      font-weight: 600;
+      color: #94A3B8;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 1.4rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-item-ucsi {
+      position: relative;
+    }
+
+    .nav-link-ucsi {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .5rem 0;
+      font-size: .875rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      white-space: nowrap;
+    }
+
+    .nav-link-ucsi:hover,
+    .nav-link-ucsi.is-active {
+      color: white;
+    }
+
+    .nav-dropdown-panel {
+      position: absolute;
+      top: calc(100% + .4rem);
+      left: 0;
+      min-width: 245px;
+      background: white;
+      border: 1px solid var(--ucsi-hairline);
+      border-radius: var(--ucsi-radius);
+      box-shadow: var(--ucsi-shadow);
+      padding: .45rem 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: .2s ease;
+      z-index: 1050;
+    }
+
+    .nav-item-ucsi.has-dropdown:hover .nav-dropdown-panel,
+    .nav-item-ucsi.has-dropdown:focus-within .nav-dropdown-panel,
+    .nav-item-ucsi.has-dropdown.is-open .nav-dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .nav-dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .65rem 1.15rem;
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--ucsi-charcoal);
+    }
+
+    .nav-dropdown-item:hover,
+    .nav-dropdown-item.is-current {
+      background: #F8FAFC;
+      color: var(--ucsi-green);
+    }
+
+    .nav-dropdown-divider {
+      margin: .35rem 0;
+      border-top: 1px solid var(--ucsi-hairline);
+    }
+
+    .nav-dropdown-subitem {
+      padding-left: 1.85rem;
+      font-size: .825rem;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .nav-cta-group {
+      display: none;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .btn-nav-member,
+    .btn-nav-donate {
+      border-radius: 6px;
+      padding: .55rem 1rem;
+      font-size: .85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .btn-nav-member {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,.4);
+    }
+
+    .btn-nav-member:hover {
+      background: rgba(255,255,255,.1);
+      color: white;
+    }
+
+    .btn-nav-donate {
+      background: var(--ucsi-blue);
+      color: white;
+      border: 1px solid var(--ucsi-blue);
+    }
+
+    .btn-nav-donate:hover {
+      background: #1E40AF;
+      color: white;
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 6px;
+      background: transparent;
+      color: white;
+      font-size: 25px;
+    }
+
+    .offcanvas-ucsi {
+      background: white;
+      max-width: 340px;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .mobile-nav-item {
+      border-bottom: 1px solid var(--ucsi-hairline);
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 50px;
+      padding: .75rem .25rem;
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--ucsi-charcoal);
+      background: transparent;
+      border: 0;
+      text-align: left;
+    }
+
+    .mobile-submenu {
+      display: none;
+      padding: 0 0 .75rem .75rem;
+    }
+
+    .mobile-submenu.is-open {
+      display: block;
+    }
+
+    .mobile-submenu a {
+      display: block;
+      padding: .45rem .5rem;
+      font-size: .9rem;
+      color: var(--ucsi-muted);
+    }
+
+    @media (min-width: 992px) {
+      .desktop-nav,
+      .nav-cta-group {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    @media (min-width: 992px) and (max-width: 1199px) {
+      .navbar-ucsi { gap: .8rem; }
+      .desktop-nav { gap: .85rem; }
+      .nav-link-ucsi { font-size: .79rem; }
+      .brand-logo-img { width: 42px; height: 42px; }
+      .brand-title-text { font-size: 1.05rem; }
+      .btn-nav-member, .btn-nav-donate {
+        padding: .45rem .7rem;
+        font-size: .78rem;
+      }
+    }
+
+    /* =========================================
+       PAGE HERO
+    ========================================= */
+
+    .programme-hero {
+      position: relative;
+      padding: 54px 0 52px;
+      background: #F7F9F7;
+      border-bottom: 1px solid #E6ECE7;
+      overflow: hidden;
+      transition: background .3s ease;
+    }
+
+    .programme-hero::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      right: -130px;
+      top: -200px;
+      background: rgba(39,128,82,.06);
+      pointer-events: none;
+    }
+
+    .about-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .8rem;
+      font-weight: 600;
+      color: #6B7B70;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-breadcrumb a {
+      color: var(--ucsi-green);
+    }
+
+    .about-page-title {
+      margin: 0;
+      color: #142C21;
+      font-size: clamp(30px, 4vw, 46px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -1.4px;
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+    }
+
+    .about-page-title span {
+      color: var(--ucsi-green-bright);
+    }
+
+    .about-hero-description {
+      max-width: 690px;
+      margin: 1rem 0 0;
+      color: var(--ucsi-muted);
+      font-size: .97rem;
+      line-height: 1.85;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =========================================
+       PROGRAMME LISTING
+    ========================================= */
+
+    .programmes-section {
+      padding: 88px 0 100px;
+      background: white;
+    }
+
+    .programmes-heading {
+      max-width: 700px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ucsi-green);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .section-label::before,
+    .section-label::after {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--ucsi-green);
+    }
+
+    .programmes-heading h2 {
+      color: #193A29;
+      font-size: clamp(27px, 3.5vw, 37px);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .programmes-heading p {
+      color: var(--ucsi-muted);
+      font-size: .95rem;
+      line-height: 1.85;
+      margin: 0;
+    }
+
+    .programmes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+    }
+
+    .programme-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: white;
+      border: 1px solid #E7EEE8;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+      animation: cardReveal .65s ease both;
+    }
+
+    .programme-card:hover {
+      transform: translateY(-7px);
+      border-color: #C8DFCF;
+      box-shadow: 0 18px 40px rgba(25,65,40,.09);
+    }
+
+    .programme-image {
+      position: relative;
+      height: 225px;
+      overflow: hidden;
+      background: #EDF5EF;
+    }
+
+    .programme-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+
+    .programme-card:hover .programme-image img {
+      transform: scale(1.06);
+    }
+
+    .programme-tag {
+      position: absolute;
+      left: 17px;
+      bottom: 16px;
+      padding: 7px 12px;
+      border-radius: 4px;
+      background: white;
+      color: var(--ucsi-green);
+      font-size: .7rem;
+      font-weight: 800;
+      box-shadow: 0 3px 12px rgba(0,0,0,.1);
+    }
+
+    .programme-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 23px 23px 20px;
+    }
+
+    .programme-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      color: #829087;
+      font-size: .68rem;
+      font-weight: 600;
+    }
+
+    .programme-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .programme-meta i {
+      color: var(--ucsi-green);
+      font-size: .85rem;
+    }
+
+    .programme-content h3 {
+      color: #193A29;
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.5;
+      margin-bottom: 11px;
+      transition: color .3s ease;
+    }
+
+    .programme-card:hover .programme-content h3 {
+      color: var(--ucsi-green);
+    }
+
+    .programme-content p {
+      color: #718077;
+      font-size: .85rem;
+      line-height: 1.85;
+      margin-bottom: 22px;
+    }
+
+    .programme-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 16px;
+      margin-top: auto;
+      border-top: 1px solid #EDF0ED;
+    }
+
+    .programme-category {
+      color: #16834B;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    .view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 5px;
+      background: #EDF6EF;
+      color: var(--ucsi-green);
+      font-family: inherit;
+      font-size: .76rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .view-btn:hover {
+      background: var(--ucsi-green);
+      color: white;
+    }
+
+    .view-btn i {
+      transition: transform .25s ease;
+    }
+
+    .view-btn:hover i {
+      transform: translateX(4px);
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================
+       PROGRAMME DETAILS
+    ========================================= */
+
+    #programmeDetails {
+      display: none;
+      padding: 65px 0 95px;
+      background: white;
+    }
+
+    #programmeDetails.show {
+      display: block;
+      animation: detailReveal .45s ease both;
+    }
+
+    #programmeListing.hide {
+      display: none;
+    }
+
+    @keyframes detailReveal {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 35px;
+      padding: 10px 16px;
+      background: white;
+      border: 1px solid #DCE7DE;
+      border-radius: 5px;
+      color: var(--ucsi-green);
+      font-family: inherit;
+      font-size: .85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--ucsi-green);
+      border-color: var(--ucsi-green);
+      color: white;
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      gap: 55px;
+      align-items: start;
+    }
+
+    .detail-photos {
+      min-width: 0;
+    }
+
+    .detail-main-image {
+      width: 100%;
+      height: 410px;
+      overflow: hidden;
+      background: #EDF5EF;
+      border-radius: 9px;
+      border: 1px solid #E4ECE5;
+    }
+
+    .detail-main-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: opacity .25s ease;
+    }
+
+    .gallery-title {
+      color: #193A29;
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 27px 0 15px;
+    }
+
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .gallery-image {
+      height: 105px;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .gallery-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .3s ease;
+    }
+
+    .gallery-image:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-image.selected {
+      border-color: var(--ucsi-green);
+      box-shadow: 0 0 0 2px rgba(32,117,75,.12);
+    }
+
+    .detail-info {
+      min-width: 0;
+    }
+
+    .detail-category {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      background: #EDF6EF;
+      color: var(--ucsi-green);
+      border-radius: 4px;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+      margin-bottom: 17px;
+    }
+
+    .detail-info > h2 {
+      color: #193A29;
+      font-size: clamp(25px, 3vw, 33px);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .detail-info > p {
+      color: var(--ucsi-muted);
+      font-size: .9rem;
+      line-height: 1.9;
+      margin-bottom: 25px;
+    }
+
+    .detail-info h3 {
+      color: #193A29;
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 28px 0 12px;
+    }
+
+    .detail-info #detailAbout {
+      margin-bottom: 15px;
+    }
+
+    #detailFocus {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #detailFocus li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      color: #64748B;
+      font-size: .87rem;
+      border-bottom: 1px solid #F0F2F0;
+    }
+
+    #detailFocus li i {
+      color: var(--ucsi-green);
+      margin-top: 4px;
+      font-size: .9rem;
+    }
+
+    .event-information {
+      margin-top: 32px;
+      padding: 24px;
+      background: #F7FAF7;
+      border: 1px solid #E5ECE6;
+      border-radius: 8px;
+    }
+
+    .event-information h3 {
+      margin: 0 0 20px;
+      font-size: 1rem;
+    }
+
+    .event-info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 13px 0;
+      border-top: 1px solid #E5ECE6;
+    }
+
+    .event-info-row > i {
+      color: var(--ucsi-green);
+      font-size: 19px;
+      margin-top: 2px;
+    }
+
+    .event-info-row div {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .event-info-row strong {
+      color: #193A29;
+      font-size: .8rem;
+    }
+
+    .event-info-row span {
+      color: var(--ucsi-muted);
+      font-size: .83rem;
+    }
+
+    /* =========================================
+       CTA
+    ========================================= */
+
+    .about-cta {
+      padding: 68px 0;
+      background: #F1F6F2;
+      border-top: 1px solid #E4ECE5;
+    }
+
+    .about-cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .about-cta h2 {
+      color: #193A29;
+      font-size: clamp(23px, 3vw, 32px);
+      font-weight: 800;
+      margin-bottom: 9px;
+    }
+
+    .about-cta p {
+      color: var(--ucsi-muted);
+      font-size: .9rem;
+      margin: 0;
+    }
+
+    .btn-ucsi-primary,
+    .btn-ucsi-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: .87rem;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .btn-ucsi-primary {
+      border: 1px solid var(--ucsi-green);
+      background: var(--ucsi-green);
+      color: white;
+    }
+
+    .btn-ucsi-primary:hover {
+      background: #165B39;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .btn-ucsi-outline {
+      border: 1px solid #CBD8CE;
+      background: transparent;
+      color: #193A29;
+    }
+
+    .btn-ucsi-outline:hover {
+      background: white;
+      border-color: var(--ucsi-green);
+      color: var(--ucsi-green);
+    }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+
+    .ucsi-footer {
+      background: var(--ucsi-navy-dark);
+      color: #F8FAFC;
+    }
+
+    .footer-main-band {
+      padding: 4rem 0 3.5rem;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .footer-col-title {
+      font-size: .8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: #93C5FD;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-links-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links-list li {
+      margin-bottom: .65rem;
+    }
+
+    .footer-links-list a {
+      color: #CBD5E1;
+      font-size: .9rem;
+    }
+
+    .footer-links-list a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: #CBD5E1;
+      font-size: .85rem;
+      margin-bottom: 13px;
+    }
+
+    .footer-contact-item i {
+      color: #93C5FD;
+      margin-top: 4px;
+    }
+
+    .footer-contact-item a {
+      color: #CBD5E1;
+    }
+
+    .footer-contact-item a:hover {
+      color: white;
+    }
+
+    .footer-bottom-band {
+      padding: 1.75rem 0;
+      font-size: .83rem;
+      color: #94A3B8;
+    }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+
+    @media (max-width: 991.98px) {
+      .programmes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .detail-photos {
+        order: 1;
+      }
+
+      .detail-info {
+        order: 2;
+      }
+
+      .programme-hero {
+        padding: 43px 0;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .programmes-section {
+        padding: 65px 0 75px;
+      }
+
+      .programmes-heading {
+        margin-bottom: 35px;
+      }
+
+      .programme-image {
+        height: 215px;
+      }
+
+      .programme-hero {
+        padding: 38px 0;
+      }
+
+      .detail-main-image {
+        height: 350px;
+      }
+
+      .about-cta-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .about-cta-actions {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .container {
+        width: min(100% - 30px, 1200px);
+      }
+
+      .navbar-ucsi {
+        min-height: 72px;
+        gap: .75rem;
+      }
+
+      .brand-lockup {
+        min-width: 0;
+        flex: 1;
+        gap: .6rem;
+      }
+
+      .brand-logo-img {
+        width: 40px;
+        height: 40px;
+      }
+
+      .brand-title-text {
+        font-size: 1.05rem;
+      }
+
+      .brand-sub-text {
+        font-size: .56rem;
+        white-space: normal;
+      }
+
+      .programmes-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .programme-image {
+        height: 225px;
+      }
+
+      .programme-content {
+        padding: 21px 20px;
+      }
+
+      .programme-content h3 {
+        font-size: 1.02rem;
+      }
+
+      .programme-meta {
+        font-size: .63rem;
+      }
+
+      #programmeDetails {
+        padding: 45px 0 65px;
+      }
+
+      .detail-main-image {
+        height: 290px;
+      }
+
+      .gallery-image {
+        height: 85px;
+      }
+
+      .event-information {
+        padding: 20px;
+      }
+
+      .about-cta-actions {
+        flex-direction: column;
+      }
+
+      .about-cta-actions a {
+        width: 100%;
+      }
+
+      .footer-main-band {
+        padding: 3rem 0;
+      }
+
+      .footer-bottom-band {
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- =========================================
+     MAIN NAVIGATION
+========================================== -->
+
+<header id="site-header" class="site-header">
+  <div class="container">
+
+    <nav class="navbar-ucsi" aria-label="Main navigation">
+
+      <a href="index.html" class="brand-lockup" aria-label="United Community Support Initiative Home">
+
+        <img src="logo.jpeg" class="brand-logo-img" alt="UCSI Emblem">
+
+        <span class="brand-text-col">
+          <span class="brand-title-text">UNITED</span>
+          <span class="brand-sub-text">Community Support Initiative</span>
+        </span>
+
+      </a>
+
+      <ul class="desktop-nav">
+
+        <li class="nav-item-ucsi">
+          <a class="nav-link-ucsi" href="index.html">Home</a>
+        </li>
+
+        <li class="nav-item-ucsi has-dropdown">
+
+          <a class="nav-link-ucsi" href="who-are-we.html" aria-haspopup="true" aria-expanded="false">
+            About Us <i class="bi bi-chevron-down small"></i>
+          </a>
+
+          <div class="nav-dropdown-panel" role="menu">
+            <a class="nav-dropdown-item" href="who-are-we.html" role="menuitem">
+              <span>Who We Are</span>
+              <i class="bi bi-arrow-right small"></i>
+            </a>
+
+            <div class="nav-dropdown-divider" role="separator"></div>
+
+            <a class="nav-dropdown-item" href="governance.html" role="menuitem">
+              <span>Governance</span>
+              <i class="bi bi-arrow-right small"></i>
+            </a>
+            <a class="nav-dropdown-item nav-dropdown-subitem" href="governance.html#board-of-trustees" role="menuitem">Board of Trustees</a>
+            <a class="nav-dropdown-item nav-dropdown-subitem" href="governance.html#advisory-board" role="menuitem">Advisory Board</a>
+            <a class="nav-dropdown-item nav-dropdown-subitem" href="governance.html#management-team" role="menuitem">Management Team</a>
+          </div>
+
+        </li>
+
+        <li class="nav-item-ucsi">
+          <a class="nav-link-ucsi is-active" href="programmes.html">Our Programmes</a>
+        </li>
+
+        <li class="nav-item-ucsi">
+          <a class="nav-link-ucsi" href="p2p-girls.html">P2P Girls</a>
+        </li>
+
+        <li class="nav-item-ucsi">
+          <a class="nav-link-ucsi" href="news.html">News &amp; Updates</a>
+        </li>
+
+        <li class="nav-item-ucsi">
+          <a class="nav-link-ucsi" href="contact.html">Contact Us</a>
+        </li>
+
+      </ul>
+
+      <div class="nav-cta-group">
+        <a href="join.html" class="btn btn-nav-member">Join Us</a>
+        <a href="donate.html" class="btn btn-nav-donate">Donate</a>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#mobileNavDrawer"
+        aria-controls="mobileNavDrawer"
+        aria-label="Open navigation menu">
+
+        <i class="bi bi-list"></i>
+
+      </button>
+
+    </nav>
+  </div>
+</header>
+
+
+<!-- =========================================
+     MOBILE NAVIGATION
+========================================== -->
+
+<div class="offcanvas offcanvas-end offcanvas-ucsi"
+     tabindex="-1"
+     id="mobileNavDrawer"
+     aria-labelledby="mobileNavDrawerLabel">
+
+  <div class="offcanvas-header border-bottom">
+
+    <div class="d-flex align-items-center gap-2" id="mobileNavDrawerLabel">
+
+      <img src="logo.jpeg"
+           style="width:36px;height:36px;object-fit:contain;"
+           alt="UCSI Logo">
+
+      <span class="fw-bold text-dark">UNITED Menu</span>
+
+    </div>
+
+    <button type="button"
+            class="btn-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close"></button>
+
+  </div>
+
+  <div class="offcanvas-body d-flex flex-column justify-content-between">
+
+    <ul class="mobile-nav-list">
+
+      <li class="mobile-nav-item">
+        <a href="index.html" class="mobile-nav-link" data-mobile-nav-close>
+          Home
+        </a>
+      </li>
+
+      <li class="mobile-nav-item">
+
+        <button type="button"
+                class="mobile-nav-link"
+                data-mobile-accordion="mobile-about-sub"
+                aria-expanded="false">
+
+          <span>About Us</span>
+          <i class="bi bi-chevron-down small"></i>
+
+        </button>
+
+        <div id="mobile-about-sub" class="mobile-submenu">
+
+          <a href="who-are-we.html" data-mobile-nav-close>Who We Are</a>
+          <a href="governance.html" data-mobile-nav-close>Governance</a>
+          <a href="governance.html#board-of-trustees" class="nav-dropdown-subitem" data-mobile-nav-close>Board of Trustees</a>
+          <a href="governance.html#advisory-board" class="nav-dropdown-subitem" data-mobile-nav-close>Advisory Board</a>
+          <a href="governance.html#management-team" class="nav-dropdown-subitem" data-mobile-nav-close>Management Team</a>
+
+        </div>
+
+      </li>
+
+      <li class="mobile-nav-item">
+        <a href="programmes.html" class="mobile-nav-link" data-mobile-nav-close>
+          Our Programmes
+        </a>
+      </li>
+
+      <li class="mobile-nav-item">
+        <a href="p2p-girls.html" class="mobile-nav-link" data-mobile-nav-close>
+          P2P Girls
+        </a>
+      </li>
+
+      <li class="mobile-nav-item">
+        <a href="news.html" class="mobile-nav-link" data-mobile-nav-close>
+          News &amp; Updates
+        </a>
+      </li>
+
+      <li class="mobile-nav-item">
+        <a href="contact.html" class="mobile-nav-link" data-mobile-nav-close>
+          Contact Us
+        </a>
+      </li>
+
+    </ul>
+
+    <div class="d-grid gap-2 pt-4">
+      <a href="join.html" class="btn btn-outline-primary">Join Us</a>
+      <a href="donate.html" class="btn btn-primary">Donate</a>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- =========================================
+     MAIN CONTENT
+========================================== -->
+
+<main id="main-content">
+
+  <!-- PAGE HERO -->
+
+  <section class="programme-hero">
+
+    <div class="container">
+
+      <div class="about-breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="bi bi-chevron-right"></i>
+        <span>Our Programmes</span>
+      </div>
+
+      <h1 class="about-page-title" id="heroTitle">
+        Building Stronger Communities Through <span>Action</span>
+      </h1>
+
+      <p class="about-hero-description" id="heroDescription">
+        Explore the programmes, activities and community initiatives through
+        which UCSI works to create meaningful and lasting impact.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================
+       PROGRAMME LISTING
+  ========================================== -->
+
+  <section class="programmes-section" id="programmeListing">
+
+    <div class="container">
+
+      <div class="programmes-heading">
+
+        <div class="section-label">Explore Our Work</div>
+
+        <h2>Our Programmes &amp; Community Events</h2>
+
+        <p>
+          Discover our activities, community engagements and development
+          initiatives. Each programme reflects our commitment to supporting
+          individuals and strengthening communities.
+        </p>
+
+      </div>
+
+
+      <div class="programmes-grid" id="programmesGrid">
+
+        <!-- PROGRAMME CARDS ARE GENERATED BY JAVASCRIPT -->
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================
+       PROGRAMME DETAILS
+  ========================================== -->
+
+  <section id="programmeDetails">
+
+    <div class="container">
+
+      <button class="back-btn" id="backToProgrammes">
+
+        <i class="bi bi-arrow-left"></i>
+        Back to Programmes
+
+      </button>
+
+
+      <div class="detail-layout">
+
+        <!-- LEFT: PHOTOGRAPHS -->
+
+        <div class="detail-photos">
+
+          <div class="detail-main-image">
+
+            <img id="detailMainImage"
+                 src=""
+                 alt="Programme photograph">
+
+          </div>
+
+          <h3 class="gallery-title">Programme Photo Gallery</h3>
+
+          <div class="photo-gallery" id="photoGallery">
+
+            <!-- Gallery images generated by JavaScript -->
+
+          </div>
+
+        </div>
+
+
+        <!-- RIGHT: PROGRAMME INFORMATION -->
+
+        <div class="detail-info">
+
+          <span class="detail-category" id="detailCategory"></span>
+
+          <h2 id="detailTitle"></h2>
+
+          <p id="detailDescription"></p>
+
+
+          <h3>About This Programme</h3>
+
+          <p id="detailAbout"></p>
+
+
+          <h3>Programme Focus</h3>
+
+          <ul id="detailFocus"></ul>
+
+
+          <div class="event-information">
+
+            <h3>Programme Information</h3>
+
+            <div class="event-info-row">
+
+              <i class="bi bi-calendar-event"></i>
+
+              <div>
+                <strong>Programme Type</strong>
+                <span id="detailType"></span>
+              </div>
+
+            </div>
+
+
+            <div class="event-info-row">
+
+              <i class="bi bi-geo-alt"></i>
+
+              <div>
+                <strong>Location</strong>
+                <span id="detailLocation"></span>
+              </div>
+
+            </div>
+
+
+            <div class="event-info-row">
+
+              <i class="bi bi-people"></i>
+
+              <div>
+                <strong>Target Participants</strong>
+                <span id="detailParticipants"></span>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================
+       CLOSING CTA
+  ========================================== -->
+
+  <section class="about-cta" id="programmeCTA">
+
+    <div class="container">
+
+      <div class="about-cta-inner">
+
+        <div>
+
+          <h2>Be Part of the Change</h2>
+
+          <p>
+            Join UCSI in supporting meaningful initiatives and building
+            stronger, more inclusive communities.
+          </p>
+
+        </div>
+
+        <div class="about-cta-actions d-flex flex-wrap gap-2">
+
+          <a href="join.html" class="btn-ucsi-primary">
+            Join Our Community
+            <i class="bi bi-arrow-right"></i>
+          </a>
+
+          <a href="donate.html" class="btn-ucsi-outline">
+            Support Our Work
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- =========================================
+     FOOTER
+========================================== -->
+
+<footer class="ucsi-footer">
+
+  <div class="footer-main-band">
+
+    <div class="container">
+
+      <div class="row g-4">
+
+        <div class="col-lg-5">
+
+          <div class="d-flex align-items-center gap-2 mb-3">
+
+            <img src="logo.jpeg"
+                 style="width:40px;height:40px;object-fit:contain;background:white;border-radius:50%;padding:2px;"
+                 alt="UCSI Logo">
+
+            <div>
+              <div class="fw-bold text-white">UNITED</div>
+              <div class="small text-light opacity-75">
+                Community Support Initiative
+              </div>
+            </div>
+
+          </div>
+
+          <p class="small text-light opacity-75 mb-0" style="max-width:42ch;">
+
+            Building stronger communities together through humanitarian
+            services, community empowerment and sustainable development
+            across Nigeria.
+
+          </p>
+
+        </div>
+
+
+        <div class="col-6 col-md-4 col-lg-2">
+
+          <div class="footer-col-title">Quick Links</div>
+
+          <ul class="footer-links-list">
+
+            <li><a href="index.html">Home</a></li>
+            <li><a href="who-are-we.html">Who We Are</a></li>
+            <li><a href="governance.html">Governance</a></li>
+            <li><a href="programmes.html">Our Programmes</a></li>
+            <li><a href="p2p-girls.html">P2P Girls</a></li>
+            <li><a href="news.html">News &amp; Updates</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+
+          </ul>
+
+        </div>
+
+
+        <div class="col-6 col-md-4 col-lg-2">
+
+          <div class="footer-col-title">Get Involved</div>
+
+          <ul class="footer-links-list">
+
+            <li><a href="join.html">Join Us</a></li>
+            <li><a href="donate.html">Donate</a></li>
+            <li><a href="contact.html#membership">Membership Portal</a></li>
+            <li><a href="governance.html">Our Leadership</a></li>
+
+          </ul>
+
+        </div>
+
+
+        <div class="col-md-4 col-lg-3">
+
+          <div class="footer-col-title">Contact Information</div>
+
+          <div class="footer-contact-item">
+            <i class="bi bi-geo-alt"></i>
+            <span>B29, Circular Road, G.R.A., Zaria, Kaduna State, Nigeria.</span>
+          </div>
+
+          <div class="footer-contact-item">
+            <i class="bi bi-envelope"></i>
+            <a href="mailto:info@ucsi.org.ng">info@ucsi.org.ng</a>
+          </div>
+
+          <div class="footer-contact-item">
+            <i class="bi bi-telephone"></i>
+            <a href="tel:+2348031774446">+234 803 177 4446</a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="footer-bottom-band">
+
+    <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+
+      <div>
+        &copy; <span id="currentYear"></span>
+        United Community Support Initiative (UCSI).
+      </div>
+
+      <div>
+        <a href="index.html" class="text-light opacity-75">
+          Return to Homepage
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>
+
+
+<!-- =========================================
+     JOIN US MODAL
+========================================== -->
+
+<div class="modal fade" id="memberModal" tabindex="-1" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+
+    <div class="modal-content">
+
+      <div class="modal-header border-bottom">
+
+        <h2 class="modal-title h5 fw-bold">Join as a Member</h2>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"></button>
+
+      </div>
+
+      <div class="modal-body">
+
+        <p class="small text-secondary mb-3">
+          Submit your interest to volunteer or collaborate with UCSI.
+        </p>
+
+        <div id="member-feedback" class="alert d-none" role="alert"></div>
+
+        <form id="member-form" novalidate>
+
+          <div class="mb-3">
+
+            <label for="member-name" class="form-label small fw-bold">
+              Full Name *
+            </label>
+
+            <input type="text"
+                   class="form-control"
+                   id="member-name"
+                   required>
+
+          </div>
+
+
+          <div class="mb-3">
+
+            <label for="member-email" class="form-label small fw-bold">
+              Email Address *
+            </label>
+
+            <input type="email"
+                   class="form-control"
+                   id="member-email"
+                   required>
+
+          </div>
+
+
+          <div class="mb-3">
+
+            <label for="member-pillar" class="form-label small fw-bold">
+              Area of Interest
+            </label>
+
+            <select class="form-select" id="member-pillar">
+
+              <option value="Capacity Building">
+                Capacity Building &amp; Skills Development
+              </option>
+
+              <option value="Digital Literacy">Digital Literacy</option>
+
+              <option value="Health and Hygiene">
+                Health &amp; Personal Hygiene
+              </option>
+
+              <option value="Environment">Environmental Protection</option>
+
+              <option value="Humanitarian">Humanitarian Support</option>
+
+              <option value="Social Inclusion">
+                Social Inclusion &amp; Empowerment
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <button type="submit" class="btn btn-primary w-100">
+            Submit Interest
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================
+     DONATION MODAL
+========================================== -->
+
+<div class="modal fade" id="donateModal" tabindex="-1" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+
+    <div class="modal-content">
+
+      <div class="modal-header border-bottom">
+
+        <h2 class="modal-title h5 fw-bold">Support UCSI Initiatives</h2>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"></button>
+
+      </div>
+
+      <div class="modal-body">
+
+        <p class="small text-secondary mb-3">
+          Demonstration pledge form. No real payment is processed.
+        </p>
+
+        <div id="donate-feedback" class="alert d-none" role="alert"></div>
+
+        <form id="donate-form" novalidate>
+
+          <div class="mb-3">
+
+            <label class="form-label small fw-bold d-block">
+              Select Amount (NGN)
+            </label>
+
+            <div class="d-flex gap-2 flex-wrap">
+
+              <button type="button"
+                      class="btn btn-sm btn-outline-secondary donate-preset-btn"
+                      data-amount="5000">
+                ₦5,000
+              </button>
+
+              <button type="button"
+                      class="btn btn-sm btn-outline-secondary donate-preset-btn"
+                      data-amount="15000">
+                ₦15,000
+              </button>
+
+              <button type="button"
+                      class="btn btn-sm btn-outline-secondary donate-preset-btn"
+                      data-amount="50000">
+                ₦50,000
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="mb-3">
+
+            <label for="donate-amount" class="form-label small fw-bold">
+              Custom Amount (NGN) *
+            </label>
+
+            <input type="number"
+                   min="500"
+                   class="form-control"
+                   id="donate-amount"
+                   value="15000"
+                   required>
+
+          </div>
+
+
+          <div class="mb-3">
+
+            <label for="donate-email" class="form-label small fw-bold">
+              Supporter Email *
+            </label>
+
+            <input type="email"
+                   class="form-control"
+                   id="donate-email"
+                   placeholder="supporter@example.org"
+                   required>
+
+          </div>
+
+
+          <button type="submit" class="btn btn-primary w-100">
+            Confirm Demonstration Pledge
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================
+     BOOTSTRAP JAVASCRIPT
+========================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<!-- =========================================
+     MAIN JAVASCRIPT
+========================================== -->
+
+<script>
+(function () {
+  "use strict";
+
+  /* =========================================
+     GENERAL ELEMENTS
+  ========================================= */
+
+  const yearElement = document.getElementById("currentYear");
+
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
+
+  const listing = document.getElementById("programmeListing");
+  const details = document.getElementById("programmeDetails");
+  const heroTitle = document.getElementById("heroTitle");
+  const heroDescription = document.getElementById("heroDescription");
+
+  const defaultHeroTitle =
+    "Building Stronger Communities Through Action";
+
+  const defaultHeroDescription =
+    "Explore the programmes, activities and community initiatives through which UCSI works to create meaningful and lasting impact.";
+
+  let currentProgrammeIndex = null;
+
+
+  /* =========================================
+     MOBILE NAVIGATION
+  ========================================= */
+
+  document.querySelectorAll("[data-mobile-nav-close]").forEach(function (link) {
+
+    link.addEventListener("click", function () {
+
+      const drawer = document.getElementById("mobileNavDrawer");
+
+      if (drawer && window.bootstrap) {
+
+        const instance = bootstrap.Offcanvas.getInstance(drawer);
+
+        if (instance) {
+          instance.hide();
+        }
+
+      }
+
+    });
+
+  });
+
+
+  /* MOBILE ABOUT ACCORDION */
+
+  document.querySelectorAll("[data-mobile-accordion]").forEach(function (button) {
+
+    button.addEventListener("click", function () {
+
+      const targetId = button.getAttribute("data-mobile-accordion");
+      const target = document.getElementById(targetId);
+
+      if (target) {
+
+        const isOpen = target.classList.toggle("is-open");
+
+        button.setAttribute("aria-expanded", String(isOpen));
+
+      }
+
+    });
+
+  });
+
+
+  /* DESKTOP DROPDOWN CLICK SUPPORT */
+
+  document.querySelectorAll(
+    ".nav-item-ucsi.has-dropdown > .nav-link-ucsi"
+  ).forEach(function (link) {
+
+    link.addEventListener("click", function (event) {
+
+      if (window.innerWidth >= 992) {
+
+        const parent = link.closest(".has-dropdown");
+
+        if (parent) {
+
+          event.preventDefault();
+
+          const isOpen = parent.classList.toggle("is-open");
+
+          link.setAttribute("aria-expanded", String(isOpen));
+
+        }
+
+      }
+
+    });
+
+  });
+
+
+  document.addEventListener("click", function (event) {
+
+    if (!event.target.closest(".nav-item-ucsi.has-dropdown")) {
+
+      document.querySelectorAll(".nav-item-ucsi.has-dropdown").forEach(function (item) {
+
+        item.classList.remove("is-open");
+
+        const link = item.querySelector(".nav-link-ucsi");
+
+        if (link) {
+          link.setAttribute("aria-expanded", "false");
+        }
+
+      });
+
+    }
+
+  });
+
+
+  /* =========================================
+     PROGRAMME DATA
+  ========================================= */
+
+  const programmes = [
+
+    {
+      title: "Capacity Building & Skills Development",
+
+      category: "Capacity Building",
+
+      description:
+        "Activities focused on developing practical skills, strengthening individual capabilities and creating opportunities for personal growth.",
+
+      about:
+        "This programme area focuses on equipping individuals with relevant knowledge, practical abilities and confidence to improve their opportunities and contribute positively to their communities.",
+
+      type: "Capacity Building Programme",
+
+      location: "Community-based activities",
+
+      participants: "Young people, women and community members",
+
+      icon: "bi-mortarboard",
+
+      metaIcon: "bi-people",
+
+      metaLabel: "Community",
+
+      categoryLabel: "Skills & Empowerment",
+
+      focus: [
+        "Practical skills development",
+        "Personal growth and confidence building",
+        "Knowledge sharing and learning",
+        "Community participation"
+      ],
+
+      images: [
+        "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=85",
+        "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=85"
+      ]
+
+    },
+
+
+    {
+      title: "Digital Literacy Programme",
+
+      category: "Digital Literacy",
+
+      description:
+        "Supporting individuals with essential digital knowledge and practical technology skills for education, communication and everyday life.",
+
+      about:
+        "The digital literacy programme area promotes access to basic digital knowledge and encourages individuals to use technology confidently and responsibly.",
+
+      type: "Digital Skills Programme",
+
+      location: "Community learning centres",
+
+      participants: "Students, young people and community members",
+
+      icon: "bi-laptop",
+
+      metaIcon: "bi-laptop",
+
+      metaLabel: "Education",
+
+      categoryLabel: "Digital Inclusion",
+
+      focus: [
+        "Basic computer literacy",
+        "Responsible use of digital technology",
+        "Digital communication skills",
+        "Access to learning resources"
+      ],
+
+      images: [
+        "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85",
+        "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=900&q=85"
+      ]
+
+    },
+
+
+    {
+      title: "Health & Personal Hygiene Programme",
+
+      category: "Health & Wellbeing",
+
+      description:
+        "Promoting healthy living through community awareness, personal hygiene education and access to essential health information.",
+
+      about:
+        "This programme area encourages healthy practices and helps community members understand the importance of personal hygiene, prevention and general wellbeing.",
+
+      type: "Health Awareness Programme",
+
+      location: "Community-based activities",
+
+      participants: "Families, women, young people and children",
+
+      icon: "bi-heart-pulse",
+
+      metaIcon: "bi-heart-pulse",
+
+      metaLabel: "Health",
+
+      categoryLabel: "Community Health",
+
+      focus: [
+        "Personal hygiene awareness",
+        "Healthy living education",
+        "Community health information",
+        "Preventive health awareness"
+      ],
+
+      images: [
+        "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=900&q=85",
+        "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=900&q=85"
+      ]
+
+    },
+
+
+    {
+      title: "Environmental Protection Programme",
+
+      category: "Environment",
+
+      description:
+        "Encouraging environmental responsibility and community participation in creating cleaner, healthier and more sustainable surroundings.",
+
+      about:
+        "This programme area promotes awareness of environmental issues and encourages community action towards protecting the environment.",
+
+      type: "Environmental Awareness Programme",
+
+      location: "Local communities",
+
+      participants: "Community members, youth groups and volunteers",
+
+      icon: "bi-tree",
+
+      metaIcon: "bi-tree",
+
+      metaLabel: "Sustainability",
+
+      categoryLabel: "Environmental Action",
+
+      focus: [
+        "Environmental awareness",
+        "Community cleanliness",
+        "Responsible waste management",
+        "Sustainable community practices"
+      ],
+
+      images: [
+        "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=85",
+        "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=900&q=85"
+      ]
+
+    },
+
+
+    {
+      title: "Humanitarian Support Programme",
+
+      category: "Humanitarian Support",
+
+      description:
+        "Providing community-focused support and promoting compassion, solidarity and assistance for individuals and families in need.",
+
+      about:
+        "This programme area reflects the importance of supporting vulnerable individuals and families through community-centred assistance and humanitarian action.",
+
+      type: "Humanitarian Support Activity",
+
+      location: "Communities in need",
+
+      participants: "Vulnerable individuals and families",
+
+      icon: "bi-hand-heart",
+
+      metaIcon: "bi-heart",
+
+      metaLabel: "Support",
+
+      categoryLabel: "Community Support",
+
+      focus: [
+        "Community support and assistance",
+        "Solidarity and compassion",
+        "Support for vulnerable groups",
+        "Community participation"
+      ],
+
+      images: [
+        "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=85",
+        "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=85"
+      ]
+
+    },
+
+
+    {
+      title: "Social Inclusion & Community Empowerment",
+
+      category: "Social Inclusion",
+
+      description:
+        "Promoting equal opportunities, participation and empowerment while supporting stronger and more inclusive communities.",
+
+      about:
+        "This programme area encourages inclusive participation and supports efforts to ensure that individuals from different backgrounds have opportunities to contribute to community development.",
+
+      type: "Community Empowerment Programme",
+
+      location: "Local communities",
+
+      participants: "Women, young people and community groups",
+
+      icon: "bi-people",
+
+      metaIcon: "bi-people",
+
+      metaLabel: "Community",
+
+      categoryLabel: "Social Development",
+
+      focus: [
+        "Equal participation and inclusion",
+        "Community engagement",
+        "Empowerment and collaboration",
+        "Social development"
+      ],
+
+      images: [
+        "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85",
+        "https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=900&q=85"
+      ]
+
+    }
+
+  ];
+
+
+  /* =========================================
+     GENERATE PROGRAMME CARDS
+  ========================================= */
+
+  const programmesGrid = document.getElementById("programmesGrid");
+
+  function renderProgrammes() {
+
+    if (!programmesGrid) return;
+
+    programmesGrid.innerHTML = "";
+
+    programmes.forEach(function (programme, index) {
+
+      const article = document.createElement("article");
+
+      article.className = "programme-card";
+      article.style.animationDelay = (index * 100) + "ms";
+
+      article.innerHTML = `
+        <div class="programme-image">
+
+          <img
+            src="${programme.images[0]}"
+            alt="${programme.title}"
+            loading="lazy">
+
+          <span class="programme-tag">
+            ${programme.category}
+          </span>
+
+        </div>
+
+        <div class="programme-content">
+
+          <div class="programme-meta">
+
+            
+          </div>
+
+          <h3>${programme.title}</h3>
+
+          <p>${programme.description}</p>
+
+          <div class="programme-footer">
+
+            <span class="programme-category">
+            </span>
+
+            <button
+              type="button"
+              class="view-btn"
+              data-programme-index="${index}"
+              aria-label="View ${programme.title}">
+
+              View More
+              <i class="bi bi-arrow-right"></i>
+
+            </button>
+
+          </div>
+
+        </div>
+      `;
+
+      programmesGrid.appendChild(article);
+
+    });
+
+  }
+
+
+  /* =========================================
+     OPEN PROGRAMME DETAILS
+  ========================================= */
+
+  function viewProgramme(index, updateHistory = true) {
+
+    const programme = programmes[index];
+
+    if (!programme) return;
+
+    currentProgrammeIndex = index;
+
+
+    /* UPDATE PROGRAMME INFORMATION */
+
+    document.getElementById("detailTitle").textContent = programme.title;
+
+    document.getElementById("detailCategory").textContent = programme.category;
+
+    document.getElementById("detailDescription").textContent =
+      programme.description;
+
+    document.getElementById("detailAbout").textContent =
+      programme.about;
+
+    document.getElementById("detailType").textContent =
+      programme.type;
+
+    document.getElementById("detailLocation").textContent =
+      programme.location;
+
+    document.getElementById("detailParticipants").textContent =
+      programme.participants;
+
+
+    /* MAIN IMAGE */
+
+    const mainImage = document.getElementById("detailMainImage");
+
+    mainImage.src = programme.images[0];
+    mainImage.alt = programme.title;
+
+
+    /* PROGRAMME FOCUS */
+
+    const focusList = document.getElementById("detailFocus");
+
+    focusList.innerHTML = "";
+
+    programme.focus.forEach(function (item) {
+
+      const li = document.createElement("li");
+
+      const icon = document.createElement("i");
+
+      icon.className = "bi bi-check-circle-fill";
+
+      li.appendChild(icon);
+
+      li.appendChild(document.createTextNode(item));
+
+      focusList.appendChild(li);
+
+    });
+
+
+    /* PHOTO GALLERY */
+
+    const gallery = document.getElementById("photoGallery");
+
+    gallery.innerHTML = "";
+
+    programme.images.forEach(function (image, imageIndex) {
+
+      const galleryItem = document.createElement("div");
+
+      galleryItem.className = "gallery-image";
+
+      if (imageIndex === 0) {
+        galleryItem.classList.add("selected");
+      }
+
+      const img = document.createElement("img");
+
+      img.src = image;
+
+      img.alt = programme.title + " photograph " + (imageIndex + 1);
+
+      img.loading = "lazy";
+
+      galleryItem.appendChild(img);
+
+
+      galleryItem.addEventListener("click", function () {
+
+        mainImage.src = image;
+
+        document.querySelectorAll(".gallery-image").forEach(function (item) {
+
+          item.classList.remove("selected");
+
+        });
+
+        galleryItem.classList.add("selected");
+
+      });
+
+
+      gallery.appendChild(galleryItem);
+
+    });
+
+
+    /* UPDATE HERO */
+
+    heroTitle.textContent = programme.title;
+
+    heroDescription.textContent = programme.description;
+
+
+    /* SWITCH PAGE VIEWS */
+
+    listing.classList.add("hide");
+
+    details.classList.add("show");
+
+
+    /* UPDATE URL */
+
+    if (updateHistory) {
+
+      history.pushState(
+        { programmeIndex: index },
+        "",
+        "#programme-" + (index + 1)
+      );
+
+    }
+
+
+    /* SCROLL TO TOP */
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  }
+
+
+  /* =========================================
+     RETURN TO PROGRAMME LIST
+  ========================================= */
+
+  function backToProgrammes(updateHistory = true) {
+
+    currentProgrammeIndex = null;
+
+    details.classList.remove("show");
+
+    listing.classList.remove("hide");
+
+    heroTitle.textContent = defaultHeroTitle;
+
+    heroDescription.textContent = defaultHeroDescription;
+
+
+    if (updateHistory) {
+
+      history.pushState(
+        { programmeIndex: null },
+        "",
+        window.location.pathname + window.location.search
+      );
+
+    }
+
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  }
+
+
+  /* =========================================
+     PROGRAMME CARD BUTTON EVENTS
+  ========================================= */
+
+  if (programmesGrid) {
+
+    programmesGrid.addEventListener("click", function (event) {
+
+      const button = event.target.closest("[data-programme-index]");
+
+      if (!button) return;
+
+      const index = Number(button.dataset.programmeIndex);
+
+      viewProgramme(index);
+
+    });
+
+  }
+
+
+  /* BACK BUTTON */
+
+  document.getElementById("backToProgrammes").addEventListener(
+    "click",
+    function () {
+      backToProgrammes();
+    }
+  );
+
+
+  /* =========================================
+     BROWSER BACK AND FORWARD SUPPORT
+  ========================================= */
+
+  function restorePageFromHistory(state) {
+
+    if (
+      state &&
+      Number.isInteger(state.programmeIndex) &&
+      programmes[state.programmeIndex]
+    ) {
+
+      viewProgramme(state.programmeIndex, false);
+
+    } else {
+
+      backToProgrammes(false);
+
+    }
+
+  }
+
+
+  window.addEventListener("popstate", function (event) {
+
+    restorePageFromHistory(event.state);
+
+  });
+
+
+  /* =========================================
+     SUPPORT DIRECT PROGRAMME URLS
+  ========================================= */
+
+  function loadProgrammeFromHash() {
+
+    const match = window.location.hash.match(/^#programme-(\d+)$/);
+
+    if (match) {
+
+      const index = Number(match[1]) - 1;
+
+      if (programmes[index]) {
+
+        viewProgramme(index, false);
+
+      }
+
+    }
+
+  }
+
+
+  /* INITIALIZE PROGRAMMES */
+
+  renderProgrammes();
+
+  loadProgrammeFromHash();
+
+
+  /* =========================================
+     DONATION AMOUNT PRESETS
+  ========================================= */
+
+  document.querySelectorAll(".donate-preset-btn").forEach(function (button) {
+
+    button.addEventListener("click", function () {
+
+      const amountInput = document.getElementById("donate-amount");
+
+      if (amountInput) {
+
+        amountInput.value = button.getAttribute("data-amount");
+
+      }
+
+    });
+
+  });
+
+
+  /* =========================================
+     MEMBERSHIP FORM DEMONSTRATION
+  ========================================= */
+
+  const memberForm = document.getElementById("member-form");
+
+  const memberFeedback = document.getElementById("member-feedback");
+
+
+  if (memberForm && memberFeedback) {
+
+    memberForm.addEventListener("submit", function (event) {
+
+      event.preventDefault();
+
+      const name = document.getElementById("member-name").value.trim();
+
+      const email = document.getElementById("member-email").value.trim();
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+      if (name.length < 2 || !emailPattern.test(email)) {
+
+        memberFeedback.className = "alert alert-danger";
+
+        memberFeedback.textContent =
+          "Please enter your full name and a valid email address.";
+
+        return;
+
+      }
+
+
+      memberFeedback.className = "alert alert-success";
+
+      memberFeedback.textContent =
+        "Thank you, " + name +
+        ". Your membership interest has been recorded for this demonstration.";
+
+
+      memberForm.reset();
+
+    });
+
+  }
+
+
+  /* =========================================
+     DONATION FORM DEMONSTRATION
+  ========================================= */
+
+  const donateForm = document.getElementById("donate-form");
+
+  const donateFeedback = document.getElementById("donate-feedback");
+
+
+  if (donateForm && donateFeedback) {
+
+    donateForm.addEventListener("submit", function (event) {
+
+      event.preventDefault();
+
+      const amount = Number(
+        document.getElementById("donate-amount").value
+      );
+
+      const email = document.getElementById("donate-email").value.trim();
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+      if (
+        !Number.isFinite(amount) ||
+        amount < 500 ||
+        !emailPattern.test(email)
+      ) {
+
+        donateFeedback.className = "alert alert-danger";
+
+        donateFeedback.textContent =
+          "Please enter an amount of at least ₦500 and a valid email address.";
+
+        return;
+
+      }
+
+
+      donateFeedback.className = "alert alert-success";
+
+      donateFeedback.textContent =
+        "Thank you for your demonstration pledge of ₦" +
+        amount.toLocaleString("en-NG") + ".";
+
+
+      donateForm.reset();
+
+      document.getElementById("donate-amount").value = "15000";
+
+    });
+
+  }
+
+})();
+</script>
+
+</body>
+</html>

@@ -462,6 +462,28 @@
         color: #278052;
       }
 
+      .card {
+    overflow: hidden;
+}
+
+.card-img-container {
+    width: 100%;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #f8f8f8;
+}
+
+.card-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
+
       /* Tabs Toolbar (Matches .governance-tabs in index.html) */
       .gov-tabs-wrap {
         background: #fff;
@@ -595,13 +617,40 @@
         overflow: hidden;
       }
 
-      .gov-person-photo img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center top;
-        display: block;
-      }
+/* Consistent image area for every governance card */
+.gov-person-photo {
+    width: 100%;
+    height: 320px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f8f4;
+    border-bottom: 1px solid #e8eee9;
+}
+
+/* Make all photographs fill the same area */
+.gov-person-photo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767.98px) {
+    .gov-person-photo {
+        height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gov-person-photo {
+        height: 280px;
+    }
+}
 
       .gov-person-info {
         padding: 20px 22px;
@@ -770,12 +819,12 @@
       <div class="container">
         <nav class="navbar-ucsi" aria-label="Main navigation">
           <a
-            href="index.html#hero"
+            href="index.html"
             class="brand-lockup"
             aria-label="United Community Support Initiative (UCSI) — Home"
           >
             <img
-              src="/images/brand/logo.jpeg"
+              src="logo.jpeg"
               class="brand-logo-img"
               alt="UCSI Emblem"
               referrerpolicy="no-referrer"
@@ -788,20 +837,20 @@
 
           <ul class="desktop-nav">
             <li class="nav-item-ucsi">
-              <a class="nav-link-ucsi" href="index.html#hero">Home</a>
+              <a class="nav-link-ucsi" href="index.html">Home</a>
             </li>
 
             <li class="nav-item-ucsi has-dropdown">
               <a
                 class="nav-link-ucsi is-active"
-                href="index.html#about"
+                href="who-are-we.html"
                 aria-haspopup="true"
                 aria-expanded="false"
               >
                 About Us <i class="bi bi-chevron-down small" aria-hidden="true"></i>
               </a>
               <div class="nav-dropdown-panel" role="menu">
-                <a class="nav-dropdown-item" href="index.html#about" role="menuitem">Who We Are</a>
+                <a class="nav-dropdown-item" href="who-are-we.html" role="menuitem">Who We Are</a>
                 <div class="nav-dropdown-divider" role="separator"></div>
                 <a class="nav-dropdown-item is-current" href="governance.html" role="menuitem">
                   <span>Governance</span>
@@ -814,39 +863,25 @@
             </li>
 
             <li class="nav-item-ucsi">
-              <a class="nav-link-ucsi" href="index.html#programmes">Our Programmes</a>
+              <a class="nav-link-ucsi" href="programmes.html">Our Programmes</a>
             </li>
 
             <li class="nav-item-ucsi">
-              <a class="nav-link-ucsi" href="index.html#girls-unit">P2P Girls</a>
+              <a class="nav-link-ucsi" href="p2p-girls.html">P2P Girls</a>
             </li>
 
             <li class="nav-item-ucsi">
-              <a class="nav-link-ucsi" href="index.html#news">News &amp; Updates</a>
+              <a class="nav-link-ucsi" href="news.html">News &amp; Updates</a>
             </li>
 
             <li class="nav-item-ucsi">
-              <a class="nav-link-ucsi" href="index.html#contact">Contact Us</a>
+              <a class="nav-link-ucsi" href="contact.html">Contact Us</a>
             </li>
           </ul>
 
           <div class="nav-cta-group">
-            <button
-              type="button"
-              class="btn btn-nav-member"
-              data-bs-toggle="modal"
-              data-bs-target="#memberModal"
-            >
-              Join Us
-            </button>
-            <button
-              type="button"
-              class="btn btn-nav-donate"
-              data-bs-toggle="modal"
-              data-bs-target="#donateModal"
-            >
-              Donate
-            </button>
+            <a href="join.html" class="btn btn-nav-member">Join Us</a>
+            <a href="donate.html" class="btn btn-nav-donate">Donate</a>
           </div>
 
           <button
@@ -873,7 +908,7 @@
       <div class="offcanvas-header border-bottom">
         <div class="d-flex align-items-center gap-2" id="mobileNavDrawerLabel">
           <img
-            src="/images/brand/logo.jpeg"
+            src="logo.jpeg"
             style="width: 36px; height: 36px; object-fit: contain;"
             alt="Logo"
           />
@@ -884,7 +919,7 @@
       <div class="offcanvas-body d-flex flex-column justify-content-between">
         <ul class="mobile-nav-list">
           <li class="mobile-nav-item">
-            <a href="index.html#hero" class="mobile-nav-link" data-mobile-nav-close>Home</a>
+            <a href="index.html" class="mobile-nav-link" data-mobile-nav-close>Home</a>
           </li>
           <li class="mobile-nav-item">
             <button
@@ -897,7 +932,7 @@
               <i class="bi bi-chevron-down small" aria-hidden="true"></i>
             </button>
             <div id="mobile-about-sub" class="mobile-submenu is-open">
-              <a href="index.html#about" data-mobile-nav-close>Who We Are</a>
+              <a href="who-are-we.html" data-mobile-nav-close>Who We Are</a>
               <a href="governance.html" class="fw-bold text-primary" data-mobile-nav-close>Governance</a>
               <a href="#board-of-trustees" class="nav-dropdown-subitem" data-arm-jump="board-of-trustees" data-mobile-nav-close>Board of Trustees</a>
               <a href="#advisory-board" class="nav-dropdown-subitem" data-arm-jump="advisory-board" data-mobile-nav-close>Advisory Board</a>
@@ -906,38 +941,22 @@
           </li>
 
           <li class="mobile-nav-item">
-            <a href="index.html#programmes" class="mobile-nav-link" data-mobile-nav-close>Our Programmes</a>
+            <a href="programmes.html" class="mobile-nav-link" data-mobile-nav-close>Our Programmes</a>
           </li>
           <li class="mobile-nav-item">
-            <a href="index.html#girls-unit" class="mobile-nav-link" data-mobile-nav-close>P2P Girls</a>
+            <a href="p2p-girls.html" class="mobile-nav-link" data-mobile-nav-close>P2P Girls</a>
           </li>
           <li class="mobile-nav-item">
-            <a href="index.html#news" class="mobile-nav-link" data-mobile-nav-close>News &amp; Updates</a>
+            <a href="news.html" class="mobile-nav-link" data-mobile-nav-close>News &amp; Updates</a>
           </li>
           <li class="mobile-nav-item">
-            <a href="index.html#contact" class="mobile-nav-link" data-mobile-nav-close>Contact Us</a>
+            <a href="contact.html" class="mobile-nav-link" data-mobile-nav-close>Contact Us</a>
           </li>
         </ul>
 
         <div class="d-grid gap-2 pt-4">
-          <button
-            type="button"
-            class="btn btn-outline-primary"
-            data-bs-dismiss="offcanvas"
-            data-bs-toggle="modal"
-            data-bs-target="#memberModal"
-          >
-            Join Us
-          </button>
-          <button
-            type="button"
-            class="btn btn-primary"
-            data-bs-dismiss="offcanvas"
-            data-bs-toggle="modal"
-            data-bs-target="#donateModal"
-          >
-            Donate
-          </button>
+          <a href="join.html" class="btn btn-outline-primary">Join Us</a>
+          <a href="donate.html" class="btn btn-primary">Donate</a>
         </div>
       </div>
     </div>
@@ -951,7 +970,7 @@
           <nav class="gov-breadcrumb" aria-label="Breadcrumb">
             <a href="index.html">Home</a>
             <span aria-hidden="true">/</span>
-            <a href="index.html#about">About Us</a>
+            <a href="who-are-we.html">About Us</a>
             <span aria-hidden="true">/</span>
             <span>Governance</span>
           </nav>
@@ -1003,31 +1022,61 @@
             <div class="gov-cards-grid">
               <article class="gov-member-card">
                 <div class="gov-person-photo" aria-hidden="true">
-                  <i class="bi bi-person"></i>
+                  <img src="src/assets/board-of-trustees/chairperson.jpeg" alt="">
                 </div>
                 <div class="gov-person-info">
-                  <h3>Board Chairperson</h3>
-                  <p>Chairperson, Board of Trustees</p>
+                  <h3>Hajiya Habiba Mohammad</h3>
+                  <p>Chairperson</p>
                 </div>
               </article>
-
+              
               <article class="gov-member-card">
                 <div class="gov-person-photo" aria-hidden="true">
-                  <i class="bi bi-person"></i>
+                  <img src="src/assets/board-of-trustees/secretary.jpeg" alt="">
                 </div>
                 <div class="gov-person-info">
-                  <h3>Board Treasurer</h3>
-                  <p>Financial Oversight Trustee</p>
+                  <h3>Dr. Umar Kabir</h3>
+                  <p>Secretary</p>
                 </div>
               </article>
-
+              
               <article class="gov-member-card">
                 <div class="gov-person-photo" aria-hidden="true">
-                  <i class="bi bi-person"></i>
+                  <img src="src/assets/board-of-trustees/member1.jpeg" alt="">
                 </div>
                 <div class="gov-person-info">
-                  <h3>Board Secretary</h3>
-                  <p>Secretary, Board of Trustees</p>
+                  <h3>Alh. Abubakar Muhammad Sahabi</h3>
+                  <p>Member</p>
+                </div>
+              </article>
+              
+              <article class="gov-member-card">
+                <div class="gov-person-photo" aria-hidden="true">
+                  <img src="src/assets/board-of-trustees/member2.jpeg" alt="">
+                </div>
+                <div class="gov-person-info">
+                  <h3>Prof. Binta Muhammad Asabe</h3>
+                  <p>Member</p>
+                </div>
+              </article>
+              
+              <article class="gov-member-card">
+                <div class="gov-person-photo" aria-hidden="true">
+                  <img src="src/assets/board-of-trustees/member3.jpeg" alt="">
+                </div>
+                <div class="gov-person-info">
+                  <h3>Mrs. Fatima Adamu Baba</h3>
+                  <p>Member</p>
+                </div>
+              </article>
+              
+              <article class="gov-member-card">
+                <div class="gov-person-photo" aria-hidden="true">
+                  <img src="src/assets/board-of-trustees/member4.jpeg" alt="">
+                </div>
+                <div class="gov-person-info">
+                  <h3>Dr. Ibrahim Muhammad Balarabe</h3>
+                  <p>Member</p>
                 </div>
               </article>
             </div>
@@ -1091,7 +1140,7 @@
 
               <article class="gov-member-card">
                 <div class="gov-person-photo">
-                  <img src="/images/p2p-girls/girls2.jpeg" alt="Mrs. Aisha Aliyu Gambo" />
+                  <img src="girls2.jpeg" alt="Mrs. Aisha Aliyu Gambo" />
                 </div>
                 <div class="gov-person-info">
                   <h3>Mrs. Aisha Aliyu Gambo</h3>
@@ -1101,7 +1150,7 @@
 
               <article class="gov-member-card">
                 <div class="gov-person-photo">
-                  <img src="/images/p2p-girls/girls1.jpeg" alt="Mrs. Blessing Luka" />
+                  <img src="girls1.jpeg" alt="Mrs. Blessing Luka" />
                 </div>
                 <div class="gov-person-info">
                   <h3>Mrs. Blessing Luka</h3>
@@ -1155,7 +1204,7 @@
             <div class="col-lg-5">
               <div class="d-flex align-items-center gap-2 mb-3">
                 <img
-                  src="/images/brand/logo.jpeg"
+                  src="logo.jpeg"
                   style="width: 40px; height: 40px; object-fit: contain; background: white; border-radius: 50%; padding: 2px;"
                   alt="Logo"
                 />
@@ -1169,24 +1218,36 @@
               </p>
             </div>
 
-            <div class="col-6 col-md-4 col-lg-3">
+            <div class="col-6 col-md-4 col-lg-2">
               <div class="footer-col-title">Quick Links</div>
               <ul class="footer-links-list">
-                <li><a href="index.html#hero">Home</a></li>
-                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="who-are-we.html">Who We Are</a></li>
                 <li><a href="governance.html">Governance</a></li>
-                <li><a href="index.html#programmes">Our Programmes</a></li>
-                <li><a href="index.html#girls-unit">P2P Girls</a></li>
-                <li><a href="index.html#contact">Contact Us</a></li>
+                <li><a href="programmes.html">Our Programmes</a></li>
+                <li><a href="p2p-girls.html">P2P Girls</a></li>
+                <li><a href="news.html">News &amp; Updates</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
               </ul>
             </div>
 
-            <div class="col-6 col-md-4 col-lg-4">
+            <div class="col-6 col-md-4 col-lg-2">
               <div class="footer-col-title">Governance Arms</div>
               <ul class="footer-links-list">
                 <li><a href="#board-of-trustees" data-arm-jump="board-of-trustees">Board of Trustees</a></li>
                 <li><a href="#advisory-board" data-arm-jump="advisory-board">Advisory Board</a></li>
                 <li><a href="#management-team" data-arm-jump="management-team">Management Team</a></li>
+                <li><a href="join.html">Join Us</a></li>
+                <li><a href="donate.html">Donate</a></li>
+              </ul>
+            </div>
+
+            <div class="col-md-4 col-lg-3">
+              <div class="footer-col-title">Contact Information</div>
+              <ul class="footer-links-list">
+                <li>B29, Circular Road, G.R.A., Zaria, Kaduna State, Nigeria.</li>
+                <li><a href="mailto:info@ucsi.org.ng">info@ucsi.org.ng</a></li>
+                <li><a href="tel:+2348031774446">+234 803 177 4446</a></li>
               </ul>
             </div>
           </div>

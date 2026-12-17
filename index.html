@@ -16,11 +16,11 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Google Fonts: Plus Jakarta Sans & DM Sans -->
+    <!-- Google Fonts: Plus Jakarta Sans, DM Sans & Newsreader -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Newsreader:ital,wght@0,500;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -4031,7 +4031,7 @@
     >
       <div class="preloader-inner">
         <img
-          src="/images/brand/logo.jpeg"
+          src="logo.jpeg"
           class="preloader-logo-img"
           alt="UCSI Logo"
           referrerpolicy="no-referrer"
@@ -4049,12 +4049,12 @@
       <div class="container">
         <nav class="navbar-ucsi" aria-label="Main navigation">
           <a
-            href="#hero"
+            href="index.html"
             class="brand-lockup"
             aria-label="United Community Support Initiative (UCSI) — Home"
           >
             <img
-              src="/images/brand/logo.jpeg"
+              src="logo.jpeg"
               class="brand-logo-img"
               alt="UCSI Emblem"
               referrerpolicy="no-referrer"
@@ -4067,20 +4067,20 @@
 
           <ul class="desktop-nav">
             <li class="nav-item-ucsi">
-              <a class="nav-link-ucsi is-active" href="#hero">Home</a>
+              <a class="nav-link-ucsi is-active" href="index.html">Home</a>
             </li>
 
             <li class="nav-item-ucsi has-dropdown">
               <a
                 class="nav-link-ucsi"
-                href="#about"
+                href="who-are-we.html"
                 aria-haspopup="true"
                 aria-expanded="false"
               >
                 About Us <i class="bi bi-chevron-down small" aria-hidden="true"></i>
               </a>
               <div class="nav-dropdown-panel" role="menu">
-                <a class="nav-dropdown-item" href="#about" role="menuitem">Who We Are</a>
+                <a class="nav-dropdown-item" href="who-are-we.html" role="menuitem">Who We Are</a>
                 <div class="nav-dropdown-divider" role="separator"></div>
                 <a class="nav-dropdown-item" href="governance.html" role="menuitem">
                   <span>Governance</span>
@@ -4091,41 +4091,27 @@
                 <a class="nav-dropdown-item nav-dropdown-subitem" href="governance.html#management-team" role="menuitem">Management Team</a>
               </div>
             </li>
-            
-             <li class="nav-item-ucsi">
-              <a class="nav-link-ucsi" href="#programmes">Our Programmes</a>
+
+            <li class="nav-item-ucsi">
+              <a class="nav-link-ucsi" href="programmes.html">Our Programmes</a>
             </li>
 
             <li class="nav-item-ucsi">
-              <a class="nav-link-ucsi" href="#girls-unit">P2P Girls</a>
+              <a class="nav-link-ucsi" href="p2p-girls.html">P2P Girls</a>
             </li>
 
             <li class="nav-item-ucsi">
-              <a class="nav-link-ucsi" href="#news">News &amp; Updates</a>
+              <a class="nav-link-ucsi" href="news.html">News &amp; Updates</a>
             </li>
 
             <li class="nav-item-ucsi">
-              <a class="nav-link-ucsi" href="#contact">Contact Us</a>
+              <a class="nav-link-ucsi" href="contact.html">Contact Us</a>
             </li>
           </ul>
 
           <div class="nav-cta-group">
-            <button
-              type="button"
-              class="btn btn-nav-member"
-              data-bs-toggle="modal"
-              data-bs-target="#memberModal"
-            >
-              Join Us
-            </button>
-            <button
-              type="button"
-              class="btn btn-nav-donate"
-              data-bs-toggle="modal"
-              data-bs-target="#donateModal"
-            >
-              Donate
-            </button>
+            <a href="join.html" class="btn btn-nav-member">Join Us</a>
+            <a href="donate.html" class="btn btn-nav-donate">Donate</a>
           </div>
 
           <button
@@ -4152,7 +4138,7 @@
       <div class="offcanvas-header border-bottom">
         <div class="d-flex align-items-center gap-2" id="mobileNavDrawerLabel">
           <img
-            src="/images/brand/logo.jpeg"
+            src="logo.jpeg"
             style="width: 36px; height: 36px; object-fit: contain;"
             alt="Logo"
           />
@@ -4163,7 +4149,7 @@
       <div class="offcanvas-body d-flex flex-column justify-content-between">
         <ul class="mobile-nav-list">
           <li class="mobile-nav-item">
-            <a href="#hero" class="mobile-nav-link" data-mobile-nav-close>Home</a>
+            <a href="index.html" class="mobile-nav-link is-active" data-mobile-nav-close>Home</a>
           </li>
           <li class="mobile-nav-item">
             <button
@@ -4176,7 +4162,7 @@
               <i class="bi bi-chevron-down small" aria-hidden="true"></i>
             </button>
             <div id="mobile-about-sub" class="mobile-submenu">
-              <a class="nav-dropdown-item" href="#about" role="menuitem">Who We Are</a>
+              <a class="nav-dropdown-item" href="who-are-we.html" role="menuitem">Who We Are</a>
               <a class="nav-dropdown-item" href="governance.html" role="menuitem">
                 <span>Governance</span>
                 <i class="bi bi-arrow-right small" aria-hidden="true"></i>
@@ -4186,40 +4172,24 @@
               <a class="nav-dropdown-item nav-dropdown-subitem" href="governance.html#management-team" role="menuitem">Management Team</a>
             </div>
           </li>
-          
+
           <li class="mobile-nav-item">
-            <a href="#programmes" class="mobile-nav-link" data-mobile-nav-close>Programmes</a>
+            <a href="programmes.html" class="mobile-nav-link" data-mobile-nav-close>Our Programmes</a>
           </li>
           <li class="mobile-nav-item">
-            <a href="#girls-unit" class="mobile-nav-link" data-mobile-nav-close>P2P Girls</a>
+            <a href="p2p-girls.html" class="mobile-nav-link" data-mobile-nav-close>P2P Girls</a>
           </li>
           <li class="mobile-nav-item">
-            <a href="#news" class="mobile-nav-link" data-mobile-nav-close>News &amp; Updates</a>
+            <a href="news.html" class="mobile-nav-link" data-mobile-nav-close>News &amp; Updates</a>
           </li>
           <li class="mobile-nav-item">
-            <a href="#contact" class="mobile-nav-link" data-mobile-nav-close>Contact Us</a>
+            <a href="contact.html" class="mobile-nav-link" data-mobile-nav-close>Contact Us</a>
           </li>
         </ul>
 
         <div class="d-grid gap-2 pt-4">
-          <button
-            type="button"
-            class="btn btn-outline-primary"
-            data-bs-dismiss="offcanvas"
-            data-bs-toggle="modal"
-            data-bs-target="#memberModal"
-          >
-            Join Us
-          </button>
-          <button
-            type="button"
-            class="btn btn-primary"
-            data-bs-dismiss="offcanvas"
-            data-bs-toggle="modal"
-            data-bs-target="#donateModal"
-          >
-            Donate
-          </button>
+          <a href="join.html" class="btn btn-outline-primary">Join Us</a>
+          <a href="donate.html" class="btn btn-primary">Donate</a>
         </div>
       </div>
     </div>
@@ -4243,7 +4213,7 @@
         <div id="hero-bg-media" class="hero-bg-media">
           <img
             id="hero-bg-img"
-            src="/images/programmes/1778261255250.png"
+            src="src/assets/images/1778261255250.png"
             alt="Nigerian community development workshop and skills training"
             referrerpolicy="no-referrer"
           />
@@ -4261,10 +4231,10 @@
               developing the knowledge and abilities needed to build sustainable livelihoods.
             </p>
             <div class="hero-cta-group">
-              <a id="hero-cta-btn" href="#projects" class="btn btn-hero-primary ucsi-tactile-btn" data-project-jump="all">
+              <a id="hero-cta-btn" href="programmes.html" class="btn btn-hero-primary ucsi-tactile-btn">
                 Explore Our Programs <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
               </a>
-              <a href="#about" class="btn btn-hero-outline ucsi-tactile-btn">
+              <a href="who-are-we.html" class="btn btn-hero-outline ucsi-tactile-btn">
                 Learn About UCSI
               </a>
             </div>
@@ -4392,7 +4362,7 @@
 
             <div class="about-image-main">
               <img
-                src="/images/programmes/1777424699881.png"
+                src="src/assets/images/1777424699881.png"
                 alt="Community leaders discussing development initiatives"
                 referrerpolicy="no-referrer"
               />
@@ -4526,7 +4496,7 @@
             <!-- FEATURED IMAGE -->
             <div class="pub-carousel-item pub-main-item">
                 <div class="pub-carousel-card pub-carousel-main" data-gallery-index="0">
-                    <img src="/images/programmes/1778261255250.png"
+                    <img src="src/assets/images/1778261255250.png"
                          class="pub-carousel-image"
                          alt="Vocational Training">
 
@@ -4540,7 +4510,7 @@
             <!-- IMAGE 2 -->
             <div class="pub-carousel-item pub-small-item">
                 <div class="pub-carousel-card" data-gallery-index="1">
-                    <img src="/images/programmes/1777459157436.png"
+                    <img src="src/assets/images/1777459157436.png"
                          class="pub-carousel-image"
                          alt="Tree Planting">
 
@@ -4554,7 +4524,7 @@
             <!-- IMAGE 3 -->
             <div class="pub-carousel-item pub-small-item">
                 <div class="pub-carousel-card" data-gallery-index="2">
-                    <img src="/images/programmes/20260423_154220.jpg"
+                    <img src="src/assets/images/20260423_154220.jpg"
                          class="pub-carousel-image"
                          alt="Humanitarian Relief">
 
@@ -4568,7 +4538,7 @@
             <!-- IMAGE 4 -->
             <div class="pub-carousel-item pub-small-item">
                 <div class="pub-carousel-card" data-gallery-index="3">
-                    <img src="/images/programmes/1777424699881.png"
+                    <img src="src/assets/images/1777424699881.png"
                          class="pub-carousel-image"
                          alt="Town Hall Planning">
 
@@ -4582,7 +4552,7 @@
             <!-- IMAGE 5 -->
             <div class="pub-carousel-item pub-small-item">
                 <div class="pub-carousel-card" data-gallery-index="4">
-                    <img src="/images/programmes/ucsi_project_youth_nigeria_1796824782473.jpg"
+                    <img src="src/assets/images/ucsi_project_youth_nigeria_1796824782473.jpg"
                          class="pub-carousel-image"
                          alt="Youth Leadership">
 
@@ -5550,7 +5520,7 @@ document.addEventListener("DOMContentLoaded", function () {
         </p>
       </div>
 
-      <a href="#all-news" class="news-view-all">
+      <a href="news.html" class="news-view-all">
         Explore All Stories
         <i class="bi bi-arrow-up-right"></i>
       </a>
@@ -5561,7 +5531,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       <div class="news-featured-image">
         <img
-          src="/images/programmes/news.jpg"
+          src="news.jpg"
           alt="UCSI field assessment visit"
           referrerpolicy="no-referrer"
         />
@@ -5626,7 +5596,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         <div class="news-item-image">
           <img
-            src="/images/programmes/20260423_154220.jpg"
+            src="src/assets/images/20260423_154220.jpg"
             alt="Humanitarian support"
             referrerpolicy="no-referrer"
           />
@@ -5667,7 +5637,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         <div class="news-item-image">
           <img
-            src="/images/programmes/1777459157436.png"
+            src="src/assets/images/1777459157436.png"
             alt="Community tree planting"
             referrerpolicy="no-referrer"
           />
@@ -5708,7 +5678,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         <div class="news-item-image">
           <img
-            src="/images/programmes/civic.jpg"
+            src="civic.jpg"
             alt="Youth leadership seminar"
             referrerpolicy="no-referrer"
           />
@@ -5770,22 +5740,22 @@ document.addEventListener("DOMContentLoaded", function () {
                 <li>
                   <i class="bi bi-envelope" aria-hidden="true"></i>
                   <div>
-                    <div class="small text-uppercase fw-semibold text-info">Email (Placeholder)</div>
-                    <span>contact@ucsi-demo.org.example</span>
+                    <div class="small text-uppercase fw-semibold text-info">Official Email</div>
+                    <a href="mailto:info@ucsi.org.ng" class="text-light">info@ucsi.org.ng</a>
                   </div>
                 </li>
                 <li>
                   <i class="bi bi-telephone" aria-hidden="true"></i>
                   <div>
-                    <div class="small text-uppercase fw-semibold text-info">Phone (Placeholder)</div>
-                    <span>+234 (0) 800 000 0000 [Sample]</span>
+                    <div class="small text-uppercase fw-semibold text-info">Official Phone</div>
+                    <a href="tel:+2348031774446" class="text-light">+234 803 177 4446</a>
                   </div>
                 </li>
                 <li>
                   <i class="bi bi-geo-alt" aria-hidden="true"></i>
                   <div>
-                    <div class="small text-uppercase fw-semibold text-info">Office Address (Placeholder)</div>
-                    <span>Plot 14, Community Development Way, Abuja, Nigeria</span>
+                    <div class="small text-uppercase fw-semibold text-info">Office Address</div>
+                    <span>B29, Circular Road, G.R.A., Zaria, Kaduna State, Nigeria.</span>
                   </div>
                 </li>
               </ul>
@@ -5848,7 +5818,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <div class="col-lg-4">
               <div class="d-flex align-items-center gap-2 mb-3">
                 <img
-                  src="/images/brand/logo.jpeg"
+                  src="logo.jpeg"
                   style="width: 40px; height: 40px; object-fit: contain; background: white; border-radius: 50%; padding: 2px;"
                   alt="Logo"
                 />
@@ -5865,21 +5835,25 @@ document.addEventListener("DOMContentLoaded", function () {
             <div class="col-6 col-md-4 col-lg-2">
               <div class="footer-col-title">Quick Links</div>
               <ul class="footer-links-list">
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About Us</a></li>
-                <li><a href="#projects">Projects &amp; Impact</a></li>
-                <li><a href="#programmes">programmes</a></li>
-                <li><a href="#news">News &amp; Updates</a></li>
-                <li><a href="#contact">Contact Us</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="who-are-we.html">About Us</a></li>
+                <li><a href="governance.html">Governance</a></li>
+                <li><a href="programmes.html">Our Programmes</a></li>
+                <li><a href="p2p-girls.html">P2P Girls</a></li>
+                <li><a href="news.html">News &amp; Updates</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
               </ul>
             </div>
 
             <div class="col-6 col-md-4 col-lg-3">
-              <div class="footer-col-title">Programs</div>
+              <div class="footer-col-title">Get Involved</div>
               <ul class="footer-links-list">
-                <li><button type="button" data-project-jump="all">Skill Acquisition</button></li>
-                <li><button type="button" data-project-jump="ongoing">Health &amp; Climate</button></li>
-                <li><button type="button" data-project-jump="all">Humanitarian Support</button></li>
+                <li><a href="join.html">Join Us</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="contact.html#membership">Membership Portal</a></li>
+                <li><a href="programmes.html">Skill Acquisition</a></li>
+                <li><a href="programmes.html">Health &amp; Climate</a></li>
+                <li><a href="programmes.html">Humanitarian Support</a></li>
               </ul>
             </div>
 
@@ -6102,19 +6076,19 @@ document.addEventListener("DOMContentLoaded", function () {
           {
             headline: "Empowering People Through Skills and Opportunities.",
             desc: "We believe that practical skills and meaningful opportunities can transform lives. Through skill acquisition and capacity-building initiatives, we support individuals in developing the knowledge and abilities needed to build sustainable livelihoods.",
-            image: "/images/programmes/1778261255250.png",
+            image: "src/assets/images/1778261255250.png",
             filter: "all"
           },
           {
             headline: "Building Healthier Communities and a Greener Future.",
             desc: "We promote community well-being through health awareness, environmental responsibility and climate-conscious initiatives that encourage healthier living and sustainable communities.",
-            image: "/images/programmes/1777459157436.png",
+            image: "src/assets/images/1777459157436.png",
             filter: "ongoing"
           },
           {
             headline: "Advancing Humanitarian Support and Social Justice.",
             desc: "We are committed to supporting vulnerable communities, promoting equal opportunities and advancing social justice through inclusive humanitarian action and community engagement.",
-            image: "/images/programmes/20260423_154220.jpg",
+            image: "src/assets/images/20260423_154220.jpg",
             filter: "all"
           }
         ];
@@ -6294,7 +6268,7 @@ document.addEventListener("DOMContentLoaded", function () {
             pillar: "Skill Acquisition",
             status: "ongoing",
             location: "Abuja, FCT",
-            image: "/images/programmes/1778261255250.png",
+            image: "src/assets/images/1778261255250.png",
             summary: "Hands-on vocational training in garment tailoring, digital productivity, and small enterprise bookkeeping for young men and women.",
             details: "Participants complete a 12-week curriculum led by master artisans and digital instructors."
           },
@@ -6304,7 +6278,7 @@ document.addEventListener("DOMContentLoaded", function () {
             pillar: "Health & Climate",
             status: "ongoing",
             location: "Nasarawa & Niger",
-            image: "/images/programmes/1777459157436.png",
+            image: "src/assets/images/1777459157436.png",
             summary: "Neighborhood health literacy sessions focusing on preventive hygiene, maternal wellness referrals, and safe water storage.",
             details: "Delivered alongside primary health volunteers in neighborhood open spaces."
           },
@@ -6314,7 +6288,7 @@ document.addEventListener("DOMContentLoaded", function () {
             pillar: "Health & Climate",
             status: "completed",
             location: "Kaduna & Kano",
-            image: "/images/programmes/ucsi_news_field_visit_nigeria_1796824783007.jpg",
+            image: "src/assets/images/ucsi_news_field_visit_nigeria_1796824783007.jpg",
             summary: "Community-stewarded urban shade tree planting and neighborhood waste-reduction pledges.",
             details: "Planted resilient native saplings and established volunteer watering rotations."
           },
@@ -6324,7 +6298,7 @@ document.addEventListener("DOMContentLoaded", function () {
             pillar: "Skill Acquisition",
             status: "ongoing",
             location: "Lagos & Ogun",
-            image: "/images/programmes/ucsi_project_youth_nigeria_1796824782473.jpg",
+            image: "src/assets/images/ucsi_project_youth_nigeria_1796824782473.jpg",
             summary: "Interactive leadership workshops equipping Nigerian youth with civic literacy and teamwork skills.",
             details: "Weekly seminars building communication confidence and peer support."
           },
@@ -6334,7 +6308,7 @@ document.addEventListener("DOMContentLoaded", function () {
             pillar: "Humanitarian & Social Justice",
             status: "ongoing",
             location: "Benue & Plateau",
-            image: "/images/programmes/20260423_154220.jpg",
+            image: "src/assets/images/20260423_154220.jpg",
             summary: "Direct seasonal food relief, caregiver support, and school supply packs delivered with dignity.",
             details: "Prioritizing elderly residents, widows, and school-aged children."
           },
@@ -6344,7 +6318,7 @@ document.addEventListener("DOMContentLoaded", function () {
             pillar: "Humanitarian & Social Justice",
             status: "completed",
             location: "Oyo & Enugu",
-            image: "/images/programmes/1777424699881.png",
+            image: "src/assets/images/1777424699881.png",
             summary: "Inclusive town-hall dialogues strengthening fair access to civic participation and education.",
             details: "Uniting elders, women's associations, and youth representatives."
           }
@@ -6545,35 +6519,35 @@ document.addEventListener("DOMContentLoaded", function () {
   // EIGHT GALLERY IMAGES
   const images = [
     {
-      src: "/images/gallery/ga1.png",
+      src: "src/assets/images/ga1.png",
       title: ""
     },
     {
-      src: "/images/gallery/ga2.png",
+      src: "src/assets/images/ga2.png",
       title: ""
     },
     {
-      src: "/images/gallery/ga3.png",
+      src: "src/assets/images/ga3.png",
       title: ""
     },
     {
-      src: "/images/gallery/ga12.jpg",
+      src: "src/assets/images/ga12.jpg",
       title: ""
     },
     {
-      src: "/images/gallery/ga7.jpg",
+      src: "src/assets/images/ga7.jpg",
       title: ""
     },
     {
-      src: "/images/gallery/ga9.jpg",
+      src: "src/assets/images/ga9.jpg",
       title: ""
     },
     {
-      src: "/images/gallery/ga10.jpg",
+      src: "src/assets/images/ga10.jpg",
       title: ""
     },
     {
-      src: "/images/gallery/ga11.png",
+      src: "src/assets/images/ga11.png",
       title: ""
     }
   ];

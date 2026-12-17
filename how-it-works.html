@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#43233e">
+<title>How It Works | P2P Girls — A UCSI Initiative</title>
+<meta name="description" content="Discover how the P2P Girls peer mentorship model operates across schools and communities in Zaria, Kaduna State.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="p2p-shared.css">
+
+<style>
+.how-section {
+  background: var(--plum);
+  color: white;
+}
+
+.how-section .section-title {
+  color: white;
+}
+
+.how-section .section-desc {
+  color: rgba(255, 255, 255, .7);
+}
+
+.how-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.step-card {
+  border-top: 1px solid rgba(255, 255, 255, .25);
+  padding-top: 25px;
+  transition: .3s;
+}
+
+.step-card:hover {
+  transform: translateY(-8px);
+}
+
+.step-number {
+  font-family: var(--serif);
+  font-size: 47px;
+  color: var(--coral-light);
+  margin-bottom: 18px;
+}
+
+.step-card h3 {
+  font-family: var(--serif);
+  font-size: 21px;
+  margin-bottom: 13px;
+}
+
+.step-card p {
+  color: rgba(255, 255, 255, .72);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.session-box {
+  background: white;
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 38px 40px;
+}
+
+.session-box h2 {
+  font-family: var(--serif);
+  color: var(--plum);
+  font-size: clamp(26px, 3vw, 34px);
+  margin-bottom: 10px;
+}
+
+.session-box > p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.session-flow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+}
+
+.session-item {
+  padding: 20px 15px;
+  background: var(--cream);
+  border-radius: 4px;
+  border-top: 2px solid var(--coral);
+}
+
+.session-item span {
+  display: block;
+  color: var(--coral);
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 9px;
+  text-transform: uppercase;
+}
+
+.session-item strong {
+  display: block;
+  font-size: 14px;
+  color: var(--plum);
+  margin-bottom: 7px;
+}
+
+.session-item p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.pillars-band {
+  background: var(--cream);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 38px;
+}
+
+.pillar-pill-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 26px 22px;
+  transition: .3s ease;
+}
+
+.pillar-pill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.pillar-pill-card span {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--coral);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.pillar-pill-card h3 {
+  font-family: var(--serif);
+  font-size: 19px;
+  color: var(--plum);
+  margin-bottom: 8px;
+}
+
+.pillar-pill-card p {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.cta-strip {
+  background: white;
+  border-top: 1px solid var(--line);
+  padding: 65px 0;
+}
+
+.cta-strip-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+@media (max-width: 1000px) {
+  .steps,
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 30px;
+  }
+  .session-flow {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .how-heading {
+    display: block;
+  }
+  .session-flow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .session-item:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .steps,
+  .session-flow,
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+  .session-box {
+    padding: 24px 18px;
+  }
+  .session-item:last-child {
+    grid-column: auto;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-left">
+      <span><i class="fas fa-location-dot"></i> Zaria, Kaduna State</span>
+      <span><i class="fas fa-envelope"></i> p2p-girls-unit@ucsi.org.ng</span>
+    </div>
+    <div class="topbar-right">
+      <span><i class="fas fa-heart"></i> Girls Mentoring Girls, Girls Leading Change.</span>
+      <a href="index.html" class="topbar-ucsi-link"><i class="fas fa-arrow-left"></i> UCSI Main Website</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="container navbar">
+    <a href="p2p-girls.html" class="logo">
+      <div class="logo-mark">
+        <i class="fas fa-people-group"></i>
+      </div>
+      <div class="logo-text">
+        <strong>P2P Girls</strong>
+        <span>A UCSI Initiative</span>
+      </div>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="about.html">About P2P Girls</a></li>
+      <li><a href="how-it-works.html" class="active">How It Works</a></li>
+      <li><a href="peerleaders.html">Peer Leaders</a></li>
+      <li><a href="ourimpact.html">Our Impact</a></li>
+      <li><a href="gallery.html">Photo Gallery</a></li>
+      <li><a href="bring-p2p-to-your-school.html" class="nav-cta">Bring P2P Girls to Your School <i class="fas fa-arrow-right"></i></a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main-content">
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-inner">
+        <nav class="p2p-breadcrumb" aria-label="Breadcrumb">
+          <a href="p2p-girls.html">P2P Girls Home</a>
+          <span aria-hidden="true">/</span>
+          <span>How It Works</span>
+        </nav>
+        <span class="eyebrow">How It Works</span>
+        <h1>A girl helping <em>another girl.</em></h1>
+        <p>
+          Peer mentorship means a girl helping another girl. A trained girl becomes a Peer Educator
+          and teaches, guides and encourages other girls in her school and community.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUR STAGES -->
+  <section class="section how-section">
+    <div class="container">
+      <div class="how-heading reveal">
+        <div>
+          <span class="eyebrow">Programme Model</span>
+          <h2 class="section-title">Four steps from training to peer leadership.</h2>
+        </div>
+        <p class="section-desc">
+          With guidance and support from UCSI officers, trained girls bring practical knowledge into
+          their schools and communities.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step-card reveal">
+          <div class="step-number">01</div>
+          <h3>UCSI Trains</h3>
+          <p>
+            UCSI trains selected girls in digital literacy, hygiene, environmental protection,
+            leadership and life skills.
+          </p>
+        </div>
+
+        <div class="step-card reveal">
+          <div class="step-number">02</div>
+          <h3>Girl Becomes Peer Educator</h3>
+          <p>
+            The trained girl becomes a Peer Educator, trusted to share what she has learned with
+            other girls.
+          </p>
+        </div>
+
+        <div class="step-card reveal">
+          <div class="step-number">03</div>
+          <h3>Peer Sessions in School</h3>
+          <p>
+            Peer Educators lead short sessions in their schools with guidance and support from
+            UCSI officers.
+          </p>
+        </div>
+
+        <div class="step-card reveal">
+          <div class="step-number">04</div>
+          <h3>Girls Lead Change</h3>
+          <p>
+            Trained girls mentor new girls, creating a continuous cycle of learning, confidence
+            and leadership.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHOOL SESSION STRUCTURE -->
+  <section class="section pillars-band">
+    <div class="container">
+      <div class="session-box reveal">
+        <span class="eyebrow">Inside a School Session</span>
+        <h2>How a Peer Session Works in School</h2>
+        <p>
+          Each peer session follows a clear, participatory five-part structure led by trained Peer Educators.
+        </p>
+
+        <div class="session-flow">
+          <div class="session-item">
+            <span>01 · Opening</span>
+            <strong>Start Together</strong>
+            <p>Greeting and attendance.</p>
+          </div>
+          <div class="session-item">
+            <span>02 · Recap</span>
+            <strong>Look Back</strong>
+            <p>What did we learn last time?</p>
+          </div>
+          <div class="session-item">
+            <span>03 · Lesson</span>
+            <strong>Learn Something New</strong>
+            <p>One simple topic with 4–5 key messages.</p>
+          </div>
+          <div class="session-item">
+            <span>04 · Discussion</span>
+            <strong>Share Ideas</strong>
+            <p>Girls ask questions and share experiences.</p>
+          </div>
+          <div class="session-item">
+            <span>05 · Closing</span>
+            <strong>Pass It On</strong>
+            <p>What will you teach another girl this week?</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top:64px;">
+        <span class="eyebrow">What Girls Learn</span>
+        <h2 class="section-title" style="font-size:36px;">Four core programme modules.</h2>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-pill-card reveal">
+          <span>01</span>
+          <h3>Digital Literacy</h3>
+          <p>Using phones and computers safely, responsible internet use, and protecting personal information online.</p>
+        </div>
+        <div class="pillar-pill-card reveal">
+          <span>02</span>
+          <h3>Personal &amp; Menstrual Hygiene</h3>
+          <p>Handwashing, body care, proper use and disposal of sanitary pads, and shame-free menstrual education.</p>
+        </div>
+        <div class="pillar-pill-card reveal">
+          <span>03</span>
+          <h3>Environmental Protection</h3>
+          <p>Keeping schools and surroundings clean, avoiding littering, planting trees, and recycling materials.</p>
+        </div>
+        <div class="pillar-pill-card reveal">
+          <span>04</span>
+          <h3>Leadership &amp; Life Skills</h3>
+          <p>Knowing your worth, speaking with confidence, setting goals, and saying no to peer pressure and abuse.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <section class="cta-strip">
+    <div class="container cta-strip-inner reveal">
+      <div>
+        <span class="eyebrow">Next Step</span>
+        <h2 class="section-title" style="font-size:34px;">Meet our Peer Leaders or invite us to your school.</h2>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="peerleaders.html" class="btn btn-plum-outline">Meet Peer Leaders</a>
+        <a href="bring-p2p-to-your-school.html" class="btn btn-primary">Bring P2P Girls to Your School <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="p2p-girls.html" class="logo">
+          <div class="logo-mark"><i class="fas fa-people-group"></i></div>
+          <div class="logo-text">
+            <strong>P2P Girls</strong>
+            <span>A UCSI Initiative</span>
+          </div>
+        </a>
+        <p>
+          Girls mentoring girls, girls leading change. Through peer mentorship, education and
+          community engagement, we are helping girls discover their potential and become leaders.
+        </p>
+        <a href="index.html" class="footer-ucsi-return">
+          <i class="fas fa-arrow-left"></i> Return to UCSI Main Website
+        </a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="p2p-girls.html">P2P Girls Home</a></li>
+          <li><a href="about.html">About P2P Girls</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="peerleaders.html">Peer Leaders</a></li>
+          <li><a href="ourimpact.html">Our Impact</a></li>
+          <li><a href="gallery.html">Photo Gallery</a></li>
+          <li><a href="bring-p2p-to-your-school.html">Bring P2P Girls to Your School</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Contact UCSI</h4>
+        <ul>
+          <li><i class="fas fa-envelope" style="color:var(--coral-light);margin-right:8px;"></i> p2p-girls-unit@ucsi.org.ng</li>
+          <li><i class="fas fa-phone" style="color:var(--coral-light);margin-right:8px;"></i> +234 704 022 1995</li>
+          <li><i class="fas fa-phone" style="color:var(--coral-light);margin-right:8px;"></i> +234 816 444 4297</li>
+          <li><i class="fas fa-location-dot" style="color:var(--coral-light);margin-right:8px;"></i> B29, Circular Road, G.R.A, Zaria, Kaduna State.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> P2P Girls | United Community Support Initiative.</span>
+      <span>Girls Mentoring Girls, Girls Leading Change.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="p2p-shared.js"></script>
+</body>
+</html>

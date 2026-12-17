@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Donate — United Community Support Initiative (UCSI)</title>
+    <meta
+      name="description"
+      content="Support United Community Support Initiative (UCSI) in Nigeria. Choose to donate in person at our Zaria office or initiate an online donation."
+    />
+    <meta property="og:title" content="Donate — UCSI" />
+    <meta
+      property="og:description"
+      content="Support UCSI's community development, education, health, and humanitarian initiatives in person or online."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Google Fonts: Plus Jakarta Sans & DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5.3.3 & Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="ucsi-shared.css" />
+
+    <style>
+      .donate-options-section {
+        padding: 4.5rem 0;
+        background: var(--ucsi-white);
+      }
+
+      .donate-option-card {
+        border: 1px solid var(--ucsi-hairline);
+        border-radius: 14px;
+        padding: 2.25rem;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        background: var(--ucsi-white);
+        box-shadow: var(--ucsi-shadow-sm);
+        transition: transform 0.25s var(--ucsi-ease), box-shadow 0.25s var(--ucsi-ease), border-color 0.25s;
+      }
+
+      .donate-option-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--ucsi-shadow-md);
+      }
+
+      .donate-option-card.is-inperson {
+        border-top: 4px solid var(--ucsi-green);
+      }
+
+      .donate-option-card.is-online {
+        border-top: 4px solid var(--ucsi-blue);
+        background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 45%);
+      }
+
+      .donate-option-badge {
+        display: inline-block;
+        width: fit-content;
+        padding: 0.3rem 0.75rem;
+        border-radius: 4px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 1.1rem;
+      }
+
+      .is-inperson .donate-option-badge {
+        background: #ECFDF5;
+        color: var(--ucsi-forest);
+      }
+
+      .is-online .donate-option-badge {
+        background: #EFF6FF;
+        color: var(--ucsi-blue);
+      }
+
+      .donate-option-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .is-inperson .donate-option-icon {
+        background: #ECFDF5;
+        color: var(--ucsi-green);
+      }
+
+      .is-online .donate-option-icon {
+        background: #EFF6FF;
+        color: var(--ucsi-blue);
+      }
+
+      .inperson-panel {
+        padding: 3.5rem 0 4.5rem;
+        background: var(--ucsi-ivory);
+        border-top: 1px solid var(--ucsi-hairline);
+      }
+
+      .inperson-box {
+        background: var(--ucsi-white);
+        border: 1px solid var(--ucsi-hairline);
+        border-radius: 12px;
+        padding: 2.25rem;
+        box-shadow: var(--ucsi-shadow-sm);
+      }
+
+      .amount-chip-btn {
+        border: 1.5px solid #CBD5E1;
+        background: var(--ucsi-white);
+        color: var(--ucsi-charcoal);
+        border-radius: 6px;
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.18s;
+      }
+
+      .amount-chip-btn:hover,
+      .amount-chip-btn.is-active {
+        border-color: var(--ucsi-blue);
+        background: #EFF6FF;
+        color: var(--ucsi-blue);
+      }
+
+      .payment-method-option {
+        border: 1.5px solid var(--ucsi-hairline);
+        border-radius: 8px;
+        padding: 0.85rem 1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        transition: border-color 0.18s, background-color 0.18s;
+      }
+
+      .payment-method-option:hover,
+      .payment-method-option.is-selected {
+        border-color: var(--ucsi-blue);
+        background: #F8FAFC;
+      }
+
+      .review-summary-card {
+        background: var(--ucsi-ivory);
+        border: 1px solid var(--ucsi-hairline);
+        border-radius: 8px;
+        padding: 1rem 1.25rem;
+      }
+
+      @media (max-width: 575.98px) {
+        .donate-option-card,
+        .inperson-box {
+          padding: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header id="site-header" class="site-header">
+      <div class="container">
+        <nav class="navbar-ucsi" aria-label="Main navigation">
+          <a href="index.html" class="brand-lockup" aria-label="United Community Support Initiative (UCSI) — Home">
+            <img src="logo.jpeg" class="brand-logo-img" alt="UCSI Emblem" />
+            <span class="brand-text-col">
+              <span class="brand-title-text">UNITED</span>
+              <span class="brand-sub-text">Community Support Initiative</span>
+            </span>
+          </a>
+
+          <ul class="desktop-nav">
+            <li class="nav-item-ucsi">
+              <a class="nav-link-ucsi" href="index.html">Home</a>
+            </li>
+            <li class="nav-item-ucsi has-dropdown">
+              <a class="nav-link-ucsi" href="who-are-we.html" aria-haspopup="true" aria-expanded="false">
+                About Us <i class="bi bi-chevron-down small" aria-hidden="true"></i>
+              </a>
+              <div class="nav-dropdown-panel" role="menu">
+                <a class="nav-dropdown-item" href="who-are-we.html" role="menuitem">Who We Are</a>
+                <div class="nav-dropdown-divider" role="separator"></div>
+                <a class="nav-dropdown-item" href="governance.html" role="menuitem">
+                  <span>Governance</span>
+                  <i class="bi bi-arrow-right small" aria-hidden="true"></i>
+                </a>
+                <a class="nav-dropdown-item nav-dropdown-subitem" href="governance.html#board-of-trustees" role="menuitem">Board of Trustees</a>
+                <a class="nav-dropdown-item nav-dropdown-subitem" href="governance.html#advisory-board" role="menuitem">Advisory Board</a>
+                <a class="nav-dropdown-item nav-dropdown-subitem" href="governance.html#management-team" role="menuitem">Management Team</a>
+              </div>
+            </li>
+            <li class="nav-item-ucsi">
+              <a class="nav-link-ucsi" href="programmes.html">Our Programmes</a>
+            </li>
+            <li class="nav-item-ucsi">
+              <a class="nav-link-ucsi" href="p2p-girls.html">P2P Girls</a>
+            </li>
+            <li class="nav-item-ucsi">
+              <a class="nav-link-ucsi" href="news.html">News &amp; Updates</a>
+            </li>
+            <li class="nav-item-ucsi">
+              <a class="nav-link-ucsi" href="contact.html">Contact Us</a>
+            </li>
+          </ul>
+
+          <div class="nav-cta-group">
+            <a href="join.html" class="btn btn-nav-member">Join Us</a>
+            <a href="donate.html" class="btn btn-nav-donate is-active">Donate</a>
+          </div>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#mobileNavDrawer"
+            aria-controls="mobileNavDrawer"
+            aria-label="Open navigation menu"
+          >
+            <i class="bi bi-list fs-4" aria-hidden="true"></i>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="offcanvas offcanvas-end offcanvas-ucsi" tabindex="-1" id="mobileNavDrawer" aria-labelledby="mobileNavDrawerLabel">
+      <div class="offcanvas-header border-bottom">
+        <div class="d-flex align-items-center gap-2" id="mobileNavDrawerLabel">
+          <img src="logo.jpeg" style="width: 36px; height: 36px; object-fit: contain;" alt="UCSI Logo" />
+          <span class="fw-bold text-dark">UNITED Menu</span>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column justify-content-between">
+        <ul class="mobile-nav-list">
+          <li class="mobile-nav-item">
+            <a href="index.html" class="mobile-nav-link" data-mobile-nav-close>Home</a>
+          </li>
+          <li class="mobile-nav-item">
+            <button type="button" class="mobile-nav-link" data-mobile-accordion="mobile-about-sub" aria-expanded="false">
+              <span>About Us</span>
+              <i class="bi bi-chevron-down small" aria-hidden="true"></i>
+            </button>
+            <div id="mobile-about-sub" class="mobile-submenu">
+              <a href="who-are-we.html" data-mobile-nav-close>Who We Are</a>
+              <a href="governance.html" data-mobile-nav-close>Governance</a>
+              <a href="governance.html#board-of-trustees" class="nav-dropdown-subitem" data-mobile-nav-close>Board of Trustees</a>
+              <a href="governance.html#advisory-board" class="nav-dropdown-subitem" data-mobile-nav-close>Advisory Board</a>
+              <a href="governance.html#management-team" class="nav-dropdown-subitem" data-mobile-nav-close>Management Team</a>
+            </div>
+          </li>
+          <li class="mobile-nav-item">
+            <a href="programmes.html" class="mobile-nav-link" data-mobile-nav-close>Our Programmes</a>
+          </li>
+          <li class="mobile-nav-item">
+            <a href="p2p-girls.html" class="mobile-nav-link" data-mobile-nav-close>P2P Girls</a>
+          </li>
+          <li class="mobile-nav-item">
+            <a href="news.html" class="mobile-nav-link" data-mobile-nav-close>News &amp; Updates</a>
+          </li>
+          <li class="mobile-nav-item">
+            <a href="contact.html" class="mobile-nav-link" data-mobile-nav-close>Contact Us</a>
+          </li>
+        </ul>
+
+        <div class="d-grid gap-2 pt-4">
+          <a href="join.html" class="btn btn-outline-primary">Join Us</a>
+          <a href="donate.html" class="btn btn-primary">Donate</a>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- HERO -->
+      <section class="ucsi-page-hero" aria-labelledby="donate-page-title">
+        <div class="container">
+          <div class="ucsi-hero-animate">
+            <nav class="ucsi-breadcrumb" aria-label="Breadcrumb">
+              <a href="index.html">Home</a>
+              <span aria-hidden="true">/</span>
+              <span>Donate</span>
+            </nav>
+
+            <div class="ucsi-page-eyebrow">Support Our Mission</div>
+            <h1 id="donate-page-title" class="ucsi-page-title">
+              Support UCSI’s <span>Community Work</span>
+            </h1>
+            <p class="ucsi-page-lead">
+              Your contribution helps UCSI advance capacity building, digital literacy, personal hygiene
+              awareness, environmental protection, and humanitarian support across communities in Nigeria.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TWO DONATION OPTIONS -->
+      <section class="donate-options-section" aria-labelledby="donation-options-heading">
+        <div class="container">
+          <div class="text-center mb-5 ucsi-reveal">
+            <span class="section-eyebrow">Ways to Give</span>
+            <h2 id="donation-options-heading" class="h2 mb-2">Choose How You Would Like to Donate</h2>
+            <p class="text-muted mx-auto mb-0" style="max-width: 58ch;">
+              Select either Option One to arrange an in-person donation at our Zaria office, or Option Two to review and initiate an online contribution.
+            </p>
+          </div>
+
+          <div class="row g-4 align-items-stretch">
+            <!-- OPTION ONE: DONATE IN PERSON -->
+            <div class="col-lg-6 ucsi-reveal">
+              <article class="donate-option-card is-inperson">
+                <span class="donate-option-badge">Option One</span>
+                <div class="donate-option-icon"><i class="bi bi-building" aria-hidden="true"></i></div>
+                <h3 class="h3 mb-2">Donate In Person</h3>
+                <p class="text-secondary mb-4">
+                  Visit the United Community Support Initiative (UCSI) Secretariat directly in Zaria to make an in-person financial or material contribution and receive an official receipt.
+                </p>
+
+                <ul class="list-unstyled small text-secondary d-grid gap-2 mb-4">
+                  <li><i class="bi bi-check-circle-fill text-success me-2" aria-hidden="true"></i>Verified office location in G.R.A., Zaria, Kaduna State</li>
+                  <li><i class="bi bi-check-circle-fill text-success me-2" aria-hidden="true"></i>Arrange your visit in advance by telephone or email</li>
+                  <li><i class="bi bi-check-circle-fill text-success me-2" aria-hidden="true"></i>Direct receipting by UCSI Secretariat staff</li>
+                </ul>
+
+                <div class="mt-auto">
+                  <button type="button" id="selectInPersonBtn" class="btn-ucsi-forest w-100">
+                    View In-Person Donation Instructions <i class="bi bi-arrow-down" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <!-- OPTION TWO: DONATE ONLINE -->
+            <div class="col-lg-6 ucsi-reveal">
+              <article class="donate-option-card is-online">
+                <span class="donate-option-badge">Option Two</span>
+                <div class="donate-option-icon"><i class="bi bi-credit-card-2-front" aria-hidden="true"></i></div>
+                <h3 class="h3 mb-2">Donate Online</h3>
+                <p class="text-secondary mb-4">
+                  Enter your preferred donation amount, select an available payment provider, review your summary, and proceed to the configured payment checkout.
+                </p>
+
+                <ul class="list-unstyled small text-secondary d-grid gap-2 mb-4">
+                  <li><i class="bi bi-shield-check text-primary me-2" aria-hidden="true"></i>No card numbers are collected in custom forms</li>
+                  <li><i class="bi bi-sliders text-primary me-2" aria-hidden="true"></i>Configurable gateway integration (Paystack / Flutterwave)</li>
+                  <li><i class="bi bi-receipt text-primary me-2" aria-hidden="true"></i>Clear review summary before gateway handoff</li>
+                </ul>
+
+                <div class="mt-auto">
+                  <button type="button" id="openOnlineDonateBtn" class="btn-ucsi-primary w-100">
+                    Open Online Payment Interface <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- IN-PERSON INSTRUCTIONS PANEL -->
+      <section class="inperson-panel" id="inPersonInstructions" aria-labelledby="inperson-heading">
+        <div class="container">
+          <div class="inperson-box ucsi-reveal">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-7">
+                <span class="section-eyebrow">Option One Details</span>
+                <h2 id="inperson-heading" class="h3 mb-3">Visiting the UCSI Office to Donate in Person</h2>
+                <p class="text-secondary mb-3">
+                  To ensure an authorised UCSI officer is available to receive your contribution and issue an official organisational receipt, please call or email ahead before visiting:
+                </p>
+                <ol class="text-secondary small d-grid gap-2 ps-3 mb-4">
+                  <li>Call UCSI on <a href="tel:+2348031774446" class="fw-bold">+234 803 177 4446</a> or write to <a href="mailto:info@ucsi.org.ng" class="fw-bold">info@ucsi.org.ng</a> to schedule your visit.</li>
+                  <li>Visit our verified office at <strong>B29, Circular Road, G.R.A., Zaria, Kaduna State, Nigeria.</strong></li>
+                  <li>Confirm whether your contribution is general programme support or directed toward a specific focus area (such as P2P Girls or Humanitarian Support).</li>
+                </ol>
+                <a href="contact.html" class="btn-ucsi-outline">
+                  Schedule a Visit via Contact Us <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+
+              <div class="col-lg-5">
+                <div class="p-4 rounded border bg-light">
+                  <div class="small fw-bold text-uppercase text-muted mb-3">Verified Office Details</div>
+                  <div class="mb-3">
+                    <div class="small text-muted">Office Address</div>
+                    <div class="fw-bold text-dark">B29, Circular Road, G.R.A., Zaria, Kaduna State, Nigeria.</div>
+                  </div>
+                  <div class="mb-3">
+                    <div class="small text-muted">Official Telephone</div>
+                    <a href="tel:+2348031774446" class="fw-bold">+234 803 177 4446</a>
+                  </div>
+                  <div>
+                    <div class="small text-muted">Official Email</div>
+                    <a href="mailto:info@ucsi.org.ng" class="fw-bold">info@ucsi.org.ng</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ONLINE DONATION MODAL / DASHBOARD -->
+    <div class="modal fade" id="onlineDonateModal" tabindex="-1" aria-labelledby="onlineDonateModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header border-bottom">
+            <div>
+              <div class="small fw-bold text-uppercase text-primary">Option Two · Online Contribution</div>
+              <h2 class="modal-title h4 mb-0" id="onlineDonateModalTitle">Online Donation Checkout</h2>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+
+          <div class="modal-body">
+            <div id="paymentStatusAlert" class="alert d-none mb-3" role="alert" aria-live="polite"></div>
+
+            <form id="onlineDonateForm" novalidate>
+              <div class="mb-3">
+                <label class="form-label small fw-bold d-block">1. Select or Enter Amount (NGN) *</label>
+                <div class="d-flex flex-wrap gap-2 mb-2">
+                  <button type="button" class="amount-chip-btn" data-amount="5000">&#8358;5,000</button>
+                  <button type="button" class="amount-chip-btn is-active" data-amount="15000">&#8358;15,000</button>
+                  <button type="button" class="amount-chip-btn" data-amount="50000">&#8358;50,000</button>
+                  <button type="button" class="amount-chip-btn" data-amount="100000">&#8358;100,000</button>
+                </div>
+                <input
+                  type="number"
+                  min="500"
+                  step="100"
+                  class="form-control"
+                  id="onlineDonateAmount"
+                  value="15000"
+                  aria-label="Donation amount in Nigerian Naira"
+                  required
+                />
+                <div class="form-text">Minimum online contribution: &#8358;500</div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="donorEmail" class="form-label small fw-bold">2. Email Address (for gateway receipt) *</label>
+                  <input type="email" class="form-control" id="donorEmail" placeholder="supporter@example.org" required />
+                </div>
+                <div class="col-md-6">
+                  <label for="donorName" class="form-label small fw-bold">Full Name (Optional)</label>
+                  <input type="text" class="form-control" id="donorName" placeholder="Your name or organization" />
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label small fw-bold d-block">3. Select Payment Method *</label>
+                <div class="d-grid gap-2" id="paymentMethodGroup">
+                  <label class="payment-method-option is-selected">
+                    <span class="d-flex align-items-center gap-2">
+                      <input type="radio" name="paymentMethod" value="paystack" checked />
+                      <span class="fw-semibold">Paystack Checkout</span>
+                    </span>
+                    <span class="badge text-bg-light border">Awaiting Merchant Key</span>
+                  </label>
+                  <label class="payment-method-option">
+                    <span class="d-flex align-items-center gap-2">
+                      <input type="radio" name="paymentMethod" value="flutterwave" />
+                      <span class="fw-semibold">Flutterwave Checkout</span>
+                    </span>
+                    <span class="badge text-bg-light border">Awaiting Merchant Key</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="review-summary-card mb-3">
+                <div class="small fw-bold text-uppercase text-muted mb-2">4. Review Your Donation</div>
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="text-muted">Recipient</span>
+                  <strong>United Community Support Initiative (UCSI)</strong>
+                </div>
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="text-muted">Selected Method</span>
+                  <strong id="reviewMethodText">Paystack Checkout</strong>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-2 mt-2 border-top">
+                  <span class="fw-bold">Donation Amount</span>
+                  <strong class="fs-5 text-primary" id="reviewAmountText">&#8358;15,000</strong>
+                </div>
+              </div>
+
+              <div class="alert alert-light border small text-secondary mb-3">
+                <i class="bi bi-lock text-primary me-1" aria-hidden="true"></i>
+                No card details are entered on this page. Payments are only processed through a verified gateway redirect/modal once official UCSI merchant credentials are configured in <code>window.UCSI_PAYMENT_CONFIG</code>.
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 justify-content-end">
+                <button type="button" class="btn btn-outline-secondary" id="cancelPaymentBtn" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" id="continuePaymentBtn" class="btn-ucsi-primary">
+                  Continue to Payment <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="ucsi-footer">
+      <div class="footer-main-band">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <img src="logo.jpeg" style="width: 40px; height: 40px; object-fit: contain; background: white; border-radius: 50%; padding: 2px;" alt="UCSI Logo" />
+                <div>
+                  <div class="fw-bold text-white">UNITED</div>
+                  <div class="small text-light opacity-75">Community Support Initiative</div>
+                </div>
+              </div>
+              <p class="small text-light opacity-75 mb-0" style="max-width: 42ch;">
+                Building stronger communities together across Nigeria through humanitarian services, community empowerment, and sustainable development.
+              </p>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2">
+              <div class="footer-col-title">Quick Links</div>
+              <ul class="footer-links-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="who-are-we.html">Who We Are</a></li>
+                <li><a href="governance.html">Governance</a></li>
+                <li><a href="programmes.html">Our Programmes</a></li>
+                <li><a href="p2p-girls.html">P2P Girls</a></li>
+                <li><a href="news.html">News &amp; Updates</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+              </ul>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2">
+              <div class="footer-col-title">Get Involved</div>
+              <ul class="footer-links-list">
+                <li><a href="join.html">Join Us</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="contact.html#membership">Membership Portal</a></li>
+                <li><a href="governance.html">Our Leadership</a></li>
+              </ul>
+            </div>
+
+            <div class="col-md-4 col-lg-3">
+              <div class="footer-col-title">Contact Information</div>
+              <div class="footer-contact-item">
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                <span>B29, Circular Road, G.R.A., Zaria, Kaduna State, Nigeria.</span>
+              </div>
+              <div class="footer-contact-item">
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+                <a href="mailto:info@ucsi.org.ng">info@ucsi.org.ng</a>
+              </div>
+              <div class="footer-contact-item">
+                <i class="bi bi-telephone" aria-hidden="true"></i>
+                <a href="tel:+2348031774446">+234 803 177 4446</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-band">
+        <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+          <div>&copy; <span id="currentYear">2026</span> United Community Support Initiative (UCSI).</div>
+          <div><a href="index.html" class="text-light opacity-75">Return to Homepage</a></div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="ucsi-shared.js"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        // Configurable gateway placeholder — replace null keys with verified UCSI merchant credentials & server verification
+        window.UCSI_PAYMENT_CONFIG = window.UCSI_PAYMENT_CONFIG || {
+          currency: "NGN",
+          providers: {
+            paystack: { enabled: false, publicKey: null, verifyEndpoint: null, label: "Paystack Checkout" },
+            flutterwave: { enabled: false, publicKey: null, verifyEndpoint: null, label: "Flutterwave Checkout" }
+          }
+        };
+
+        const selectInPersonBtn = document.getElementById("selectInPersonBtn");
+        const inPersonSection = document.getElementById("inPersonInstructions");
+        if (selectInPersonBtn && inPersonSection) {
+          selectInPersonBtn.addEventListener("click", function () {
+            inPersonSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        }
+
+        const openOnlineBtn = document.getElementById("openOnlineDonateBtn");
+        const modalEl = document.getElementById("onlineDonateModal");
+        const amountInput = document.getElementById("onlineDonateAmount");
+        const donorEmailInput = document.getElementById("donorEmail");
+        const reviewAmountText = document.getElementById("reviewAmountText");
+        const reviewMethodText = document.getElementById("reviewMethodText");
+        const statusAlert = document.getElementById("paymentStatusAlert");
+        const donateForm = document.getElementById("onlineDonateForm");
+        const continueBtn = document.getElementById("continuePaymentBtn");
+        const amountChips = Array.from(document.querySelectorAll(".amount-chip-btn"));
+        const methodRadios = Array.from(document.querySelectorAll('input[name="paymentMethod"]'));
+
+        function getSelectedProviderKey() {
+          const checked = methodRadios.find(function (r) { return r.checked; });
+          return checked ? checked.value : "paystack";
+        }
+
+        function updateReviewSummary() {
+          const amount = Number(amountInput.value);
+          reviewAmountText.textContent = Number.isFinite(amount) && amount > 0
+            ? "\u20A6" + amount.toLocaleString("en-NG")
+            : "\u20A60";
+
+          const key = getSelectedProviderKey();
+          const provider = window.UCSI_PAYMENT_CONFIG.providers[key];
+          reviewMethodText.textContent = provider ? provider.label : key;
+
+          amountChips.forEach(function (chip) {
+            chip.classList.toggle("is-active", Number(chip.getAttribute("data-amount")) === amount);
+          });
+
+          methodRadios.forEach(function (radio) {
+            const label = radio.closest(".payment-method-option");
+            if (label) label.classList.toggle("is-selected", radio.checked);
+          });
+        }
+
+        amountChips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            amountInput.value = chip.getAttribute("data-amount") || "15000";
+            updateReviewSummary();
+          });
+        });
+
+        if (amountInput) {
+          amountInput.addEventListener("input", updateReviewSummary);
+        }
+
+        methodRadios.forEach(function (radio) {
+          radio.addEventListener("change", updateReviewSummary);
+        });
+
+        if (openOnlineBtn && modalEl && window.bootstrap) {
+          openOnlineBtn.addEventListener("click", function () {
+            statusAlert.className = "alert d-none mb-3";
+            statusAlert.textContent = "";
+            updateReviewSummary();
+            window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+          });
+        }
+
+        if (donateForm) {
+          donateForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const amount = Number(amountInput.value);
+            const email = donorEmailInput.value.trim();
+            const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+
+            if (!Number.isFinite(amount) || amount < 500) {
+              statusAlert.className = "alert alert-danger mb-3";
+              statusAlert.textContent = "Please enter a valid donation amount of at least \u20A6500.";
+              return;
+            }
+            if (!emailValid) {
+              statusAlert.className = "alert alert-danger mb-3";
+              statusAlert.textContent = "Please enter a valid email address for the payment gateway receipt.";
+              return;
+            }
+
+            const providerKey = getSelectedProviderKey();
+            const providerCfg = window.UCSI_PAYMENT_CONFIG.providers[providerKey];
+
+            continueBtn.disabled = true;
+            continueBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span> Initializing Gateway...';
+
+            setTimeout(function () {
+              if (!providerCfg || !providerCfg.enabled || !providerCfg.publicKey) {
+                statusAlert.className = "alert alert-warning mb-3";
+                statusAlert.innerHTML =
+                  `<strong>Payment Gateway Credentials Not Configured:</strong> ${providerCfg ? providerCfg.label : providerKey} cannot process <strong>\u20A6${amount.toLocaleString("en-NG")}</strong> until UCSI's official merchant public key and server verification endpoint are configured. No funds have been charged. For immediate assistance, please use <strong>Donate In Person</strong> or contact <a href="mailto:info@ucsi.org.ng" class="alert-link">info@ucsi.org.ng</a>.`;
+              } else {
+                // Real gateway SDK invocation point (Paystack / Flutterwave) with callback verification
+                statusAlert.className = "alert alert-info mb-3";
+                statusAlert.textContent = "Connecting to " + providerCfg.label + "...";
+              }
+              continueBtn.disabled = false;
+              continueBtn.innerHTML = 'Continue to Payment <i class="bi bi-arrow-right" aria-hidden="true"></i>';
+            }, 450);
+          });
+        }
+
+        updateReviewSummary();
+      })();
+    </script>
+  </body>
+</html>

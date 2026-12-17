@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#43233e">
+<title>Bring P2P Girls to Your School | P2P Girls — A UCSI Initiative</title>
+<meta name="description" content="Invite P2P Girls to your school in Zaria or Kaduna State. View school requirements and submit an expression of interest.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="p2p-shared.css">
+
+<style>
+.school-section {
+  background: white;
+}
+
+.school-grid {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 70px;
+  align-items: start;
+}
+
+.school-content > p {
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--muted);
+  margin-top: 20px;
+}
+
+.school-requirements {
+  margin-top: 28px;
+  display: grid;
+  gap: 16px;
+}
+
+.requirement {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  font-size: 13px;
+  color: #554b53;
+  line-height: 1.7;
+}
+
+.requirement i {
+  color: var(--green);
+  margin-top: 4px;
+}
+
+.contact-details {
+  margin-top: 35px;
+  display: grid;
+  gap: 17px;
+}
+
+.contact-detail {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  font-size: 13px;
+  color: #645b63;
+}
+
+.contact-detail i {
+  width: 36px;
+  height: 36px;
+  background: var(--cream);
+  color: var(--coral);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.school-form {
+  padding: 36px;
+  background: var(--cream);
+  border-radius: 5px;
+  border: 1px solid var(--line);
+}
+
+.school-form h2 {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--plum);
+  margin-bottom: 8px;
+}
+
+.school-form > p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.form-group {
+  margin-bottom: 17px;
+}
+
+.form-group label {
+  display: block;
+  color: #4d424a;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid #e6dce0;
+  background: white;
+  padding: 14px;
+  border-radius: 4px;
+  outline: none;
+  font-size: 13px;
+  color: var(--ink);
+  transition: .2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 3px rgba(231, 124, 105, .09);
+}
+
+.form-group textarea {
+  height: 115px;
+  resize: vertical;
+}
+
+.form-feedback {
+  display: none;
+  padding: 14px 16px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.form-feedback.is-error {
+  display: block;
+  background: #fdecec;
+  border: 1px solid #f4b7b7;
+  color: #842029;
+}
+
+.form-feedback.is-info {
+  display: block;
+  background: #fff7e6;
+  border: 1px solid #f0d399;
+  color: #6b4e16;
+}
+
+.form-note {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .school-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .school-form {
+    padding: 24px 18px;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-left">
+      <span><i class="fas fa-location-dot"></i> Zaria, Kaduna State</span>
+      <span><i class="fas fa-envelope"></i> p2p-girls-unit@ucsi.org.ng</span>
+    </div>
+    <div class="topbar-right">
+      <span><i class="fas fa-heart"></i> Girls Mentoring Girls, Girls Leading Change.</span>
+      <a href="index.html" class="topbar-ucsi-link"><i class="fas fa-arrow-left"></i> UCSI Main Website</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="container navbar">
+    <a href="p2p-girls.html" class="logo">
+      <div class="logo-mark">
+        <i class="fas fa-people-group"></i>
+      </div>
+      <div class="logo-text">
+        <strong>P2P Girls</strong>
+        <span>A UCSI Initiative</span>
+      </div>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="about.html">About P2P Girls</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="peerleaders.html">Peer Leaders</a></li>
+      <li><a href="ourimpact.html">Our Impact</a></li>
+      <li><a href="gallery.html">Photo Gallery</a></li>
+      <li><a href="bring-p2p-to-your-school.html" class="nav-cta active">Bring P2P Girls to Your School <i class="fas fa-arrow-right"></i></a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main-content">
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-inner">
+        <nav class="p2p-breadcrumb" aria-label="Breadcrumb">
+          <a href="p2p-girls.html">P2P Girls Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Bring P2P Girls to Your School</span>
+        </nav>
+        <span class="eyebrow">Get Involved</span>
+        <h1>Bring P2P Girls to <em>your school.</em></h1>
+        <p>
+          Is your school in Zaria or Kaduna State? Give your girls the opportunity to build
+          digital skills, learn menstrual and personal hygiene, care for their environment,
+          and become confident peer educators.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHOOL REQUIREMENTS & FORM -->
+  <section class="section school-section">
+    <div class="container school-grid">
+      <div class="school-content reveal">
+        <span class="eyebrow">School Partnership</span>
+        <h2 class="section-title" style="font-size:36px;">
+          Why partner with P2P Girls?
+        </h2>
+
+        <p>
+          Trained Peer Educators lead structured, supportive peer sessions inside your school
+          with guidance from UCSI officers — helping girls develop confidence, digital literacy,
+          hygiene awareness, and leadership skills.
+        </p>
+
+        <h3 style="font-family:var(--serif);color:var(--plum);font-size:22px;margin-top:32px;">
+          What We Need From Your School
+        </h3>
+
+        <div class="school-requirements">
+          <div class="requirement">
+            <i class="fas fa-circle-check"></i>
+            <span>Permission from the Principal or School Management.</span>
+          </div>
+          <div class="requirement">
+            <i class="fas fa-circle-check"></i>
+            <span>A safe space for programme sessions.</span>
+          </div>
+          <div class="requirement">
+            <i class="fas fa-circle-check"></i>
+            <span>A teacher to serve as the school focal person.</span>
+          </div>
+          <div class="requirement">
+            <i class="fas fa-circle-check"></i>
+            <span>Parental consent for participating girls.</span>
+          </div>
+        </div>
+
+        <div class="contact-details">
+          <div class="contact-detail">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:p2p-girls-unit@ucsi.org.ng">p2p-girls-unit@ucsi.org.ng</a>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-phone"></i>
+            <span>+234 704 022 1995 / +234 816 444 4297</span>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-location-dot"></i>
+            <span>B29, Circular Road, G.R.A, Zaria, Kaduna State.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCHOOL ENQUIRY FORM -->
+      <div class="school-form reveal">
+        <h2>Let's bring P2P Girls to your school.</h2>
+        <p>
+          Complete the school information below to prepare your invitation message for the UCSI P2P Girls Unit team.
+        </p>
+
+        <div id="schoolFormFeedback" class="form-feedback" role="alert" aria-live="polite"></div>
+
+        <form id="schoolEnquiryForm" novalidate>
+          <div class="form-group">
+            <label for="schoolName">School Name *</label>
+            <input type="text" id="schoolName" placeholder="Enter your school name" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contactPerson">Contact Person *</label>
+              <input type="text" id="contactPerson" placeholder="Full name" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" placeholder="080XXXXXXXX" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="girlsCount">Number of Girls *</label>
+            <input type="number" id="girlsCount" min="1" placeholder="e.g. 50" required>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Additional Message</label>
+            <textarea id="message" placeholder="Tell us a little about your school and what you need..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;border:0;">
+            <i class="fab fa-whatsapp"></i> Prepare WhatsApp School Invitation
+          </button>
+
+          <div class="form-note">
+            Note: No backend database is connected to store enquiries automatically on this server.
+            Submitting validates your details and opens a pre-filled WhatsApp message to UCSI (+234 704 022 1995),
+            or you may email <a href="mailto:p2p-girls-unit@ucsi.org.ng" style="color:var(--plum);font-weight:700;">p2p-girls-unit@ucsi.org.ng</a> directly.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAFEGUARDING -->
+  <section class="safeguarding">
+    <div class="container safe-inner reveal">
+      <div class="safe-icon">
+        <i class="fas fa-shield-heart"></i>
+      </div>
+      <div>
+        <span class="eyebrow">Our Promise</span>
+        <h3>Every girl deserves to be safe.</h3>
+        <p>
+          UCSI has zero tolerance for abuse, exploitation or harm of any girl. Protection is more
+          important than any activity, photograph or report. Every girl has the right to be safe,
+          respected and heard. We obtain written parental consent before taking or using any
+          photograph or video of a girl.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="p2p-girls.html" class="logo">
+          <div class="logo-mark"><i class="fas fa-people-group"></i></div>
+          <div class="logo-text">
+            <strong>P2P Girls</strong>
+            <span>A UCSI Initiative</span>
+          </div>
+        </a>
+        <p>
+          Girls mentoring girls, girls leading change. Through peer mentorship, education and
+          community engagement, we are helping girls discover their potential and become leaders.
+        </p>
+        <a href="index.html" class="footer-ucsi-return">
+          <i class="fas fa-arrow-left"></i> Return to UCSI Main Website
+        </a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="p2p-girls.html">P2P Girls Home</a></li>
+          <li><a href="about.html">About P2P Girls</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="peerleaders.html">Peer Leaders</a></li>
+          <li><a href="ourimpact.html">Our Impact</a></li>
+          <li><a href="gallery.html">Photo Gallery</a></li>
+          <li><a href="bring-p2p-to-your-school.html">Bring P2P Girls to Your School</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Contact UCSI</h4>
+        <ul>
+          <li><i class="fas fa-envelope" style="color:var(--coral-light);margin-right:8px;"></i> p2p-girls-unit@ucsi.org.ng</li>
+          <li><i class="fas fa-phone" style="color:var(--coral-light);margin-right:8px;"></i> +234 704 022 1995</li>
+          <li><i class="fas fa-phone" style="color:var(--coral-light);margin-right:8px;"></i> +234 816 444 4297</li>
+          <li><i class="fas fa-location-dot" style="color:var(--coral-light);margin-right:8px;"></i> B29, Circular Road, G.R.A, Zaria, Kaduna State.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> P2P Girls | United Community Support Initiative.</span>
+      <span>Girls Mentoring Girls, Girls Leading Change.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="p2p-shared.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const form = document.getElementById("schoolEnquiryForm");
+  const feedback = document.getElementById("schoolFormFeedback");
+
+  if (!form || !feedback) return;
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const school = document.getElementById("schoolName").value.trim();
+    const contact = document.getElementById("contactPerson").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const girls = Number(document.getElementById("girlsCount").value);
+    const message = document.getElementById("message").value.trim();
+
+    if (school.length < 2 || contact.length < 2 || phone.length < 7 || !Number.isFinite(girls) || girls < 1) {
+      feedback.className = "form-feedback is-error";
+      feedback.textContent = "Please complete School Name, Contact Person, a valid Phone Number, and Number of Girls (at least 1).";
+      return;
+    }
+
+    const whatsappMessage =
+`Hello P2P Girls / UCSI Team,
+
+I would like to invite P2P Girls to our school.
+
+SCHOOL INFORMATION
+
+School Name: ${school}
+Contact Person: ${contact}
+Phone Number: ${phone}
+Number of Girls: ${girls}
+
+Additional Message:
+${message || "No additional message."}
+
+We look forward to hearing from your team.
+
+Thank you.`;
+
+    const whatsappURL = "https://wa.me/2347040221995?text=" + encodeURIComponent(whatsappMessage);
+
+    feedback.className = "form-feedback is-info";
+    feedback.innerHTML =
+      '<strong>Invitation Prepared:</strong> Opening WhatsApp to send your enquiry to UCSI (+234 704 022 1995). Because no backend database is connected on this static site, your form is not stored on the server. <a href="' + whatsappURL + '" target="_blank" rel="noopener noreferrer" style="color:var(--plum);font-weight:700;text-decoration:underline;">Click here if WhatsApp did not open automatically.</a>';
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#43233e">
+<title>Our Impact | P2P Girls — A UCSI Initiative</title>
+<meta name="description" content="Explore the pilot impact of P2P Girls in Zaria, Kaduna State — 150 girls trained as direct beneficiaries in digital literacy, hygiene, environment, and leadership.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="p2p-shared.css">
+
+<style>
+.impact-banner {
+  background: var(--plum);
+  border-radius: 6px;
+  padding: 55px;
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 50px;
+  align-items: center;
+  color: white;
+}
+
+.impact-number {
+  font-family: var(--serif);
+  font-size: clamp(76px, 10vw, 120px);
+  line-height: 1;
+  color: var(--coral-light);
+}
+
+.impact-number span {
+  font-size: 35px;
+}
+
+.impact-banner h2 {
+  font-family: var(--serif);
+  font-size: 30px;
+  margin-bottom: 14px;
+}
+
+.impact-banner p {
+  color: rgba(255, 255, 255, .72);
+  font-size: 13.5px;
+  line-height: 1.85;
+}
+
+.impact-results {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.impact-result {
+  padding: 26px 20px;
+  background: var(--cream);
+  border-radius: 4px;
+  transition: .3s ease;
+}
+
+.impact-result:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.impact-result i {
+  color: var(--coral);
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.impact-result p {
+  color: var(--plum);
+  font-size: 12.5px;
+  line-height: 1.7;
+  font-weight: 600;
+}
+
+.impact-note {
+  margin-top: 30px;
+  padding: 20px 22px;
+  border-left: 3px solid var(--green);
+  background: #f1f5ef;
+  color: #526e55;
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+.story-highlight-band {
+  background: var(--cream);
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.story-photo {
+  border-radius: 5px;
+  overflow: hidden;
+  height: 390px;
+  box-shadow: var(--shadow);
+}
+
+.story-photo img {
+  height: 100%;
+}
+
+.story-copy p {
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.9;
+  margin-top: 16px;
+}
+
+@media (max-width: 1000px) {
+  .impact-banner {
+    padding: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .impact-banner,
+  .story-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .impact-results {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .story-photo {
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .impact-banner {
+    padding: 30px 22px;
+  }
+}
+
+@media (max-width: 380px) {
+  .impact-results {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-left">
+      <span><i class="fas fa-location-dot"></i> Zaria, Kaduna State</span>
+      <span><i class="fas fa-envelope"></i> p2p-girls-unit@ucsi.org.ng</span>
+    </div>
+    <div class="topbar-right">
+      <span><i class="fas fa-heart"></i> Girls Mentoring Girls, Girls Leading Change.</span>
+      <a href="index.html" class="topbar-ucsi-link"><i class="fas fa-arrow-left"></i> UCSI Main Website</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="container navbar">
+    <a href="p2p-girls.html" class="logo">
+      <div class="logo-mark">
+        <i class="fas fa-people-group"></i>
+      </div>
+      <div class="logo-text">
+        <strong>P2P Girls</strong>
+        <span>A UCSI Initiative</span>
+      </div>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="about.html">About P2P Girls</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="peerleaders.html">Peer Leaders</a></li>
+      <li><a href="ourimpact.html" class="active">Our Impact</a></li>
+      <li><a href="gallery.html">Photo Gallery</a></li>
+      <li><a href="bring-p2p-to-your-school.html" class="nav-cta">Bring P2P Girls to Your School <i class="fas fa-arrow-right"></i></a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main-content">
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-inner">
+        <nav class="p2p-breadcrumb" aria-label="Breadcrumb">
+          <a href="p2p-girls.html">P2P Girls Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Our Impact</span>
+        </nav>
+        <span class="eyebrow">Our Impact</span>
+        <h1>150 girls trained. <em>And this is just the beginning.</em></h1>
+        <p>
+          Our pilot programme in Zaria has reached 150 girls as direct beneficiaries. Each girl
+          represents an opportunity to create positive change in her school and community.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERIFIED IMPACT BANNER & OUTCOMES -->
+  <section class="section">
+    <div class="container">
+      <div class="impact-banner reveal">
+        <div>
+          <div class="impact-number">150<span>+</span></div>
+          <p style="color:var(--coral-light);font-weight:700;margin-top:12px;">
+            GIRLS TRAINED (ZARIA PILOT)
+          </p>
+        </div>
+
+        <div>
+          <h2>Small steps. Meaningful change.</h2>
+          <p>
+            Through practical learning and peer-led activities, girls are gaining knowledge,
+            building confidence and developing the skills to positively influence others. Our
+            work in Zaria is only the beginning.
+          </p>
+        </div>
+      </div>
+
+      <div class="impact-results">
+        <div class="impact-result reveal">
+          <i class="fas fa-laptop"></i>
+          <p>Girls can now use phones and computers more safely and confidently.</p>
+        </div>
+        <div class="impact-result reveal">
+          <i class="fas fa-hands-bubbles"></i>
+          <p>Girls understand menstrual hygiene and are no longer ashamed.</p>
+        </div>
+        <div class="impact-result reveal">
+          <i class="fas fa-leaf"></i>
+          <p>Girls are learning to keep their schools and surroundings clean.</p>
+        </div>
+        <div class="impact-result reveal">
+          <i class="fas fa-users"></i>
+          <p>Girls are speaking with confidence and leading peer sessions.</p>
+        </div>
+      </div>
+
+      <div class="impact-note reveal">
+        <i class="fas fa-circle-info"></i>
+        P2P Girls is a standalone Unit under the Office of the Executive Director/CEO of UCSI.
+        It works WITH Programmes, not UNDER Programmes.
+      </div>
+    </div>
+  </section>
+
+  <!-- PILOT HIGHLIGHT -->
+  <section class="section story-highlight-band">
+    <div class="container story-grid">
+      <div class="story-photo reveal">
+        <img src="gg1.jpg" alt="P2P Girls participants holding certificates in Zaria">
+      </div>
+      <div class="story-copy reveal">
+        <span class="eyebrow">Pilot Programme in Zaria</span>
+        <h2 class="section-title" style="font-size:36px;">
+          Girls supporting girls to learn, speak up, and lead.
+        </h2>
+        <p>
+          Across participating sessions in Zaria, Kaduna State, trained Peer Educators have
+          helped create open, respectful learning environments where girls discuss digital
+          safety, menstrual hygiene, environmental care, and personal goals without stigma.
+        </p>
+        <p>
+          As trained girls pass on key messages each week to their peers, the reach of the
+          programme continues to grow organically within schools and communities.
+        </p>
+        <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="gallery.html" class="btn btn-dark">View Photo Gallery</a>
+          <a href="bring-p2p-to-your-school.html" class="btn btn-primary">Invite Us to Your School <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="p2p-girls.html" class="logo">
+          <div class="logo-mark"><i class="fas fa-people-group"></i></div>
+          <div class="logo-text">
+            <strong>P2P Girls</strong>
+            <span>A UCSI Initiative</span>
+          </div>
+        </a>
+        <p>
+          Girls mentoring girls, girls leading change. Through peer mentorship, education and
+          community engagement, we are helping girls discover their potential and become leaders.
+        </p>
+        <a href="index.html" class="footer-ucsi-return">
+          <i class="fas fa-arrow-left"></i> Return to UCSI Main Website
+        </a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="p2p-girls.html">P2P Girls Home</a></li>
+          <li><a href="about.html">About P2P Girls</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="peerleaders.html">Peer Leaders</a></li>
+          <li><a href="ourimpact.html">Our Impact</a></li>
+          <li><a href="gallery.html">Photo Gallery</a></li>
+          <li><a href="bring-p2p-to-your-school.html">Bring P2P Girls to Your School</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Contact UCSI</h4>
+        <ul>
+          <li><i class="fas fa-envelope" style="color:var(--coral-light);margin-right:8px;"></i> p2p-girls-unit@ucsi.org.ng</li>
+          <li><i class="fas fa-phone" style="color:var(--coral-light);margin-right:8px;"></i> +234 704 022 1995</li>
+          <li><i class="fas fa-phone" style="color:var(--coral-light);margin-right:8px;"></i> +234 816 444 4297</li>
+          <li><i class="fas fa-location-dot" style="color:var(--coral-light);margin-right:8px;"></i> B29, Circular Road, G.R.A, Zaria, Kaduna State.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> P2P Girls | United Community Support Initiative.</span>
+      <span>Girls Mentoring Girls, Girls Leading Change.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="p2p-shared.js"></script>
+</body>
+</html>
