@@ -3101,7 +3101,7 @@
       .partners-marquee-viewport {
         position: relative;
         overflow: hidden;
-        width: 100%;
+        width: 90%;
         padding: 1rem 0;
         mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
         -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
@@ -4253,7 +4253,7 @@
            IMPACT STATISTICS SECTION
       ============================================================ -->
       
-<section id="impact" class="impact-section" aria-label="Impact snapshot">
+<!-- <section id="impact" class="impact-section" aria-label="Impact snapshot">
   <div class="container">
 
     <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-2 mb-3">
@@ -4307,7 +4307,7 @@
 
     </div>
   </div>
-</section>
+</section> -->
 
 
 
@@ -4323,11 +4323,6 @@
 
         <div class="col-lg-6">
           <div class="about-content">
-            <span class="section-eyebrow">
-          
-              WHO WE ARE
-            </span>
-
             <h2 class="about-title">
               Building Stronger Communities.
               <span>Creating Lasting Change.</span>
@@ -4361,7 +4356,7 @@
 
             <div class="about-image-main">
               <img
-                src="src/assets/images/1777424699881.png"
+                src="civic.jpg"
                 alt="Community leaders discussing development initiatives"
                 referrerpolicy="no-referrer"
               />
@@ -4406,7 +4401,7 @@
 
         <h2 id="girls-unit-title" class="girls-unit-title">
           Creating room for every girl
-          <span class="girls-unit-title">to learn, lead and thrive.</span>
+          <div>to learn, lead and thrive.</div>
         </h2>
 
         <p class="girls-unit-lead">
@@ -4962,19 +4957,17 @@ document.addEventListener("DOMContentLoaded", function () {
 <section id="partners" class="partners-section">
 
     <div class="container mb-4">
-        <span class="section-eyebrow">Working Together</span>
 
         <h2 class="section-heading">
             Our Partners and Collaborators.
         </h2>
 
-        <p class="text-secondary mb-0">
-            Placeholder demonstration partner organizations across Nigeria.
-        </p>
+       
     </div>
 
 
-    <div class="partners-marquee-viewport">
+    <center>
+      <div class="partners-marquee-viewport">
 
         <!-- ==================================================
              TOP ROW: MOVES LEFT
@@ -5176,6 +5169,7 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
 
     </div>
+    </center>
 
 </section>
 
@@ -5218,7 +5212,7 @@ document.addEventListener("DOMContentLoaded", function () {
 /* MARQUEE VIEWPORT */
 
 .partners-marquee-viewport {
-    width: 100%;
+    width: 90%;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -5498,16 +5492,19 @@ document.addEventListener("DOMContentLoaded", function () {
            NEWS AND MEDIA SECTION
       ============================================================ -->
    
+
+<!-- ==========================================
+     UCSI NEWS & UPDATES SECTION
+========================================== -->
+
 <section id="news" class="news-section">
+
   <div class="container">
 
     <!-- SECTION HEADER -->
     <div class="news-header">
+
       <div class="news-heading-content">
-        <span class="section-eyebrow">
-          <span class="eyebrow-line"></span>
-          THE UCSI JOURNAL
-        </span>
 
         <h2 class="section-heading">
           Stories That <span>Move Communities.</span>
@@ -5517,206 +5514,801 @@ document.addEventListener("DOMContentLoaded", function () {
           Discover the people, projects and community initiatives
           creating meaningful change across our communities.
         </p>
+
       </div>
 
-      <a href="news.html" class="news-view-all">
-        Explore All Stories
-        <i class="bi bi-arrow-up-right"></i>
-      </a>
+      <div class="news-navigation">
+
+        <a href="news.html" class="news-view-all">
+          Explore All Stories
+          <i class="bi bi-arrow-up-right"></i>
+        </a>
+
+        <!-- SLIDER CONTROLS -->
+        <div class="news-slider-controls">
+
+          <button
+            type="button"
+            class="news-slider-btn"
+            id="newsPrev"
+            aria-label="Previous stories"
+          >
+            <i class="bi bi-arrow-left"></i>
+          </button>
+
+          <button
+            type="button"
+            class="news-slider-btn"
+            id="newsNext"
+            aria-label="Next stories"
+          >
+            <i class="bi bi-arrow-right"></i>
+          </button>
+
+        </div>
+
+      </div>
+
     </div>
 
-    <!-- FEATURED STORY -->
-    <article class="news-featured">
 
-      <div class="news-featured-image">
-        <img
-          src="news.jpg"
-          alt="UCSI field assessment visit"
-          referrerpolicy="no-referrer"
-        />
+    <!-- ======================================
+         NEWS SLIDER
+    ======================================= -->
 
-        <span class="featured-image-label">
-          FEATURED STORY
-        </span>
-      </div>
+    <div class="news-slider">
 
-      <div class="news-featured-content">
-        <div class="news-meta">
-          <span class="news-category">ORGANIZATIONAL VISIT</span>
-          <span class="news-meta-dot"></span>
-          <time datetime="2026-11-18">NOVEMBER 18, 2026</time>
-        </div>
+      <div class="news-track" id="newsTrack">
 
-        <h3>
-          Field Needs Assessment Connects Market Women and Youth Leaders to New Skill Cohorts
-        </h3>
 
-        <p>
-          UCSI social investigation officers visited neighborhood
-          markets to document livelihood priorities alongside local
-          traders and artisans, creating opportunities for more
-          inclusive skills development.
-        </p>
+        <!-- STORY 1 -->
+        <a href="" class="news-item">
 
-        <button
-          type="button"
-          class="news-read-link"
-          data-open-news="market-visit"
-        >
-          Read Full Story
-          <span class="news-arrow">
-            <i class="bi bi-arrow-up-right"></i>
-          </span>
-        </button>
+          <div class="news-item-image">
 
-        <div class="featured-index">
-          <span>01</span>
-          <span class="featured-index-line"></span>
-          <span>FEATURED UPDATE</span>
-        </div>
-      </div>
+            <img
+              src="src/assets/images/20260423_154220.jpg"
+              alt="Humanitarian support"
+              referrerpolicy="no-referrer"
+            />
 
-    </article>
+            <span class="news-image-arrow">
+              <i class="bi bi-arrow-up-right"></i>
+            </span>
 
-    <!-- RECENT STORIES -->
-    <div class="news-list-header">
-      <div>
-        <span class="news-list-eyebrow">MORE FROM UCSI</span>
-        <h3>Recent Stories & Updates</h3>
-      </div>
-
-      <span class="news-count">02 — 04</span>
-    </div>
-
-    <div class="news-grid">
-
-      <!-- STORY 1 -->
-      <article class="news-item">
-
-        <div class="news-item-image">
-          <img
-            src="src/assets/images/20260423_154220.jpg"
-            alt="Humanitarian support"
-            referrerpolicy="no-referrer"
-          />
-
-          <span class="news-image-arrow">
-            <i class="bi bi-arrow-up-right"></i>
-          </span>
-        </div>
-
-        <div class="news-item-content">
-          <div class="news-meta">
-            <span class="news-category">HUMANITARIAN</span>
-            <time datetime="2026-11-04">NOVEMBER 04, 2026</time>
           </div>
 
-          <h4>
-            Community Support Hub Distributes Essential Household & School Kits
-          </h4>
+          <div class="news-item-content">
 
-          <p>
-            Local volunteers coordinated dignified family distributions
-            combining household staples with school kits.
-          </p>
+            <div class="news-meta">
 
-          <button
-            type="button"
-            class="news-read-link"
-            data-open-news="humanitarian-hub"
-          >
-            Read Story <i class="bi bi-arrow-right"></i>
-          </button>
-        </div>
+              <span class="news-category">
+                HUMANITARIAN
+              </span>
 
-      </article>
+              <time datetime="2026-11-04">
+                NOVEMBER 04, 2026
+              </time>
 
-      <!-- STORY 2 -->
-      <article class="news-item">
+            </div>
 
-        <div class="news-item-image">
-          <img
-            src="src/assets/images/1777459157436.png"
-            alt="Community tree planting"
-            referrerpolicy="no-referrer"
-          />
+            <h4>
+              Community Support Hub Distributes Essential Household & School Kits
+            </h4>
 
-          <span class="news-image-arrow">
-            <i class="bi bi-arrow-up-right"></i>
-          </span>
-        </div>
+            <p>
+              Local volunteers coordinated dignified family distributions
+              combining household staples with school kits.
+            </p>
 
-        <div class="news-item-content">
-          <div class="news-meta">
-            <span class="news-category">ENVIRONMENT</span>
-            <time datetime="2026-10-21">OCTOBER 21, 2026</time>
+            <span class="news-read-link">
+              Read Story
+              <i class="bi bi-arrow-right"></i>
+            </span>
+
           </div>
 
-          <h4>
-            Neighborhood Tree Planting & Preventive Health Dialogue Held with Youth
-          </h4>
+        </a>
 
-          <p>
-            Community health workers paired neighborhood shade-tree
-            planting with clean water hygiene briefings.
-          </p>
 
-          <button
-            type="button"
-            class="news-read-link"
-            data-open-news="green-health"
-          >
-            Read Story <i class="bi bi-arrow-right"></i>
-          </button>
-        </div>
+        <!-- STORY 2 -->
+        <a href="" class="news-item">
 
-      </article>
+          <div class="news-item-image">
 
-      <!-- STORY 3 -->
-      <article class="news-item">
+            <img
+              src="src/assets/images/1777459157436.png"
+              alt="Community tree planting"
+              referrerpolicy="no-referrer"
+            />
 
-        <div class="news-item-image">
-          <img
-            src="civic.jpg"
-            alt="Youth leadership seminar"
-            referrerpolicy="no-referrer"
-          />
+            <span class="news-image-arrow">
+              <i class="bi bi-arrow-up-right"></i>
+            </span>
 
-          <span class="news-image-arrow">
-            <i class="bi bi-arrow-up-right"></i>
-          </span>
-        </div>
-
-        <div class="news-item-content">
-          <div class="news-meta">
-            <span class="news-category">PROGRAM ACTIVITY</span>
-            <time datetime="2026-10-09">OCTOBER 09, 2026</time>
           </div>
 
-          <h4>
-            Civic Leadership & Entrepreneurship Seminar Concludes in Lagos
-          </h4>
+          <div class="news-item-content">
 
-          <p>
-            Emerging community advocates completed four weeks of
-            workshops on civic participation and enterprise.
-          </p>
+            <div class="news-meta">
 
-          <button
-            type="button"
-            class="news-read-link"
-            data-open-news="youth-seminar"
-          >
-            Read Story <i class="bi bi-arrow-right"></i>
-          </button>
-        </div>
+              <span class="news-category">
+                ENVIRONMENT
+              </span>
 
-      </article>
+              <time datetime="2026-10-21">
+                OCTOBER 21, 2026
+              </time>
+
+            </div>
+
+            <h4>
+              Neighborhood Tree Planting & Preventive Health Dialogue Held with Youth
+            </h4>
+
+            <p>
+              Community health workers paired neighborhood shade-tree
+              planting with clean water hygiene briefings.
+            </p>
+
+            <span class="news-read-link">
+              Read Story
+              <i class="bi bi-arrow-right"></i>
+            </span>
+
+          </div>
+
+        </a>
+
+
+        <!-- STORY 3 -->
+        <a href="" class="news-item">
+
+          <div class="news-item-image">
+
+            <img
+              src="civic.jpg"
+              alt="Youth leadership seminar"
+              referrerpolicy="no-referrer"
+            />
+
+            <span class="news-image-arrow">
+              <i class="bi bi-arrow-up-right"></i>
+            </span>
+
+          </div>
+
+          <div class="news-item-content">
+
+            <div class="news-meta">
+
+              <span class="news-category">
+                PROGRAM ACTIVITY
+              </span>
+
+              <time datetime="2026-10-09">
+                OCTOBER 09, 2026
+              </time>
+
+            </div>
+
+            <h4>
+              Civic Leadership & Entrepreneurship Seminar Concludes in Lagos
+            </h4>
+
+            <p>
+              Emerging community advocates completed four weeks of
+              workshops on civic participation and enterprise.
+            </p>
+
+            <span class="news-read-link">
+              Read Story
+              <i class="bi bi-arrow-right"></i>
+            </span>
+
+          </div>
+
+        </a>
+
+
+        <!-- STORY 4 -->
+        <a href="" class="news-item">
+
+          <div class="news-item-image">
+
+            <img
+              src="src/assets/images/ga11.png"
+              alt="Community skills development"
+              referrerpolicy="no-referrer"
+            />
+
+            <span class="news-image-arrow">
+              <i class="bi bi-arrow-up-right"></i>
+            </span>
+
+          </div>
+
+          <div class="news-item-content">
+
+            <div class="news-meta">
+
+              <span class="news-category">
+                CAPACITY BUILDING
+              </span>
+
+              <time datetime="2026-09-18">
+                SEPTEMBER 18, 2026
+              </time>
+
+            </div>
+
+            <h4>
+              Empowering Young People Through Practical Skills Development
+            </h4>
+
+            <p>
+              Community members participated in practical learning
+              activities designed to strengthen their skills and opportunities.
+            </p>
+
+            <span class="news-read-link">
+              Read Story
+              <i class="bi bi-arrow-right"></i>
+            </span>
+
+          </div>
+
+        </a>
+
+
+        <!-- STORY 5 -->
+        <a href="" class="news-item">
+
+          <div class="news-item-image">
+
+            <img
+              src="src/assets/images/ga10.jpg"
+              alt="Community health awareness"
+              referrerpolicy="no-referrer"
+            />
+
+            <span class="news-image-arrow">
+              <i class="bi bi-arrow-up-right"></i>
+            </span>
+
+          </div>
+
+          <div class="news-item-content">
+
+            <div class="news-meta">
+
+              <span class="news-category">
+                HEALTH & WELLBEING
+              </span>
+
+              <time datetime="2026-08-12">
+                AUGUST 12, 2026
+              </time>
+
+            </div>
+
+            <h4>
+              Community Health Awareness Initiative Promotes Healthy Living
+            </h4>
+
+            <p>
+              Local engagement activities encouraged families to adopt
+              healthier practices and improve community wellbeing.
+            </p>
+
+            <span class="news-read-link">
+              Read Story
+              <i class="bi bi-arrow-right"></i>
+            </span>
+
+          </div>
+
+        </a>
+
+
+        <!-- STORY 6 -->
+        <a href="" class="news-item">
+
+          <div class="news-item-image">
+
+            <img
+              src="src/assets/images/ga7.jpg"
+              alt="Youth community engagement"
+              referrerpolicy="no-referrer"
+            />
+
+            <span class="news-image-arrow">
+              <i class="bi bi-arrow-up-right"></i>
+            </span>
+
+          </div>
+
+          <div class="news-item-content">
+
+            <div class="news-meta">
+
+              <span class="news-category">
+                YOUTH DEVELOPMENT
+              </span>
+
+              <time datetime="2026-07-25">
+                JULY 25, 2026
+              </time>
+
+            </div>
+
+            <h4>
+              Young Community Leaders Participate in Local Development Dialogue
+            </h4>
+
+            <p>
+              Young people came together to discuss community challenges,
+              leadership and opportunities for positive change.
+            </p>
+
+            <span class="news-read-link">
+              Read Story
+              <i class="bi bi-arrow-right"></i>
+            </span>
+
+          </div>
+
+        </a>
+
+
+      </div>
 
     </div>
 
   </div>
+
 </section>
+
+
+<!-- ==========================================
+     CSS
+========================================== -->
+
+<style>
+
+/* NEWS SECTION */
+
+.news-section {
+  padding: 100px 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.news-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 45px;
+}
+
+.news-heading-content {
+  max-width: 650px;
+}
+
+.news-heading-content .section-heading {
+  margin-bottom: 15px;
+}
+
+.news-heading-content .section-heading span {
+  color: #20754b;
+}
+
+.news-heading-content p {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0;
+  max-width: 550px;
+}
+
+
+/* HEADER NAVIGATION */
+
+.news-navigation {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.news-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #1e293b;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color .3s ease;
+}
+
+.news-view-all:hover {
+  color: #20754b;
+}
+
+
+/* SLIDER BUTTONS */
+
+.news-slider-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.news-slider-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  cursor: pointer;
+  transition: all .3s ease;
+}
+
+.news-slider-btn:hover:not(:disabled) {
+  background: #20754b;
+  color: #ffffff;
+  border-color: #20754b;
+  transform: translateY(-2px);
+}
+
+.news-slider-btn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+
+/* NEWS SLIDER */
+
+.news-slider {
+  width: 100%;
+  overflow: hidden;
+}
+
+.news-track {
+  display: flex;
+  gap: 25px;
+  transition: transform .65s cubic-bezier(.22, .61, .36, 1);
+  will-change: transform;
+  align-items: stretch;
+}
+
+
+/* NEWS CARD */
+
+.news-item {
+  flex: 0 0 calc((100% - 50px) / 3);
+  min-width: 0;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+
+/* NEWS IMAGE */
+
+.news-item-image {
+  width: 100%;
+  height: 255px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f1f5f9;
+}
+
+.news-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .6s ease;
+}
+
+.news-item:hover .news-item-image img {
+  transform: scale(1.06);
+}
+
+.news-image-arrow {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  transition: all .3s ease;
+}
+
+.news-item:hover .news-image-arrow {
+  background: #20754b;
+  color: #ffffff;
+  transform: rotate(45deg);
+}
+
+
+/* NEWS CONTENT */
+
+.news-item-content {
+  padding: 22px 2px 10px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.news-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.news-category {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #20754b;
+}
+
+.news-meta time {
+  font-size: 10px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.news-item-content h4 {
+  color: #1e293b;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.news-item-content p {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.news-read-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  margin-top: auto;
+  color: #20754b;
+  font-size: 13px;
+  font-weight: 700;
+  transition: gap .3s ease;
+}
+
+.news-item:hover .news-read-link {
+  gap: 16px;
+}
+
+
+/* TABLET */
+
+@media (max-width: 991px) {
+
+  .news-item {
+    flex: 0 0 calc((100% - 25px) / 2);
+  }
+
+  .news-header {
+    align-items: flex-start;
+  }
+
+  .news-navigation {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+  }
+
+  .news-item-image {
+    height: 230px;
+  }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .news-section {
+    padding: 65px 0;
+  }
+
+  .news-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    margin-bottom: 30px;
+  }
+
+  .news-navigation {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .news-slider-controls {
+    gap: 8px;
+  }
+
+  .news-slider-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .news-item {
+    flex: 0 0 100%;
+  }
+
+  .news-item-image {
+    height: 240px;
+  }
+
+  .news-item-content h4 {
+    font-size: 18px;
+  }
+
+}
+
+</style>
+
+
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const track = document.getElementById("newsTrack");
+  const prevBtn = document.getElementById("newsPrev");
+  const nextBtn = document.getElementById("newsNext");
+
+  if (!track || !prevBtn || !nextBtn) return;
+
+  const cards = Array.from(
+    track.querySelectorAll(".news-item")
+  );
+
+  let currentIndex = 0;
+
+
+  // DETERMINE VISIBLE CARDS
+
+  function getVisibleCards() {
+
+    if (window.innerWidth <= 600) {
+      return 1;
+    }
+
+    if (window.innerWidth <= 991) {
+      return 2;
+    }
+
+    return 3;
+
+  }
+
+
+  // UPDATE SLIDER
+
+  function updateSlider() {
+
+    const visibleCards = getVisibleCards();
+
+    const maxIndex = Math.max(
+      0,
+      cards.length - visibleCards
+    );
+
+    currentIndex = Math.min(
+      currentIndex,
+      maxIndex
+    );
+
+    const cardWidth =
+      cards[0].getBoundingClientRect().width;
+
+    const gap =
+      parseFloat(
+        window.getComputedStyle(track).columnGap
+      ) || 0;
+
+    const offset =
+      currentIndex * (cardWidth + gap);
+
+    track.style.transform =
+      `translateX(-${offset}px)`;
+
+
+    // BUTTON STATES
+
+    prevBtn.disabled = currentIndex === 0;
+
+    nextBtn.disabled = currentIndex >= maxIndex;
+
+  }
+
+
+  // NEXT BUTTON
+
+  nextBtn.addEventListener("click", function () {
+
+    const maxIndex =
+      cards.length - getVisibleCards();
+
+    if (currentIndex < maxIndex) {
+
+      currentIndex++;
+
+      updateSlider();
+
+    }
+
+  });
+
+
+  // PREVIOUS BUTTON
+
+  prevBtn.addEventListener("click", function () {
+
+    if (currentIndex > 0) {
+
+      currentIndex--;
+
+      updateSlider();
+
+    }
+
+  });
+
+
+  // RESPONSIVE RESIZE
+
+  window.addEventListener("resize", updateSlider);
+
+
+  // INITIALIZE
+
+  updateSlider();
+
+});
+
+</script>
 
     </main>
 

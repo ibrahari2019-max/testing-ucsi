@@ -506,12 +506,12 @@ a:hover {
   margin-bottom: 0.9rem;
 }
 
-.ucsi-page-eyebrow::before {
+/* .ucsi-page-eyebrow::before {
   content: "";
   width: 26px;
   height: 2px;
   background: #60A5FA;
-}
+} */
 
 .ucsi-page-title {
   font-size: clamp(2rem, 4.2vw, 3.1rem);
