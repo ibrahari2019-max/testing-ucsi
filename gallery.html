@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#43233e">
+<meta name="theme-color" content="#0D7A2B">
 <title>Photo Gallery | P2P Girls — A UCSI Initiative</title>
 <meta name="description" content="Explore photographs from P2P Girls training sessions, peer learning activities, and school outreach in Zaria, Kaduna State.">
 
@@ -37,7 +37,7 @@
   position: relative;
   border-radius: 6px;
   overflow: hidden;
-  background: #e8dce1;
+  background: var(--cream);
   aspect-ratio: 4 / 3;
   cursor: pointer;
   border: 1px solid var(--line);
@@ -60,7 +60,7 @@
   content: "";
   position: absolute;
   inset: 42% 0 0;
-  background: linear-gradient(transparent, rgba(30, 15, 27, .75));
+  background: linear-gradient(transparent, rgba(23, 37, 27, .75));
   pointer-events: none;
 }
 
@@ -97,7 +97,7 @@
   text-align: center;
   color: var(--muted);
   font-size: 12.5px;
-  font-style: italic;
+  font-style: normal;
   margin-top: 28px;
 }
 
@@ -106,7 +106,7 @@
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background: rgba(24, 11, 22, .92);
+  background: rgba(23, 37, 27, .94);
   display: none;
   align-items: center;
   justify-content: center;
@@ -134,7 +134,7 @@
   justify-content: center;
   border-radius: 6px;
   overflow: hidden;
-  background: #1b0e19;
+  background: #17251B;
 }
 
 .lightbox-img-wrap img {
@@ -172,7 +172,7 @@
   height: 38px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, .35);
-  background: rgba(48, 24, 45, .85);
+  background: rgba(13, 122, 43, .85);
   color: white;
   font-size: 16px;
   cursor: pointer;
@@ -311,15 +311,7 @@
       </div>
 
       <div class="photo-grid" id="galleryGrid">
-        <button type="button" class="photo-card reveal" data-lightbox-index="0" aria-label="View Learning Together photograph">
-          <img src="gg4.png" alt="P2P Girls training session — Learning Together" loading="lazy">
-          <div class="photo-card-caption">
-            <strong>Learning Together</strong>
-            <span><i class="fas fa-expand"></i></span>
-          </div>
-        </button>
-
-        <button type="button" class="photo-card reveal" data-lightbox-index="1" aria-label="View Peer Learning photograph">
+        <button type="button" class="photo-card reveal" data-lightbox-index="0" aria-label="View Peer Learning photograph">
           <img src="gg14.jpg" alt="Girls participating in peer education" loading="lazy">
           <div class="photo-card-caption">
             <strong>Peer Learning</strong>
@@ -327,15 +319,7 @@
           </div>
         </button>
 
-        <button type="button" class="photo-card reveal" data-lightbox-index="2" aria-label="View School Outreach photograph">
-          <img src="ggg3.png" alt="P2P Girls school activity" loading="lazy">
-          <div class="photo-card-caption">
-            <strong>School Outreach</strong>
-            <span><i class="fas fa-expand"></i></span>
-          </div>
-        </button>
-
-        <button type="button" class="photo-card reveal" data-lightbox-index="3" aria-label="View Digital Skills photograph">
+        <button type="button" class="photo-card reveal" data-lightbox-index="1" aria-label="View Digital Skills photograph">
           <img src="ga7.jpg" alt="Girls learning digital skills" loading="lazy">
           <div class="photo-card-caption">
             <strong>Digital Skills</strong>
@@ -343,7 +327,7 @@
           </div>
         </button>
 
-        <button type="button" class="photo-card reveal" data-lightbox-index="4" aria-label="View Community Engagement photograph">
+        <button type="button" class="photo-card reveal" data-lightbox-index="2" aria-label="View Community Engagement photograph">
           <img src="gg3.jpg" alt="P2P Girls community engagement" loading="lazy">
           <div class="photo-card-caption">
             <strong>Community Engagement</strong>
@@ -351,7 +335,7 @@
           </div>
         </button>
 
-        <button type="button" class="photo-card reveal" data-lightbox-index="5" aria-label="View Programme Certificates photograph">
+        <button type="button" class="photo-card reveal" data-lightbox-index="3" aria-label="View Programme Certificates photograph">
           <img src="gg1.jpg" alt="P2P Girls participants holding certificates under the UCSI banner" loading="lazy">
           <div class="photo-card-caption">
             <strong>Programme Recognition</strong>
@@ -359,7 +343,7 @@
           </div>
         </button>
 
-        <button type="button" class="photo-card reveal" data-lightbox-index="6" aria-label="View Peer Session Discussion photograph">
+        <button type="button" class="photo-card reveal" data-lightbox-index="4" aria-label="View Peer Session Discussion photograph">
           <img src="gg12.jpg" alt="Girls seated around a table during a P2P Girls peer session" loading="lazy">
           <div class="photo-card-caption">
             <strong>Peer Session Discussion</strong>
@@ -367,15 +351,7 @@
           </div>
         </button>
 
-        <button type="button" class="photo-card reveal" data-lightbox-index="7" aria-label="View Mentoring Activity photograph">
-          <img src="girls-hero.png" alt="Girls participating in a P2P Girls mentoring activity" loading="lazy">
-          <div class="photo-card-caption">
-            <strong>Girls Mentoring Girls</strong>
-            <span><i class="fas fa-expand"></i></span>
-          </div>
-        </button>
-
-        <button type="button" class="photo-card reveal" data-lightbox-index="8" aria-label="View Programme Activities photograph">
+        <button type="button" class="photo-card reveal" data-lightbox-index="5" aria-label="View Programme Activities photograph">
           <img src="girls-about.jpg" alt="P2P Girls programme activities" loading="lazy">
           <div class="photo-card-caption">
             <strong>P2P Girls Activities</strong>
@@ -494,14 +470,11 @@
   "use strict";
 
   const PHOTOS = [
-    { src: "gg4.png", caption: "Learning Together — P2P Girls training session", alt: "P2P Girls training session" },
     { src: "gg14.jpg", caption: "Peer Learning — Girls participating in peer education", alt: "Girls participating in peer education" },
-    { src: "ggg3.png", caption: "School Outreach — P2P Girls school activity", alt: "P2P Girls school activity" },
     { src: "ga7.jpg", caption: "Digital Skills — Girls learning digital skills", alt: "Girls learning digital skills" },
     { src: "gg3.jpg", caption: "Community Engagement — P2P Girls outreach", alt: "P2P Girls community engagement" },
     { src: "gg1.jpg", caption: "Programme Recognition — Zaria cohort participants", alt: "P2P Girls participants holding certificates" },
     { src: "gg12.jpg", caption: "Peer Session Discussion — Group learning session", alt: "Girls seated in a peer session" },
-    { src: "girls-hero.png", caption: "Girls Mentoring Girls — Pilot mentorship activity", alt: "Girls participating in mentoring activity" },
     { src: "girls-about.jpg", caption: "P2P Girls Activities — Zaria Pilot Programme", alt: "P2P Girls programme activities" }
   ];
 

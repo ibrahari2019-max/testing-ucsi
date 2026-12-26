@@ -55,7 +55,7 @@
       .news-featured-media {
         position: relative;
         min-height: 380px;
-        background: #E2E8F0;
+        background: #E5E7EB;
         overflow: hidden;
       }
 
@@ -74,7 +74,7 @@
         position: absolute;
         top: 1.25rem;
         left: 1.25rem;
-        background: rgba(15, 23, 42, 0.88);
+        background: rgba(23, 37, 27, 0.88);
         color: #FFFFFF;
         font-size: 0.7rem;
         font-weight: 700;
@@ -100,7 +100,7 @@
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        background-color: #EFF6FF;
+        background-color: #F8FAF5;
         color: var(--ucsi-blue);
         margin-bottom: 0.9rem;
       }
@@ -112,8 +112,8 @@
         border-radius: 4px;
         font-size: 0.7rem;
         font-weight: 600;
-        background-color: #FEF3C7;
-        color: #92400E;
+        background-color: #F5F398;
+        color: #937334;
         margin-left: 0.4rem;
       }
 
@@ -152,7 +152,7 @@
       }
 
       .news-filter-btn {
-        border: 1px solid #CBD5E1;
+        border: 1px solid #E5E7EB;
         background: var(--ucsi-white);
         color: var(--ucsi-charcoal);
         border-radius: 6px;
@@ -193,7 +193,7 @@
       .news-card-media {
         height: 220px;
         overflow: hidden;
-        background: #E2E8F0;
+        background: #E5E7EB;
       }
 
       .news-card-media img {
@@ -270,7 +270,7 @@
       }
 
       .announcement-card:hover {
-        border-color: #93C5FD;
+        border-color: #F5F398;
         transform: translateY(-2px);
       }
 
@@ -278,7 +278,7 @@
         width: 44px;
         height: 44px;
         border-radius: 8px;
-        background: #EFF6FF;
+        background: #F8FAF5;
         color: var(--ucsi-blue);
         display: flex;
         align-items: center;
@@ -450,44 +450,6 @@
         </div>
       </section>
 
-      <!-- FEATURED STORY -->
-      <section class="news-featured-wrap" aria-labelledby="featured-story-heading">
-        <div class="container">
-          <div class="mb-4 ucsi-reveal">
-            <span class="section-eyebrow">Featured Update</span>
-            <h2 id="featured-story-heading" class="h3 mb-1">Highlights from Our Work</h2>
-            <p class="text-muted small mb-0">
-              Editorial sample entries from the UCSI prototype journal — ready to be updated as official press releases are published.
-            </p>
-          </div>
-
-          <article class="news-featured-card ucsi-reveal">
-            <div class="news-featured-media">
-              <img src="news.jpg" alt="UCSI social investigation officers during a field visit" />
-              <span class="news-featured-badge">Featured Story</span>
-            </div>
-            <div class="news-featured-body">
-              <div class="d-flex align-items-center flex-wrap mb-2">
-                <span class="news-category-pill mb-0">Organizational Visit</span>
-              </div>
-              <div class="news-meta-row mt-2">
-                <span><i class="bi bi-calendar3 text-primary me-1" aria-hidden="true"></i> November 18, 2026</span>
-                <span><i class="bi bi-geo-alt text-success me-1" aria-hidden="true"></i> Community Field Visit</span>
-              </div>
-              <h2>Field Needs Assessment Connects Market Women and Youth Leaders to New Skill Cohorts</h2>
-              <p>
-                UCSI social investigation officers visited neighborhood markets to document livelihood
-                priorities alongside local traders and artisans, creating opportunities for more inclusive
-                skills development.
-              </p>
-              <button type="button" class="news-read-btn" data-open-article="market-visit">
-                Read Full Story <i class="bi bi-arrow-right" aria-hidden="true"></i>
-              </button>
-            </div>
-          </article>
-        </div>
-      </section>
-
       <!-- ALL NEWS & UPDATES -->
       <section class="news-listing-section" aria-labelledby="news-grid-heading">
         <div class="container">
@@ -500,10 +462,12 @@
 
             <div class="news-filter-bar" role="tablist" aria-label="Filter updates by category">
               <button type="button" class="news-filter-btn is-active" data-news-filter="all" role="tab" aria-selected="true">All</button>
-              <button type="button" class="news-filter-btn" data-news-filter="Organizational Visit" role="tab" aria-selected="false">Organizational Visit</button>
               <button type="button" class="news-filter-btn" data-news-filter="Humanitarian" role="tab" aria-selected="false">Humanitarian</button>
               <button type="button" class="news-filter-btn" data-news-filter="Environment" role="tab" aria-selected="false">Environment</button>
               <button type="button" class="news-filter-btn" data-news-filter="Program Activity" role="tab" aria-selected="false">Program Activity</button>
+              <button type="button" class="news-filter-btn" data-news-filter="Capacity Building" role="tab" aria-selected="false">Capacity Building</button>
+              <button type="button" class="news-filter-btn" data-news-filter="Health & Wellbeing" role="tab" aria-selected="false">Health &amp; Wellbeing</button>
+              <button type="button" class="news-filter-btn" data-news-filter="Youth Development" role="tab" aria-selected="false">Youth Development</button>
             </div>
           </div>
 
@@ -610,88 +574,119 @@
 
         const ARTICLES = [
           {
-            id: "market-visit",
-            title: "Field Needs Assessment Connects Market Women and Youth Leaders to New Skill Cohorts",
-            category: "Organizational Visit",
-            date: "November 18, 2026",
-            isSample: true,
-            image: "news.jpg",
-            alt: "UCSI officers during a field needs assessment visit",
-            summary: "UCSI social investigation officers visited neighborhood markets to document livelihood priorities alongside local traders and artisans.",
-            body: [
-              "UCSI social investigation officers engaged directly with market women, artisans, and youth leaders to document priority skill gaps and practical community needs.",
-              "Insights gathered during field outreach help align UCSI's capacity building and vocational training programmes with the real livelihood priorities of community participants.",
-            ]
-          },
-          {
             id: "humanitarian-hub",
             title: "Community Support Hub Distributes Essential Household & School Kits",
             category: "Humanitarian",
             date: "November 04, 2026",
-            isSample: true,
+            location: "Wusasa, Zaria LGA",
             image: "src/assets/images/20260423_154220.jpg",
-            alt: "Community support distribution of household and school kits",
-            summary: "Local volunteers coordinated dignified family distributions combining household staples with school kits.",
+            gallery: [
+              "src/assets/images/20260423_154220.jpg",
+              "gg3.jpg",
+              "gg1.jpg",
+              "news.jpg"
+            ],
+            alt: "UCSI team coordinating humanitarian community support in Wusasa, Zaria LGA",
+            summary: "Local volunteers coordinated dignified family distributions combining household staples with school kits in Wusasa, Zaria LGA.",
             body: [
-              "Through UCSI's Humanitarian Support focus area, volunteers coordinated community-centred outreach combining household support items and learning materials for families.",
-              "Every outreach activity prioritizes human dignity, community participation, and transparent coordination with local stakeholders.",
-              ]
+              "UCSI volunteers and field officers in Wusasa, Zaria Local Government Area coordinated community-centred outreach combining household support items and learning materials for families.",
+              "Every activity prioritized dignity, community participation, and transparent collaboration with local leaders across Zaria."
+            ]
           },
           {
             id: "green-health",
             title: "Neighborhood Tree Planting & Preventive Health Dialogue Held with Youth",
             category: "Environment",
             date: "October 21, 2026",
-            isSample: true,
-            image: "src/assets/images/1777459157436.png",
-            alt: "Youth participating in neighborhood tree planting",
-            summary: "Community health workers paired neighborhood shade-tree planting with clean water hygiene briefings.",
+            location: "Samaru, Zaria LGA",
+            image: "env.jpg",
+            gallery: [
+              "env.jpg",
+              "health.jpg",
+              "src/assets/images/20260423_154220.jpg"
+            ],
+            alt: "UCSI environmental outreach group in Samaru, Zaria LGA",
+            summary: "Community health workers paired neighborhood shade-tree planting with clean water hygiene briefings in Samaru, Zaria LGA.",
             body: [
-              "Environmental protection and personal hygiene awareness are core pillars of UCSI's community development work.",
-              "Youth volunteers and community health facilitators combined neighborhood tree planting with practical dialogues on safe water storage and daily hygiene practices."
+              "Environmental protection and daily hygiene awareness remain core pillars of UCSI's work in Zaria Local Government Area.",
+              "Youth volunteers in Samaru joined community facilitators to promote cleaner surroundings, safe water storage, and healthier living practices."
             ]
           },
           {
-            id: "youth-seminar",
-            title: "Civic Leadership & Entrepreneurship Seminar Concludes in Lagos",
+            id: "civic-leadership",
+            title: "Civic Leadership & Entrepreneurship Seminar Concludes in Zaria",
             category: "Program Activity",
             date: "October 09, 2026",
-            isSample: true,
+            location: "Sabon Gari, Zaria LGA",
             image: "civic.jpg",
-            alt: "Participants at a UCSI seminar holding the UCSI banner",
-            summary: "Emerging community advocates completed workshops on civic participation, teamwork, and enterprise.",
+            gallery: [
+              "civic.jpg",
+              "src/assets/images/ga6.jpg",
+              "girls-about.jpg"
+            ],
+            alt: "Participants at UCSI civic leadership seminar in Sabon Gari, Zaria LGA",
+            summary: "Emerging community advocates in Sabon Gari, Zaria LGA completed workshops on civic participation and enterprise.",
             body: [
-              "Participants engaged in interactive sessions focused on practical leadership, social inclusion, and community-driven problem solving.",
-              "The seminar reflects UCSI's commitment to equipping young people and community members with confidence and relevant skills."
+              "Young participants and community members in Sabon Gari, Zaria Local Government Area engaged in interactive workshops focused on civic responsibility, teamwork, and practical enterprise skills.",
+              "The seminar reflects UCSI's ongoing commitment to nurturing confident, community-focused leaders within Zaria."
             ]
           },
           {
-            id: "skills-cohort-sample",
-            title: "Capacity Building & Digital Literacy Outreach Overview",
-            category: "Program Activity",
-            date: "Sample Update",
-            isSample: true,
-            image: "src/assets/images/1778261255250.png",
-            alt: "Community capacity building and vocational training workshop",
-            summary: "Equipping young people and community members with practical vocational and digital literacy skills for self-reliance.",
+            id: "skills-development",
+            title: "Empowering Young People Through Practical Skills Development",
+            category: "Capacity Building",
+            date: "September 18, 2026",
+            location: "Tudun Wada, Zaria LGA",
+            image: "src/assets/images/ga8.jpg",
+            gallery: [
+              "src/assets/images/ga8.jpg",
+              "gg1.jpg",
+              "gg14.jpg",
+              "gg12.jpg"
+            ],
+            alt: "Certificate presentation during UCSI skills development programme in Tudun Wada, Zaria LGA",
+            summary: "Community members in Tudun Wada, Zaria LGA completed practical learning activities designed to strengthen skills and opportunities.",
             body: [
-              "UCSI's capacity building and digital literacy programmes provide hands-on learning opportunities so participants can navigate technology safely and build sustainable livelihoods.",
-              "Visit Our Programmes for full details on each focus area, or reach out via Contact Us to partner with UCSI.",
-              "Note: Sample placeholder story prepared for easy replacement with future news updates."
+              "Participants in Tudun Wada, Zaria Local Government Area completed hands-on capacity building sessions and received certificates of completion under the UCSI banner.",
+              "These practical training cohorts equip youth and women with transferable skills to build stronger livelihoods within their communities."
             ]
           },
           {
-            id: "field-dialogue-sample",
-            title: "Community Stakeholders Dialogue on Inclusion and Local Development",
-            category: "Organizational Visit",
-            date: "Sample Update",
-            isSample: true,
-            image: "src/assets/images/ucsi_news_field_visit_nigeria_1796824783007.jpg",
-            alt: "Community field engagement and stakeholder dialogue",
-            summary: "Working collaboratively with community members to strengthen participation and inclusive development solutions.",
+            id: "health-awareness",
+            title: "Community Health Awareness Initiative Promotes Healthy Living",
+            category: "Health & Wellbeing",
+            date: "August 12, 2026",
+            location: "Gyellesu, Zaria LGA",
+            image: "src/assets/images/ga10.jpg",
+            gallery: [
+              "src/assets/images/ga10.jpg",
+              "health.jpg",
+              "gg14.jpg"
+            ],
+            alt: "Participants seated during a community health awareness session in Gyellesu, Zaria LGA",
+            summary: "Local engagement activities in Gyellesu, Zaria LGA encouraged families to adopt healthier daily practices.",
             body: [
-              "UCSI places communities at the centre of every initiative. Regular listening sessions with local leaders, women, and youth help shape responsive programmes.",
-              "Note: Sample placeholder story prepared for easy replacement with future news updates."
+              "UCSI facilitators met with families and young people in Gyellesu, Zaria Local Government Area to share practical guidance on personal hygiene, prevention, and overall community wellbeing.",
+              "Interactive discussions helped participants turn everyday health knowledge into lasting household habits."
+            ]
+          },
+          {
+            id: "youth-dialogue",
+            title: "Young Community Leaders Participate in Local Development Dialogue",
+            category: "Youth Development",
+            date: "July 25, 2026",
+            location: "Zaria City, Zaria LGA",
+            image: "src/assets/images/ga7.jpg",
+            gallery: [
+              "src/assets/images/ga7.jpg",
+              "src/assets/images/ga12.jpg",
+              "src/assets/images/ga6.jpg"
+            ],
+            alt: "Youth participants during a UCSI digital skills and dialogue session in Zaria City",
+            summary: "Young people in Zaria City came together to discuss community challenges, digital literacy, and positive local change.",
+            body: [
+              "Youth representatives from across Zaria City, Zaria Local Government Area participated in structured learning and dialogue sessions covering leadership, digital literacy, and community development.",
+              "Their insights help guide UCSI programmes so every initiative responds directly to priorities within Zaria."
             ]
           }
         ];
@@ -704,6 +699,30 @@
         const modalTitle = document.getElementById("articleModalTitle");
         const modalBody = document.getElementById("articleModalBody");
 
+        function openArticleModal(article) {
+          if (!article || !modalEl || !window.bootstrap) return;
+          modalMeta.textContent = article.category + " · " + article.date + " · " + article.location;
+          modalTitle.textContent = article.title;
+          const photos = article.gallery && article.gallery.length ? article.gallery : [article.image];
+          const thumbsHtml = photos.length > 1
+            ? `<div class="d-flex flex-wrap gap-2 mt-3" id="articleModalThumbs">` +
+                photos.map(function (src, idx) {
+                  return `<button type="button" class="btn p-0 border ${idx === 0 ? "border-primary border-2" : ""} rounded overflow-hidden" data-modal-thumb="${src}" style="width:88px;height:64px;" aria-label="View photograph ${idx + 1}">` +
+                    `<img src="${src}" alt="${article.title} photograph ${idx + 1}" style="width:100%;height:100%;object-fit:cover;display:block;" />` +
+                    `</button>`;
+                }).join("") +
+              `</div>`
+            : "";
+
+          modalBody.innerHTML =
+            `<img id="articleModalMainImg" src="${article.image}" alt="${article.alt}" class="img-fluid rounded mb-3" style="max-height:360px;width:100%;object-fit:cover;" />` +
+            `<p class="small text-muted mb-2"><i class="bi bi-geo-alt text-primary me-1" aria-hidden="true"></i>${article.location}, Kaduna State</p>` +
+            article.body.map(function (p) { return `<p class="text-secondary">${p}</p>`; }).join("") +
+            thumbsHtml;
+
+          window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        }
+
         function renderArticles(category) {
           const list = category === "all" ? ARTICLES : ARTICLES.filter(function (a) { return a.category === category; });
           if (countText) {
@@ -714,15 +733,17 @@
           grid.innerHTML = list.map(function (item) {
             return `
               <div class="col-md-6 col-lg-4">
-                <article class="news-card-ucsi">
+                <article class="news-card-ucsi" data-open-article="${item.id}" style="cursor:pointer;">
                   <div class="news-card-media">
                     <img src="${item.image}" alt="${item.alt}" loading="lazy" />
                   </div>
                   <div class="news-card-body">
                     <div class="d-flex align-items-center flex-wrap mb-2">
+                      <span class="news-category-pill mb-0">${item.category}</span>
                     </div>
                     <div class="news-meta-row">
                       <span><i class="bi bi-calendar3 text-primary me-1" aria-hidden="true"></i> ${item.date}</span>
+                      <span><i class="bi bi-geo-alt text-primary me-1" aria-hidden="true"></i> ${item.location}</span>
                     </div>
                     <h3 class="news-card-title">${item.title}</h3>
                     <p class="news-card-summary">${item.summary}</p>
@@ -749,22 +770,35 @@
         });
 
         document.addEventListener("click", function (event) {
+          const thumb = event.target.closest("[data-modal-thumb]");
+          if (thumb) {
+            const mainImg = document.getElementById("articleModalMainImg");
+            if (mainImg) mainImg.src = thumb.getAttribute("data-modal-thumb");
+            document.querySelectorAll("[data-modal-thumb]").forEach(function (el) {
+              el.classList.remove("border-primary", "border-2");
+            });
+            thumb.classList.add("border-primary", "border-2");
+            return;
+          }
+
           const trigger = event.target.closest("[data-open-article]");
-          if (!trigger || !modalEl || !window.bootstrap) return;
+          if (!trigger) return;
           const id = trigger.getAttribute("data-open-article");
           const article = ARTICLES.find(function (a) { return a.id === id; });
-          if (!article) return;
-
-          modalMeta.textContent = article.category + " · " + article.date;
-          modalTitle.textContent = article.title;
-          modalBody.innerHTML =
-            `<img src="${article.image}" alt="${article.alt}" class="img-fluid rounded mb-3" style="max-height:340px;width:100%;object-fit:cover;" />` +
-            article.body.map(function (p) { return `<p class="text-secondary">${p}</p>`; }).join("");
-
-          window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+          if (article) openArticleModal(article);
         });
 
         renderArticles("all");
+
+        const requestedArticle = new URLSearchParams(window.location.search).get("article");
+        if (requestedArticle) {
+          const match = ARTICLES.find(function (a) { return a.id === requestedArticle; });
+          if (match) {
+            setTimeout(function () {
+              openArticleModal(match);
+            }, 150);
+          }
+        }
       })();
     </script>
   </body>

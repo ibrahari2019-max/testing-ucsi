@@ -54,6 +54,7 @@ export default defineConfig(() => {
           whoAreWe: path.resolve(__dirname, 'who-are-we.html'),
           governance: path.resolve(__dirname, 'governance.html'),
           programmes: path.resolve(__dirname, 'programmes.html'),
+          projects: path.resolve(__dirname, 'projects.html'),
           news: path.resolve(__dirname, 'news.html'),
           contact: path.resolve(__dirname, 'contact.html'),
           join: path.resolve(__dirname, 'join.html'),
