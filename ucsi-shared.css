@@ -869,3 +869,45 @@ em, cite, dfn, var, address {
   font-style: normal;
 }
 
+/* Branded editorial frame shown while an authentic news photograph awaits upload */
+.ucsi-photo-pending {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background:
+    linear-gradient(135deg, rgba(13, 122, 43, 0.06) 0%, rgba(23, 37, 27, 0.03) 100%),
+    #F8FAF5;
+  border-bottom: 1px solid #E5E7EB;
+  text-align: center;
+  color: #17251B;
+}
+
+.ucsi-photo-pending-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #FFFFFF;
+  padding: 4px;
+  border: 1px solid #E5E7EB;
+  opacity: 0.92;
+}
+
+.ucsi-photo-pending-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0D7A2B;
+}
+
+.ucsi-photo-pending-note {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #4B5563;
+}

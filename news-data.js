@@ -1,0 +1,611 @@
+/* =====================================================================
+   United Community Support Initiative (UCSI) — Authentic News Archive
+   Single source of truth for the homepage and news.html.
+
+   When authentic photographs are supplied for each article, set `image`
+   (and optional `gallery` array) to the matching image path relative to
+   the site root (for example: "images/news/news-01.jpg").
+   Keep `articleNumber` matched to the supplied photograph number.
+   ===================================================================== */
+
+(function (global) {
+  "use strict";
+
+  const RAW_ARTICLES = [
+    {
+      id: "news-1",
+      articleNumber: 1,
+      sortPriority: 5,
+      category: "P2P Girls Unit",
+      slug: "official-unveiling-ucsi-p2p-girls-unit-nov-2026",
+      headline: "Official Unveiling of the UCSI P2P Girls Unit",
+      date: "2026-11-14",
+      displayDate: "14 November 2026",
+      upperDate: "NOVEMBER 14, 2026",
+      image: "assets/aistudio/cover_c6787898.jpg",
+      imagePosition: "center 35%",
+      gallery: [
+        "assets/aistudio/cover_c6787898.jpg",
+        "assets/aistudio/IMG-20261115-WA0019_8fd6165d.jpg",
+        "assets/aistudio/IMG-20261115-WA0020_9cf6b003.jpg",
+        "assets/aistudio/IMG-20261115-WA0021_6f74816a.jpg",
+        "assets/aistudio/IMG-20261115-WA0022_9e6bc6fd.jpg",
+        "assets/aistudio/IMG-20261115-WA0023_1e379520.jpg",
+        "assets/aistudio/IMG-20261115-WA0024_6b5a65da.jpg",
+        "assets/aistudio/IMG-20261115-WA0025_a13c4d03.jpg",
+        "assets/aistudio/IMG-20261115-WA0026_2719183e.jpg",
+        "assets/aistudio/IMG-20261115-WA0027_64b52573.jpg",
+        "assets/aistudio/IMG-20261115-WA0028_b6c6fa00.jpg",
+        "assets/aistudio/IMG-20261115-WA0029_d101fb2c.jpg",
+        "assets/aistudio/IMG-20261115-WA0030_b6b855aa.jpg",
+        "assets/aistudio/IMG-20261115-WA0031_92c78630.jpg",
+        "assets/aistudio/IMG-20261115-WA0032_640e1b55.jpg",
+        "assets/aistudio/IMG-20261115-WA0033_7a62827f.jpg",
+        "assets/aistudio/IMG-20261115-WA0034_9ecad2d2.jpg",
+        "assets/aistudio/IMG-20261115-WA0035_ee79052e.jpg",
+        "assets/aistudio/IMG-20261115-WA0036_d52e0702.jpg",
+        "assets/aistudio/IMG-20261115-WA0037_610242e2.jpg",
+        "assets/aistudio/IMG-20261115-WA0038_7a422d8b.jpg",
+        "assets/aistudio/IMG-20261115-WA0039_d5f90f88.jpg",
+        "assets/aistudio/IMG-20261115-WA0040_04d7a6f5.jpg",
+        "assets/aistudio/IMG-20261115-WA0041_8fdb33ce.jpg",
+        "assets/aistudio/IMG-20261115-WA0042_45b62862.jpg",
+        "assets/aistudio/IMG-20261115-WA0044_5e039dfc.jpg",
+        "assets/aistudio/IMG-20261115-WA0045_5e58f4d8.jpg",
+        "assets/aistudio/IMG-20261115-WA0046_84e5a7d1.jpg",
+        "assets/aistudio/IMG-20261115-WA0047_8ce1aa45.jpg",
+        "assets/aistudio/IMG-20261115-WA0048_f150586d.jpg",
+        "assets/aistudio/IMG-20261115-WA0049_e56cded1.jpg",
+        "assets/aistudio/IMG-20261115-WA0050_154d1e16.jpg",
+        "assets/aistudio/IMG-20261115-WA0051_8a246117.jpg",
+        "assets/aistudio/IMG-20261115-WA0052_1ba1ab6b.jpg",
+        "assets/aistudio/IMG-20261115-WA0053_057fc2b3.jpg",
+        "assets/aistudio/IMG-20261115-WA0054_783e9dd6.jpg",
+        "assets/aistudio/IMG-20261115-WA0055_648c3fb5.jpg",
+        "assets/aistudio/IMG-20261115-WA0056_04e24c2b.jpg",
+        "assets/aistudio/IMG-20261115-WA0057_d83814ca.jpg",
+        "assets/aistudio/IMG-20261115-WA0058_02e5eda1.jpg",
+        "assets/aistudio/IMG-20261115-WA0059_6cb0eb8d.jpg",
+        "assets/aistudio/IMG-20261115-WA0060_91d5b42d.jpg",
+        "assets/aistudio/IMG-20261115-WA0061_24043120.jpg",
+        "assets/aistudio/IMG-20261115-WA0062_c09a0795.jpg",
+        "assets/aistudio/IMG-20261115-WA0063_ea2e2087.jpg",
+        "assets/aistudio/IMG-20261115-WA0064_ebd57429.jpg",
+        "assets/aistudio/IMG-20261115-WA0065_8a9726d0.jpg",
+        "assets/aistudio/IMG-20261115-WA0066_ea3e6505.jpg",
+        "assets/aistudio/IMG-20261115-WA0067_2ea991d8.jpg",
+        "assets/aistudio/IMG-20261115-WA0068_f50d19f4.jpg",
+        "assets/aistudio/IMG-20261115-WA0069_a47f2788.jpg",
+        "assets/aistudio/IMG-20261115-WA0070_b3703c43.jpg",
+        "assets/aistudio/IMG-20261115-WA0071_e32881d7.jpg",
+        "assets/aistudio/IMG-20261115-WA0072_72b5e686.jpg",
+        "assets/aistudio/IMG-20261115-WA0073_e6f373a5.jpg",
+        "assets/aistudio/IMG-20261115-WA0074_ccc9d0c2.jpg",
+        "assets/aistudio/IMG-20261115-WA0075_163bc828.jpg",
+        "assets/aistudio/IMG-20261115-WA0076_753926f9.jpg",
+        "assets/aistudio/IMG-20261115-WA0077_307efb1e.jpg",
+        "assets/aistudio/IMG-20261115-WA0078_59d59831.jpg",
+        "assets/aistudio/IMG-20261115-WA0079_4ca3588a.jpg",
+        "assets/aistudio/IMG-20261115-WA0080_096a7192.jpg"
+      ],
+      caption:
+        "Moments from the official unveiling of the UCSI Peer-to-Peer (P2P) Girls Unit held on 14th November, 2026.",
+      alt: "Moments from the official unveiling of the UCSI Peer-to-Peer (P2P) Girls Unit held on 14 November 2026",
+      excerpt:
+        "The United Community Support Initiative (UCSI) officially unveiled its Peer-to-Peer (P2P) Girls Unit to provide a safe and supportive platform for adolescent girls.",
+      body: [
+        "The United Community Support Initiative (UCSI) officially unveiled its Peer-to-Peer (P2P) Girls Unit on 14th November, 2026.",
+        "The P2P Girls Unit was established to provide a safe and supportive platform for adolescent girls to learn from one another, build confidence, develop leadership skills, and champion positive change within their communities."
+      ]
+    },
+    {
+      id: "news-2",
+      articleNumber: 2,
+      sortPriority: 4,
+      category: "P2P Girls Unit",
+      slug: "p2p-girls-courtesy-visit-hajiya-habiba-mohammed-nov-2026",
+      headline:
+        "UCSI P2P Girls Unit Pays Courtesy Visit to BOT Chairperson, Hajiya Habiba Mohammed",
+      date: "2026-11-26",
+      displayDate: "26 November 2026",
+      upperDate: "NOVEMBER 26, 2026",
+      image: "assets/aistudio/cover_c88247a2.jpg",
+      imagePosition: "center 38%",
+      gallery: [
+        "assets/aistudio/cover_c88247a2.jpg",
+        "assets/aistudio/Screenshot_20261126_153741_WhatsAppBusiness_d7dfb82f.jpg",
+        "assets/aistudio/Screenshot_20261126_153746_WhatsAppBusiness_f0a98234.jpg",
+        "assets/aistudio/Screenshot_20261126_153746_WhatsAppBusiness_resized_85b3c31c.jpg"
+      ],
+      caption:
+        "Members of the UCSI P2P Girls Unit during a courtesy and familiarization visit to the Chairperson, UCSI Board of Trustees (BOT), Hajiya Habiba Mohammed, on 26th November, 2026.",
+      alt: "Members of the UCSI P2P Girls Unit during a courtesy visit to BOT Chairperson Hajiya Habiba Mohammed on 26 November 2026",
+      excerpt:
+        "Members of the UCSI P2P Girls Unit paid a courtesy and familiarization visit to the Chairperson of the UCSI Board of Trustees, Hajiya Habiba Mohammed.",
+      body: [
+        "Members of the Peer-to-Peer (P2P) Girls Unit of the United Community Support Initiative (UCSI) paid a courtesy and familiarization visit to the Chairperson of the UCSI Board of Trustees (BOT), Hajiya Habiba Mohammed, on 26th November, 2026.",
+        "The visit provided an opportunity for the girls to formally introduce themselves, interact with the Chairperson, and receive encouragement and guidance on their role as peer leaders and advocates for adolescent girls."
+      ]
+    },
+    {
+      id: "news-3",
+      articleNumber: 3,
+      sortPriority: 2,
+      category: "P2P Girls Unit",
+      slug: "p2p-girls-courtesy-visit-dr-ibrahim-balarabe-dec-2026",
+      headline:
+        "UCSI P2P Girls Unit Pays Courtesy Visit to BOT Member, Dr. Ibrahim Balarabe",
+      date: "2026-12-07",
+      displayDate: "7 December 2026",
+      upperDate: "DECEMBER 07, 2026",
+      image: "assets/aistudio/cover_1c5a04e8.jpg",
+      imagePosition: "center 18%",
+      gallery: [
+        "assets/aistudio/cover_1c5a04e8.jpg",
+        "assets/aistudio/IMG-20261207-WA9829_a85dbea4.jpg",
+        "assets/aistudio/IMG-20261207-WA9312_d5266d3e.jpg",
+        "assets/aistudio/IMG-20261207-WA0118_acb91db9.jpg",
+        "assets/aistudio/IMG-20261207-WA0120_3e0fb55a.jpg",
+        "assets/aistudio/IMG-20261207-WA0121_2b93c250.jpg",
+        "assets/aistudio/IMG-20261207-WA0122_84b112f0.jpg",
+        "assets/aistudio/IMG-20261207-WA0124_dbf5488d.jpg",
+        "assets/aistudio/IMG-20261207-WA0125_c1333079.jpg",
+        "assets/aistudio/IMG-20261207-WA0126_687b0cbd.jpg",
+        "assets/aistudio/IMG-20261207-WA1757_a529ae32.jpg",
+        "assets/aistudio/1796666494892_196a2f9c.jpg",
+        "assets/aistudio/IMG-20261207-WA0117_7d599f41.jpg",
+        "assets/aistudio/IMG-20261207-WA0123_43de34ca.jpg",
+        "assets/aistudio/IMG-20261207-WA5899_9cdd6af4.jpg",
+        "assets/aistudio/IMG-20261207-WA6167_a0711511.jpg"
+      ],
+      caption:
+        "Members of the UCSI P2P Girls Unit during a courtesy and familiarization visit to Dr. Ibrahim Balarabe, Member, UCSI Board of Trustees (BOT), on 7th December, 2026.",
+      alt: "Members of the UCSI P2P Girls Unit during a courtesy visit to BOT Member Dr. Ibrahim Balarabe on 7 December 2026",
+      excerpt:
+        "Members of the UCSI P2P Girls Unit visited BOT Member Dr. Ibrahim Balarabe to share their experiences in the P2P programme and receive guidance.",
+      body: [
+        "Members of the Peer-to-Peer (P2P) Girls Unit of the United Community Support Initiative (UCSI) paid a courtesy and familiarization visit to Dr. Ibrahim Balarabe, a Member of the UCSI Board of Trustees (BOT), on 7th December, 2026.",
+        "The visit provided an opportunity for the girls to familiarize themselves with the BOT member, share their experiences in the P2P programme, and receive words of encouragement and guidance."
+      ]
+    },
+    {
+      id: "news-4",
+      articleNumber: 4,
+      sortPriority: 1,
+      category: "Governance",
+      slug: "ucsi-management-team-end-of-year-review-meeting-dec-2026",
+      headline: "UCSI Management Team Holds End-of-Year Review Meeting",
+      date: "2026-12-19",
+      displayDate: "19 December 2026",
+      upperDate: "DECEMBER 19, 2026",
+      image: "assets/aistudio/cover_a7bedcbf.jpg",
+      imagePosition: "20% 35%",
+      gallery: [
+        "assets/aistudio/cover_a7bedcbf.jpg",
+        "assets/aistudio/Screenshot_20261220_115013_Gallery_10fd6025.jpg",
+        "assets/aistudio/VideoCapture_20261220-115017_78331876.jpg",
+        "assets/aistudio/VideoCapture_20261227-181140_6f081d83.jpg",
+        "assets/aistudio/VideoCapture_20261227-181134_9cabdf74.jpg",
+        "assets/aistudio/20261219_105344_65bd7a80.jpg",
+        "assets/aistudio/20261219_105340_da0d9c05.jpg",
+        "assets/aistudio/20261219_105320_d7ac26a7.jpg",
+        "assets/aistudio/20261219_112502_ab480300.jpg",
+        "assets/aistudio/20261219_105244_8a45f0a0.jpg",
+        "assets/aistudio/20261219_112514_7f6745c7.jpg",
+        "assets/aistudio/20261219_105337_4347572d.jpg",
+        "assets/aistudio/20261219_105250_6b457e8e.jpg",
+        "assets/aistudio/20261219_105327_2292911e.jpg",
+        "assets/aistudio/20261219_105334_8da853e0.jpg",
+        "assets/aistudio/20261219_105314_3f19ad6b.jpg",
+        "assets/aistudio/20261219_105301_a09514d6.jpg",
+        "assets/aistudio/20261219_112505_cbe473d8.jpg",
+        "assets/aistudio/20261219_112534_21f2376f.jpg",
+        "assets/aistudio/20261219_112540_b3336b79.jpg"
+      ],
+      caption:
+        "Members of the UCSI Management Team during the End-of-Year Review Meeting held on 19th December, 2026.",
+      alt: "Members of the UCSI Management Team during the End-of-Year Review Meeting held on 19 December 2026",
+      excerpt:
+        "The UCSI Management Team reviewed the organisation's activities, achievements, and challenges for the year and deliberated on priorities for the coming year.",
+      body: [
+        "The Management Team of the United Community Support Initiative (UCSI) held its End-of-Year Review Meeting on 19th December, 2026.",
+        "The meeting provided an opportunity for the team to review the organisation's activities, achievements, and challenges for the year, and to deliberate on strategies and priorities for the coming year."
+      ]
+    },
+    {
+      id: "news-5",
+      articleNumber: 5,
+      sortPriority: 6,
+      category: "School Visit",
+      slug: "ucsi-project-team-visits-wtc-secondary-school-zaria-nov-2026",
+      headline: "UCSI Project Team Visits WTC Secondary School, Zaria",
+      date: "2026-11-09",
+      displayDate: "9 November 2026",
+      upperDate: "NOVEMBER 09, 2026",
+      image: "assets/aistudio/cover_b00c1280.jpg",
+      imagePosition: "58% 18%",
+      gallery: [
+        "assets/aistudio/cover_b00c1280.jpg",
+        "assets/aistudio/20261109_094525_8b085456.jpg",
+        "assets/aistudio/20261109_094544_a55dd835.jpg",
+        "assets/aistudio/20261109_094546_7c0062a5.jpg",
+        "assets/aistudio/20261109_094619_f35d4c45.jpg",
+        "assets/aistudio/20261109_094632_e3bb38d7.jpg",
+        "assets/aistudio/20261109_094637_9bf6a9bf.jpg",
+        "assets/aistudio/20261109_094642_0e7d1e12.jpg",
+        "assets/aistudio/20261109_094645_5882ddb9.jpg",
+        "assets/aistudio/20261109_094705_a7d0b39b.jpg",
+        "assets/aistudio/20261109_094716_3c7026f3.jpg",
+        "assets/aistudio/20261109_094717_06d38764.jpg",
+        "assets/aistudio/20261109_094732_c90bf7d9.jpg",
+        "assets/aistudio/20261109_094738_672b5519.jpg",
+        "assets/aistudio/20261109_094808_3d9e2a22.jpg",
+        "assets/aistudio/20261109_094812_b98282f2.jpg",
+        "assets/aistudio/20261109_094838_06250f62.jpg",
+        "assets/aistudio/20261109_094840_1e97095d.jpg",
+        "assets/aistudio/20261109_094944_ec9a59fa.jpg",
+        "assets/aistudio/20261109_095513_8d53c88b.jpg",
+        "assets/aistudio/20261109_100021_c194d46a.jpg",
+        "assets/aistudio/20261109_100027_8a5e0e20.jpg",
+        "assets/aistudio/20261109_100029_2ed2626f.jpg",
+        "assets/aistudio/20261109_112538_562c6191.jpg"
+      ],
+      caption:
+        "Members of the UCSI Project Team during a visit to WTC Secondary School, Zaria, on 9th November, 2026.",
+      alt: "Members of the UCSI Project Team during a visit to WTC Secondary School, Zaria, on 9 November 2026",
+      excerpt:
+        "The UCSI Project Team engaged the management of WTC Secondary School, Zaria, selected as a beneficiary school for digital literacy and personal hygiene training for adolescent girls.",
+      body: [
+        "The Project Team of the United Community Support Initiative (UCSI) paid a visit to WTC Secondary School, Zaria, on 9th November, 2026.",
+        "WTC Secondary School was selected as one of the beneficiary schools for UCSI's pilot project on digital literacy and personal hygiene training for adolescent girls. The visit was to formally engage the school management and introduce the project."
+      ]
+    },
+    {
+      id: "news-6",
+      articleNumber: 6,
+      sortPriority: 7,
+      category: "School Visit",
+      slug: "ucsi-project-team-visits-gss-kudan-lga-nov-2026",
+      headline: "UCSI Project Team Visits Government Secondary School, Kudan LGA",
+      date: "2026-11-09",
+      displayDate: "9 November 2026",
+      upperDate: "NOVEMBER 09, 2026",
+      image: null,
+      gallery: [],
+      caption:
+        "Members of the UCSI Project Team during a visit to Government Secondary School, Kudan, on 9th November, 2026.",
+      alt: "Members of the UCSI Project Team during a visit to Government Secondary School, Kudan, on 9 November 2026",
+      excerpt:
+        "The UCSI Project Team visited Government Secondary School, Kudan, to introduce the pilot project on digital literacy and personal hygiene training for boys and adolescent girls.",
+      body: [
+        "The Project Team of the United Community Support Initiative (UCSI) paid a visit to Government Secondary School, Kudan, on 9th November, 2026.",
+        "Government Secondary School was selected as one of the beneficiary schools for UCSI's pilot project on digital literacy and personal hygiene training for boys and adolescent girls. The visit was to formally engage the school management and introduce the project."
+      ]
+    },
+    {
+      id: "news-7",
+      articleNumber: 7,
+      sortPriority: 10,
+      category: "Advocacy",
+      slug: "advocacy-visit-secretary-zaria-lga-oct-2026",
+      headline:
+        "UCSI Pays Advocacy Visit to Secretary, Zaria Local Government Area, Hon. Shuaibu Abdullahi Mai Canter",
+      date: "2026-10-20",
+      displayDate: "20 October 2026",
+      upperDate: "OCTOBER 20, 2026",
+      image: null,
+      gallery: [],
+      caption:
+        "Members of the UCSI Team during an advocacy visit to the Secretary, Zaria Local Government Area (LGA), on 20th October, 2026.",
+      alt: "Members of the UCSI Team during an advocacy visit to the Secretary of Zaria LGA, Hon. Shuaibu Abdullahi Mai Canter, on 20 October 2026",
+      excerpt:
+        "UCSI formally introduced its work to the Secretary of Zaria LGA and sought collaboration for programmes targeted at adolescent girls and community development.",
+      body: [
+        "The United Community Support Initiative (UCSI) paid an advocacy visit to the Secretary, Zaria Local Government Area (LGA), Hon. Shuaibu Abdullahi Mai Canter, on 20th October, 2026.",
+        "The visit was to formally introduce UCSI and its work to the Local Government, and to seek collaboration and support for its programmes targeted at adolescent girls and community development."
+      ]
+    },
+    {
+      id: "news-8",
+      articleNumber: 8,
+      sortPriority: 8,
+      category: "Advocacy",
+      slug: "advocacy-visit-education-secretary-makarfi-lga-nov-2026",
+      headline: "UCSI Pays Advocacy Visit to Education Secretary, Makarfi LGA",
+      date: "2026-11-04",
+      displayDate: "4 November 2026",
+      upperDate: "NOVEMBER 04, 2026",
+      image: null,
+      gallery: [],
+      caption:
+        "Members of the UCSI Team during an advocacy visit to the Education Secretary, Makarfi Local Government Area (LGA), on 4th November, 2026.",
+      alt: "Members of the UCSI Team during an advocacy visit to the Education Secretary of Makarfi LGA on 4 November 2026",
+      excerpt:
+        "UCSI paid an advocacy visit to the Education Secretary of Makarfi LGA to seek collaboration for school programmes serving boys and adolescent girls.",
+      body: [
+        "The United Community Support Initiative (UCSI) paid an advocacy visit to the Education Secretary, Makarfi Local Government Area (LGA), on 4th November, 2026.",
+        "The visit was to formally introduce UCSI and its work, and to seek collaboration and support for its programmes targeted at boys and adolescent girls in schools within the LGA."
+      ]
+    },
+    {
+      id: "news-9",
+      articleNumber: 9,
+      sortPriority: 9,
+      category: "Organisation",
+      slug: "official-unveiling-ucsi-oct-2026",
+      headline:
+        "Official Unveiling of the United Community Support Initiative (UCSI)",
+      date: "2026-10-31",
+      displayDate: "31 October 2026",
+      upperDate: "OCTOBER 31, 2026",
+      image: null,
+      gallery: [],
+      caption:
+        "Moments from the official unveiling programme of the United Community Support Initiative (UCSI) held on 31st October, 2026, at No. 11, Queen Elizabeth Road, G.R.A, Zaria, Kaduna State.",
+      alt: "Moments from the official unveiling programme of the United Community Support Initiative (UCSI) in Zaria on 31 October 2026",
+      excerpt:
+        "UCSI was officially unveiled at No. 11, Queen Elizabeth Road, G.R.A, Zaria, marking its formal launch as a community-based organisation.",
+      body: [
+        "The United Community Support Initiative (UCSI) was officially unveiled on 31st October, 2026, at No. 11, Queen Elizabeth Road, G.R.A, Zaria, Kaduna State.",
+        "The unveiling programme marked the formal launch of UCSI as a community-based organisation committed to the empowerment of adolescent girls and the development of communities through education, mentorship, digital literacy, and personal hygiene awareness."
+      ]
+    },
+    {
+      id: "news-10",
+      articleNumber: 10,
+      sortPriority: 11,
+      category: "Advocacy",
+      slug: "advocacy-visit-education-secretary-sabon-gari-lga-oct-2026",
+      headline: "UCSI Pays Advocacy Visit to Education Secretary, Sabon-Gari LGA",
+      date: "2026-10-14",
+      displayDate: "14 October 2026",
+      upperDate: "OCTOBER 14, 2026",
+      image: null,
+      gallery: [],
+      caption:
+        "Members of the UCSI Team during an advocacy visit to the Education Secretary, Sabon-Gari Local Government Area (LGA), on 14th October, 2026.",
+      alt: "Members of the UCSI Team during an advocacy visit to the Education Secretary of Sabon-Gari LGA on 14 October 2026",
+      excerpt:
+        "UCSI visited the Education Secretary of Sabon-Gari LGA to introduce its work and seek collaboration for programmes serving boys and adolescent girls in schools.",
+      body: [
+        "The United Community Support Initiative (UCSI) paid an advocacy visit to the Education Secretary, Sabon-Gari Local Government Area (LGA), on 14th October, 2026.",
+        "The visit was to formally introduce UCSI and its work, and to seek collaboration and support for its programmes targeted at boys and adolescent girls in schools within the LGA."
+      ]
+    },
+    {
+      id: "news-11",
+      articleNumber: 11,
+      sortPriority: 13,
+      category: "Stakeholders",
+      slug: "mtn-stakeholders-roundtable-kaduna-jun-2026",
+      headline: "UCSI Attends MTN Stakeholders Roundtable 2026 in Kaduna",
+      date: "2026-06-16",
+      displayDate: "16 June 2026",
+      upperDate: "JUNE 16, 2026",
+      image: null,
+      gallery: [],
+      caption:
+        "Representatives of the United Community Support Initiative (UCSI) at the MTN Anti Substance Abuse Program (ASAP) Stakeholders Roundtable 2026 held on 16th June, 2026, at Hotel Seventeen, Kaduna State.",
+      alt: "Representatives of UCSI at the MTN Anti Substance Abuse Program Stakeholders Roundtable 2026 in Kaduna State on 16 June 2026",
+      excerpt:
+        "UCSI participated in the MTN Anti Substance Abuse Program (ASAP) Stakeholders State Roundtable Conference at Hotel Seventeen, Kaduna State.",
+      body: [
+        "The United Community Support Initiative (UCSI) participated in the MTN Stakeholders State Roundtable Conference under the MTN Anti Substance Abuse Program (ASAP), held on Tuesday, 16th June, 2026, at Hotel Seventeen, Kaduna State.",
+        "The roundtable brought together key stakeholders to discuss strategies for addressing substance abuse and promoting healthier communities, especially among young people."
+      ]
+    },
+    {
+      id: "news-12",
+      articleNumber: 12,
+      sortPriority: 14,
+      category: "Training",
+      slug: "digital-literacy-training-nilest-zaria-jun-2026",
+      headline:
+        "UCSI Organizes Digital Literacy Training for Girls and Youths at NILEST, Zaria",
+      date: "2026-06-03",
+      displayDate: "3 June 2026",
+      upperDate: "JUNE 03, 2026",
+      image: null,
+      gallery: [],
+      caption:
+        "Girls and youth boys aged 15 to 18 during the Digital Literacy Training organized and sponsored by the United Community Support Initiative (UCSI) at NILEST, Zaria, on 3rd June, 2026.",
+      alt: "Girls and youth boys aged 15 to 18 during the Digital Literacy Training organized by UCSI at NILEST, Zaria, on 3 June 2026",
+      excerpt:
+        "UCSI organized and sponsored a Digital Literacy Training for girls and youth boys aged 15 to 18 at NILEST, Zaria, on 3 June 2026.",
+      body: [
+        "The United Community Support Initiative (UCSI) organized and sponsored a Digital Literacy Training for girls and youth boys aged 15 to 18, held at the Nigerian Institute of Leather and Science Technology (NILEST), Zaria, on 3rd June, 2026.",
+        "The training was aimed at enhancing digital skills among young people and promoting the effective use of technology for learning, empowerment, and community development."
+      ]
+    },
+    {
+      id: "news-13",
+      articleNumber: 13,
+      sortPriority: 15,
+      category: "Training",
+      slug: "digital-literacy-training-nilest-zaria-may-2026",
+      headline:
+        "UCSI Organizes Digital Literacy Training for Girls and Youths at NILEST, Zaria",
+      date: "2026-05-21",
+      displayDate: "21 May 2026",
+      upperDate: "MAY 21, 2026",
+      image: null,
+      gallery: [],
+      caption:
+        "Girls and youth boys aged 15 to 18 during the Digital Literacy Training organized and sponsored by the United Community Support Initiative (UCSI) at NILEST, Zaria, on 21st May, 2026.",
+      alt: "Girls and youth boys aged 15 to 18 during the Digital Literacy Training organized by UCSI at NILEST, Zaria, on 21 May 2026",
+      excerpt:
+        "UCSI organized and sponsored a Digital Literacy Training for girls and youth boys aged 15 to 18 at NILEST, Zaria, on 21 May 2026.",
+      body: [
+        "The United Community Support Initiative (UCSI) organized and sponsored a Digital Literacy Training for girls and youth boys aged 15 to 18, held at the Nigerian Institute of Leather and Science Technology (NILEST), Zaria, on 21st May, 2026.",
+        "The training was aimed at enhancing digital skills among young people and promoting the effective use of technology for learning, empowerment, and community development."
+      ]
+    },
+    {
+      id: "news-14",
+      articleNumber: 14,
+      sortPriority: 16,
+      category: "Training",
+      slug: "personal-hygiene-training-adolescent-girls-nilest-zaria-may-2026",
+      headline:
+        "UCSI Organizes Personal Hygiene Training for Adolescent Girls at NILEST, Zaria",
+      date: "2026-05-07",
+      displayDate: "7 May 2026",
+      upperDate: "MAY 07, 2026",
+      image: null,
+      gallery: [],
+      caption:
+        "Adolescent girls during the Personal Hygiene Training organized and sponsored by the United Community Support Initiative (UCSI) at NILEST, Zaria, on 7th May, 2026.",
+      alt: "Adolescent girls during the Personal Hygiene Training organized by UCSI at NILEST, Zaria, on 7 May 2026",
+      excerpt:
+        "UCSI organized and sponsored a Personal Hygiene Training at NILEST, Zaria, to promote good hygiene practices and menstrual health awareness among adolescent girls.",
+      body: [
+        "The United Community Support Initiative (UCSI) organized and sponsored a Personal Hygiene Training for adolescent girls, held at the Nigerian Institute of Leather and Science Technology (NILEST), Zaria, on 7th May, 2026.",
+        "The training was aimed at promoting good personal hygiene practices, menstrual health awareness, and healthy living among adolescent girls."
+      ]
+    },
+    {
+      id: "news-15",
+      articleNumber: 15,
+      sortPriority: 17,
+      category: "Training",
+      slug: "digital-literacy-training-nilest-zaria-apr-2026",
+      headline:
+        "UCSI Organizes Digital Literacy Training for Girls and Youths at NILEST, Zaria",
+      date: "2026-04-23",
+      displayDate: "23 April 2026",
+      upperDate: "APRIL 23, 2026",
+      image: null,
+      gallery: [],
+      caption:
+        "Girls and youth boys aged 15 to 18 during the Digital Literacy Training organized and sponsored by the United Community Support Initiative (UCSI) at NILEST, Zaria, on 23rd April, 2026.",
+      alt: "Girls and youth boys aged 15 to 18 during the Digital Literacy Training organized by UCSI at NILEST, Zaria, on 23 April 2026",
+      excerpt:
+        "UCSI organized and sponsored a Digital Literacy Training for girls and youth boys aged 15 to 18 at NILEST, Zaria, on 23 April 2026.",
+      body: [
+        "The United Community Support Initiative (UCSI) organized and sponsored a Digital Literacy Training for girls and youth boys aged 15 to 18, held at the Nigerian Institute of Leather and Science Technology (NILEST), Zaria, on 23rd April, 2026.",
+        "The training was aimed at enhancing digital skills among young people and promoting the effective use of technology for learning, empowerment, and community development."
+      ]
+    },
+    {
+      id: "news-16",
+      articleNumber: 16,
+      sortPriority: 12,
+      category: "Advocacy",
+      slug: "advocacy-visit-education-secretary-kudan-lga-oct-2026",
+      headline: "UCSI Pays Advocacy Visit to Education Secretary, Kudan LGA",
+      date: "2026-10-14",
+      displayDate: "14 October 2026",
+      upperDate: "OCTOBER 14, 2026",
+      image: null,
+      gallery: [],
+      caption:
+        "Members of the UCSI Team during an advocacy visit to the Education Secretary, Kudan Local Government Area (LGA), on 14th October, 2026.",
+      alt: "Members of the UCSI Team during an advocacy visit to the Education Secretary of Kudan LGA on 14 October 2026",
+      excerpt:
+        "UCSI visited the Education Secretary of Kudan LGA to introduce its work and seek collaboration for programmes targeted at adolescent girls in schools.",
+      body: [
+        "The United Community Support Initiative (UCSI) paid an advocacy visit to the Education Secretary, Kudan Local Government Area (LGA), on 14th October, 2026.",
+        "The visit was to formally introduce UCSI and its work, and to seek collaboration and support for its programmes targeted at adolescent girls in schools within the LGA."
+      ]
+    },
+    {
+      id: "news-17",
+      articleNumber: 17,
+      sortPriority: 3,
+      category: "P2P Girls Unit",
+      slug: "p2p-girls-capacity-building-training-nov-2026",
+      headline:
+        "UCSI P2P Girls Unit Holds Capacity Building Training for Members",
+      date: "2026-11-28",
+      displayDate: "28 November 2026",
+      upperDate: "NOVEMBER 28, 2026",
+      image: null,
+      gallery: [],
+      caption:
+        "Members of the UCSI P2P Girls Unit during a Capacity Building Training conducted by their Manager, Mrs. Aisha Aliyu Gambo, on 28th November, 2026.",
+      alt: "Members of the UCSI P2P Girls Unit during a Capacity Building Training conducted by Mrs. Aisha Aliyu Gambo on 28 November 2026",
+      excerpt:
+        "The UCSI P2P Girls Unit, headed by Mrs. Aisha Aliyu Gambo, conducted a Capacity Building Training to strengthen confidence, communication, and leadership skills.",
+      body: [
+        "The Peer-to-Peer (P2P) Girls Unit of the United Community Support Initiative (UCSI), headed by their Manager, Mrs. Aisha Aliyu Gambo, conducted a Capacity Building Training for its members on 28th November, 2026.",
+        "The training was aimed at strengthening the capacity of the girls as peer leaders, enhancing their confidence, communication, and leadership skills."
+      ]
+    }
+  ];
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getSortedArticles() {
+    return RAW_ARTICLES.slice().sort(function (a, b) {
+      if (a.date !== b.date) {
+        return a.date < b.date ? 1 : -1;
+      }
+      return a.sortPriority - b.sortPriority;
+    });
+  }
+
+  function findArticle(slugOrId) {
+    if (!slugOrId) return null;
+    return (
+      RAW_ARTICLES.find(function (item) {
+        return item.slug === slugOrId || item.id === slugOrId;
+      }) || null
+    );
+  }
+
+  function renderMediaHtml(article, options) {
+    const opts = options || {};
+    const imgClass = opts.imgClass || "";
+    const loading = opts.loading || "lazy";
+
+    if (article && article.image) {
+      const objFit = opts.fit || "cover";
+      const objPos = objFit === "contain" ? "center center" : (article.imagePosition || "center top");
+      return (
+        '<img src="' +
+        escapeHtml(article.image) +
+        '" alt="' +
+        escapeHtml(article.alt || article.headline) +
+        '" class="' +
+        escapeHtml(imgClass) +
+        '" loading="' +
+        escapeHtml(loading) +
+        '" style="width:100%;height:100%;object-fit:' +
+        escapeHtml(objFit) +
+        ';object-position:' +
+        escapeHtml(objPos) +
+        ';display:block;" />'
+      );
+    }
+
+    const numLabel =
+      "NEWS " + String(article.articleNumber).padStart(2, "0");
+
+    return (
+      '<div class="ucsi-photo-pending" role="img" aria-label="' +
+      escapeHtml(article.alt || article.headline) +
+      '">' +
+      '<img src="logo.jpeg" alt="" class="ucsi-photo-pending-logo" aria-hidden="true" />' +
+      '<span class="ucsi-photo-pending-label">' +
+      escapeHtml(numLabel) +
+      "</span>" +
+      '<span class="ucsi-photo-pending-note">Photograph Pending</span>' +
+      "</div>"
+    );
+  }
+
+  global.UCSI_NEWS_ARTICLES = getSortedArticles();
+  global.UCSI_NEWS_HELPERS = {
+    escapeHtml: escapeHtml,
+    getSortedArticles: getSortedArticles,
+    findArticle: findArticle,
+    renderMediaHtml: renderMediaHtml
+  };
+})(window);

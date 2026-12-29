@@ -5537,7 +5537,7 @@ document.addEventListener("DOMContentLoaded", function () {
      UCSI NEWS & UPDATES SECTION
 ========================================== -->
 
-<section id="news" class="news-section">
+<section id="news" class="news-section" aria-labelledby="home-news-heading">
 
   <div class="container">
 
@@ -5546,8 +5546,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
       <div class="news-heading-content">
 
-        <h2 class="section-heading">
-          Stories That <span>Move Communities.</span>
+        <h2 id="home-news-heading" class="section-heading">
+          Stories That <span>Move<br />Communities.</span>
         </h2>
 
         <p>
@@ -5560,8 +5560,8 @@ document.addEventListener("DOMContentLoaded", function () {
       <div class="news-navigation">
 
         <a href="news.html" class="news-view-all">
-          Explore All Stories
-          <i class="bi bi-arrow-up-right"></i>
+          View All News
+          <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
         </a>
 
         <!-- SLIDER CONTROLS -->
@@ -5573,7 +5573,7 @@ document.addEventListener("DOMContentLoaded", function () {
             id="newsPrev"
             aria-label="Previous stories"
           >
-            <i class="bi bi-arrow-left"></i>
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
           </button>
 
           <button
@@ -5582,7 +5582,7 @@ document.addEventListener("DOMContentLoaded", function () {
             id="newsNext"
             aria-label="Next stories"
           >
-            <i class="bi bi-arrow-right"></i>
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </button>
 
         </div>
@@ -5593,315 +5593,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     <!-- ======================================
-         NEWS SLIDER
+         NEWS SLIDER (ALL 17 AUTHENTIC ARTICLES, NEWEST FIRST)
     ======================================= -->
 
     <div class="news-slider">
 
-      <div class="news-track" id="newsTrack">
-
-
-        <!-- STORY 1 -->
-        <a href="news.html?article=humanitarian-hub" class="news-item">
-
-          <div class="news-item-image">
-
-            <img
-              src="src/assets/images/20260423_154220.jpg"
-              alt="Humanitarian support in Wusasa, Zaria LGA"
-              referrerpolicy="no-referrer"
-            />
-
-            <span class="news-image-arrow">
-              <i class="bi bi-arrow-up-right"></i>
-            </span>
-
-          </div>
-
-          <div class="news-item-content">
-
-            <div class="news-meta">
-
-              <span class="news-category">
-                HUMANITARIAN
-              </span>
-
-              <time datetime="2026-11-04">
-                NOVEMBER 04, 2026
-              </time>
-
-            </div>
-
-            <h4>
-              Community Support Hub Distributes Essential Household & School Kits
-            </h4>
-
-            <p>
-              Local volunteers coordinated dignified family distributions
-              combining household staples with school kits in Wusasa, Zaria LGA.
-            </p>
-
-            <span class="news-read-link">
-              Read Story
-              <i class="bi bi-arrow-right"></i>
-            </span>
-
-          </div>
-
-        </a>
-
-
-        <!-- STORY 2 -->
-        <a href="news.html?article=green-health" class="news-item">
-
-          <div class="news-item-image">
-
-            <img
-              src="env.jpg"
-              alt="Community environmental outreach in Samaru, Zaria LGA"
-              referrerpolicy="no-referrer"
-            />
-
-            <span class="news-image-arrow">
-              <i class="bi bi-arrow-up-right"></i>
-            </span>
-
-          </div>
-
-          <div class="news-item-content">
-
-            <div class="news-meta">
-
-              <span class="news-category">
-                ENVIRONMENT
-              </span>
-
-              <time datetime="2026-10-21">
-                OCTOBER 21, 2026
-              </time>
-
-            </div>
-
-            <h4>
-              Neighborhood Tree Planting & Preventive Health Dialogue Held with Youth
-            </h4>
-
-            <p>
-              Community health workers paired neighborhood shade-tree
-              planting with clean water hygiene briefings in Samaru, Zaria LGA.
-            </p>
-
-            <span class="news-read-link">
-              Read Story
-              <i class="bi bi-arrow-right"></i>
-            </span>
-
-          </div>
-
-        </a>
-
-
-        <!-- STORY 3 -->
-        <a href="news.html?article=civic-leadership" class="news-item">
-
-          <div class="news-item-image">
-
-            <img
-              src="civic.jpg"
-              alt="Youth leadership seminar in Sabon Gari, Zaria LGA"
-              referrerpolicy="no-referrer"
-            />
-
-            <span class="news-image-arrow">
-              <i class="bi bi-arrow-up-right"></i>
-            </span>
-
-          </div>
-
-          <div class="news-item-content">
-
-            <div class="news-meta">
-
-              <span class="news-category">
-                PROGRAM ACTIVITY
-              </span>
-
-              <time datetime="2026-10-09">
-                OCTOBER 09, 2026
-              </time>
-
-            </div>
-
-            <h4>
-              Civic Leadership & Entrepreneurship Seminar Concludes in Zaria
-            </h4>
-
-            <p>
-              Emerging community advocates in Sabon Gari, Zaria LGA completed
-              workshops on civic participation and enterprise.
-            </p>
-
-            <span class="news-read-link">
-              Read Story
-              <i class="bi bi-arrow-right"></i>
-            </span>
-
-          </div>
-
-        </a>
-
-
-        <!-- STORY 4 -->
-        <a href="news.html?article=skills-development" class="news-item">
-
-          <div class="news-item-image">
-
-            <img
-              src="src/assets/images/ga8.jpg"
-              alt="Community skills development in Tudun Wada, Zaria LGA"
-              referrerpolicy="no-referrer"
-            />
-
-            <span class="news-image-arrow">
-              <i class="bi bi-arrow-up-right"></i>
-            </span>
-
-          </div>
-
-          <div class="news-item-content">
-
-            <div class="news-meta">
-
-              <span class="news-category">
-                CAPACITY BUILDING
-              </span>
-
-              <time datetime="2026-09-18">
-                SEPTEMBER 18, 2026
-              </time>
-
-            </div>
-
-            <h4>
-              Empowering Young People Through Practical Skills Development
-            </h4>
-
-            <p>
-              Community members in Tudun Wada, Zaria LGA participated in
-              practical learning activities to strengthen their skills and opportunities.
-            </p>
-
-            <span class="news-read-link">
-              Read Story
-              <i class="bi bi-arrow-right"></i>
-            </span>
-
-          </div>
-
-        </a>
-
-
-        <!-- STORY 5 -->
-        <a href="news.html?article=health-awareness" class="news-item">
-
-          <div class="news-item-image">
-
-            <img
-              src="src/assets/images/ga10.jpg"
-              alt="Community health awareness in Gyellesu, Zaria LGA"
-              referrerpolicy="no-referrer"
-            />
-
-            <span class="news-image-arrow">
-              <i class="bi bi-arrow-up-right"></i>
-            </span>
-
-          </div>
-
-          <div class="news-item-content">
-
-            <div class="news-meta">
-
-              <span class="news-category">
-                HEALTH & WELLBEING
-              </span>
-
-              <time datetime="2026-08-12">
-                AUGUST 12, 2026
-              </time>
-
-            </div>
-
-            <h4>
-              Community Health Awareness Initiative Promotes Healthy Living
-            </h4>
-
-            <p>
-              Local engagement activities in Gyellesu, Zaria LGA encouraged
-              families to adopt healthier practices and improve community wellbeing.
-            </p>
-
-            <span class="news-read-link">
-              Read Story
-              <i class="bi bi-arrow-right"></i>
-            </span>
-
-          </div>
-
-        </a>
-
-
-        <!-- STORY 6 -->
-        <a href="news.html?article=youth-dialogue" class="news-item">
-
-          <div class="news-item-image">
-
-            <img
-              src="src/assets/images/ga7.jpg"
-              alt="Youth community engagement in Zaria City, Zaria LGA"
-              referrerpolicy="no-referrer"
-            />
-
-            <span class="news-image-arrow">
-              <i class="bi bi-arrow-up-right"></i>
-            </span>
-
-          </div>
-
-          <div class="news-item-content">
-
-            <div class="news-meta">
-
-              <span class="news-category">
-                YOUTH DEVELOPMENT
-              </span>
-
-              <time datetime="2026-07-25">
-                JULY 25, 2026
-              </time>
-
-            </div>
-
-            <h4>
-              Young Community Leaders Participate in Local Development Dialogue
-            </h4>
-
-            <p>
-              Young people in Zaria City, Zaria LGA came together to discuss
-              community challenges, leadership and opportunities for positive change.
-            </p>
-
-            <span class="news-read-link">
-              Read Story
-              <i class="bi bi-arrow-right"></i>
-            </span>
-
-          </div>
-
-        </a>
-
-
-      </div>
+      <div class="news-track" id="homeNewsTrack"></div>
 
     </div>
 
@@ -5937,7 +5634,10 @@ document.addEventListener("DOMContentLoaded", function () {
 }
 
 .news-heading-content .section-heading {
-  margin-bottom: 15px;
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
 }
 
 .news-heading-content .section-heading span {
@@ -5947,36 +5647,41 @@ document.addEventListener("DOMContentLoaded", function () {
 .news-heading-content p {
   color: #4B5563;
   font-size: 15px;
-  line-height: 1.8;
+  line-height: 1.75;
   margin: 0;
-  max-width: 550px;
+  max-width: 540px;
 }
-
 
 /* HEADER NAVIGATION */
 
 .news-navigation {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 18px;
+  flex-shrink: 0;
 }
 
 .news-view-all {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   color: #17251B;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  padding: 12px 22px;
   text-decoration: none;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
-  transition: color .3s ease;
+  transition: border-color .25s ease, color .25s ease, background-color .25s ease;
 }
 
 .news-view-all:hover {
+  border-color: #0D7A2B;
   color: #0D7A2B;
+  background: #F8FAF5;
 }
-
 
 /* SLIDER BUTTONS */
 
@@ -5996,169 +5701,200 @@ document.addEventListener("DOMContentLoaded", function () {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 17px;
+  font-size: 16px;
   cursor: pointer;
-  transition: all .3s ease;
+  transition: all .25s ease;
 }
 
 .news-slider-btn:hover:not(:disabled) {
   background: #0D7A2B;
   color: #ffffff;
   border-color: #0D7A2B;
-  transform: translateY(-2px);
 }
 
 .news-slider-btn:disabled {
-  opacity: .35;
+  color: #9CA3AF;
+  border-color: #F3F4F6;
   cursor: not-allowed;
 }
-
 
 /* NEWS SLIDER */
 
 .news-slider {
   width: 100%;
   overflow: hidden;
+  padding-bottom: 6px;
 }
 
 .news-track {
   display: flex;
-  gap: 25px;
-  transition: transform .65s cubic-bezier(.22, .61, .36, 1);
+  gap: 24px;
+  transition: transform .6s cubic-bezier(.22, .61, .36, 1);
   will-change: transform;
   align-items: stretch;
 }
 
-
 /* NEWS CARD */
 
-.news-item {
-  flex: 0 0 calc((100% - 50px) / 3);
+.news-section .news-item {
+  flex: 0 0 calc((100% - 48px) / 3);
   min-width: 0;
   background: #ffffff;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   text-decoration: none;
   color: inherit;
-  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 
+.news-section .news-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(23, 37, 27, 0.07);
+  border-color: #D1D5DB;
+}
 
 /* NEWS IMAGE */
 
-.news-item-image {
+.news-section .news-item-image {
   width: 100%;
-  height: 255px;
+  aspect-ratio: 16 / 10;
+  height: auto;
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
   background: #F8FAF5;
 }
 
-.news-item-image img {
+.news-section .news-item-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
   display: block;
-  transition: transform .6s ease;
+  transition: transform .55s ease;
 }
 
-.news-item:hover .news-item-image img {
-  transform: scale(1.06);
+.news-section .news-item:hover .news-item-image > img {
+  transform: scale(1.04);
 }
-
-.news-image-arrow {
-  position: absolute;
-  right: 15px;
-  bottom: 15px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #ffffff;
-  color: #17251B;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 17px;
-  transition: all .3s ease;
-}
-
-.news-item:hover .news-image-arrow {
-  background: #0D7A2B;
-  color: #ffffff;
-  transform: rotate(45deg);
-}
-
 
 /* NEWS CONTENT */
 
-.news-item-content {
-  padding: 22px 2px 10px;
+.news-section .news-item-content {
+  padding: 20px 22px 22px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
-.news-meta {
+.news-section .news-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 17px;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 
-.news-category {
-  font-size: 10px;
+.news-section .news-category {
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
   color: #0D7A2B;
 }
 
-.news-meta time {
-  font-size: 10px;
+.news-section .news-meta time {
+  font-size: 11px;
   color: #C6AC65;
   font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.news-item-content h4 {
+.news-section .news-item-content h3 {
   color: #17251B;
   font-size: 19px;
   font-weight: 700;
-  line-height: 1.5;
-  margin-bottom: 12px;
+  line-height: 1.4;
+  margin: 0 0 12px;
 }
 
-.news-item-content p {
-  font-size: 13px;
+.news-section .news-item-content p {
+  font-size: 13.5px;
   color: #4B5563;
-  line-height: 1.8;
-  margin-bottom: 20px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+  flex: 1;
 }
 
-.news-read-link {
+.news-section .news-read-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   align-self: flex-start;
   margin-top: auto;
   color: #0D7A2B;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
-  transition: gap .3s ease;
+  transition: gap .25s ease, color .25s ease;
 }
 
-.news-item:hover .news-read-link {
-  gap: 16px;
+.news-section .news-item:hover .news-read-link {
+  gap: 13px;
+  color: #075C20;
 }
 
+/* Branded frame for authentic news awaiting uploaded photographs */
+.ucsi-photo-pending {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background:
+    linear-gradient(135deg, rgba(13, 122, 43, 0.06) 0%, rgba(23, 37, 27, 0.03) 100%),
+    #F8FAF5;
+  border-bottom: 1px solid #E5E7EB;
+  text-align: center;
+  color: #17251B;
+}
+
+.ucsi-photo-pending-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #FFFFFF;
+  padding: 4px;
+  border: 1px solid #E5E7EB;
+  opacity: 0.92;
+}
+
+.ucsi-photo-pending-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0D7A2B;
+}
+
+.ucsi-photo-pending-note {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #4B5563;
+}
 
 /* TABLET */
 
 @media (max-width: 991px) {
-
-  .news-item {
-    flex: 0 0 calc((100% - 25px) / 2);
+  .news-section .news-item {
+    flex: 0 0 calc((100% - 24px) / 2);
   }
 
   .news-header {
@@ -6168,20 +5904,13 @@ document.addEventListener("DOMContentLoaded", function () {
   .news-navigation {
     flex-direction: column;
     align-items: flex-end;
-    gap: 15px;
+    gap: 12px;
   }
-
-  .news-item-image {
-    height: 230px;
-  }
-
 }
-
 
 /* MOBILE */
 
 @media (max-width: 600px) {
-
   .news-section {
     padding: 65px 0;
   }
@@ -6189,8 +5918,8 @@ document.addEventListener("DOMContentLoaded", function () {
   .news-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 22px;
-    margin-bottom: 30px;
+    gap: 20px;
+    margin-bottom: 28px;
   }
 
   .news-navigation {
@@ -6200,27 +5929,18 @@ document.addEventListener("DOMContentLoaded", function () {
     align-items: center;
   }
 
-  .news-slider-controls {
-    gap: 8px;
-  }
-
   .news-slider-btn {
     width: 40px;
     height: 40px;
   }
 
-  .news-item {
+  .news-section .news-item {
     flex: 0 0 100%;
   }
 
-  .news-item-image {
-    height: 240px;
-  }
-
-  .news-item-content h4 {
+  .news-section .news-item-content h3 {
     font-size: 18px;
   }
-
 }
 
 </style>
@@ -6230,120 +5950,81 @@ document.addEventListener("DOMContentLoaded", function () {
      JAVASCRIPT
 ========================================== -->
 
+<script src="news-data.js"></script>
 <script>
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  const track = document.getElementById("newsTrack");
+  const track = document.getElementById("homeNewsTrack");
   const prevBtn = document.getElementById("newsPrev");
   const nextBtn = document.getElementById("newsNext");
+  const helpers = window.UCSI_NEWS_HELPERS;
 
-  if (!track || !prevBtn || !nextBtn) return;
+  if (!track || !prevBtn || !nextBtn || !helpers || !Array.isArray(window.UCSI_NEWS_ARTICLES)) return;
 
-  const cards = Array.from(
-    track.querySelectorAll(".news-item")
-  );
+  const articles = helpers.getSortedArticles();
 
+  track.innerHTML = articles.map(function (article) {
+    const href = "news.html?article=" + encodeURIComponent(article.slug);
+    return `
+      <a href="${helpers.escapeHtml(href)}" class="news-item">
+        <div class="news-item-image">
+          ${helpers.renderMediaHtml(article, { loading: "lazy" })}
+        </div>
+        <div class="news-item-content">
+          <div class="news-meta">
+            <span class="news-category">${helpers.escapeHtml(article.category)}</span>
+            <time datetime="${helpers.escapeHtml(article.date)}">${helpers.escapeHtml(article.upperDate || article.displayDate)}</time>
+          </div>
+          <h3>${helpers.escapeHtml(article.headline)}</h3>
+          <p>${helpers.escapeHtml(article.excerpt)}</p>
+          <span class="news-read-link">
+            Read More
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </span>
+        </div>
+      </a>
+    `;
+  }).join("");
+
+  const cards = Array.from(track.querySelectorAll(".news-item"));
   let currentIndex = 0;
 
-
-  // DETERMINE VISIBLE CARDS
-
   function getVisibleCards() {
-
-    if (window.innerWidth <= 600) {
-      return 1;
-    }
-
-    if (window.innerWidth <= 991) {
-      return 2;
-    }
-
+    if (window.innerWidth <= 600) return 1;
+    if (window.innerWidth <= 991) return 2;
     return 3;
-
   }
-
-
-  // UPDATE SLIDER
 
   function updateSlider() {
-
+    if (!cards.length) return;
     const visibleCards = getVisibleCards();
-
-    const maxIndex = Math.max(
-      0,
-      cards.length - visibleCards
-    );
-
-    currentIndex = Math.min(
-      currentIndex,
-      maxIndex
-    );
-
-    const cardWidth =
-      cards[0].getBoundingClientRect().width;
-
-    const gap =
-      parseFloat(
-        window.getComputedStyle(track).columnGap
-      ) || 0;
-
-    const offset =
-      currentIndex * (cardWidth + gap);
-
-    track.style.transform =
-      `translateX(-${offset}px)`;
-
-
-    // BUTTON STATES
-
+    const maxIndex = Math.max(0, cards.length - visibleCards);
+    currentIndex = Math.min(currentIndex, maxIndex);
+    const cardWidth = cards[0].getBoundingClientRect().width;
+    const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    const offset = currentIndex * (cardWidth + gap);
+    track.style.transform = `translateX(-${offset}px)`;
     prevBtn.disabled = currentIndex === 0;
-
     nextBtn.disabled = currentIndex >= maxIndex;
-
   }
 
-
-  // NEXT BUTTON
-
   nextBtn.addEventListener("click", function () {
-
-    const maxIndex =
-      cards.length - getVisibleCards();
-
+    const maxIndex = Math.max(0, cards.length - getVisibleCards());
     if (currentIndex < maxIndex) {
-
       currentIndex++;
-
       updateSlider();
-
     }
-
   });
-
-
-  // PREVIOUS BUTTON
 
   prevBtn.addEventListener("click", function () {
-
     if (currentIndex > 0) {
-
       currentIndex--;
-
       updateSlider();
-
     }
-
   });
 
-
-  // RESPONSIVE RESIZE
-
   window.addEventListener("resize", updateSlider);
-
-
-  // INITIALIZE
-
   updateSlider();
 
 });

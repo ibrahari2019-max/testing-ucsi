@@ -30,7 +30,7 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir)) {
             const rootFiles = fs.readdirSync(__dirname);
             for (const file of rootFiles) {
-              if (/\.(png|jpe?g|webp|svg|ico)$/i.test(file) || /^(ucsi-shared|p2p-shared)\.(css|js)$/.test(file)) {
+              if (/\.(png|jpe?g|webp|svg|ico)$/i.test(file) || /^(ucsi-shared|p2p-shared|news-data)\.(css|js)$/.test(file)) {
                 const srcFile = path.resolve(__dirname, file);
                 const destFile = path.resolve(distDir, file);
                 if (fs.statSync(srcFile).isFile()) {
