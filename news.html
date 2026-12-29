@@ -228,6 +228,11 @@
         display: block;
       }
 
+      .news-detail-media.is-video {
+        aspect-ratio: auto;
+        background: #0E1610;
+      }
+
       .news-gallery-arrow {
         position: absolute;
         top: 50%;
@@ -751,7 +756,7 @@
             "</div>" +
             '<h2 class="news-detail-title">' + helpers.escapeHtml(article.headline) + "</h2>" +
             '<figure class="news-detail-figure">' +
-            '<div class="news-detail-media" id="newsDetailMedia">' +
+            '<div class="news-detail-media' + (article.video ? ' is-video' : '') + '" id="newsDetailMedia">' +
             helpers.renderMediaHtml(article, { loading: "eager", fit: "contain" }) +
             galleryArrowsHtml +
             "</div>" +

@@ -911,3 +911,46 @@ em, cite, dfn, var, address {
   font-weight: 500;
   color: #4B5563;
 }
+
+/* Video thumbnail play indicator & detail video player */
+.ucsi-video-thumb-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ucsi-video-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(13, 122, 43, 0.88);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  padding-left: 3px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+  transition: transform 0.2s var(--ucsi-ease), background-color 0.2s var(--ucsi-ease);
+}
+
+a:hover .ucsi-video-play-icon {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #075C20;
+}
+
+.ucsi-detail-video {
+  width: 100%;
+  max-height: 75vh;
+  display: block;
+  background: #0E1610;
+  object-fit: contain;
+}
+

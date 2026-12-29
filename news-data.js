@@ -293,8 +293,12 @@
       date: "2026-10-20",
       displayDate: "20 October 2026",
       upperDate: "OCTOBER 20, 2026",
-      image: null,
-      gallery: [],
+      image: "assets/aistudio/cover_814b9834.jpg",
+      imagePosition: "center 18%",
+      gallery: [
+        "assets/aistudio/cover_814b9834.jpg",
+        "assets/aistudio/1792496015986_7217851a.jpg"
+      ],
       caption:
         "Members of the UCSI Team during an advocacy visit to the Secretary, Zaria Local Government Area (LGA), on 20th October, 2026.",
       alt: "Members of the UCSI Team during an advocacy visit to the Secretary of Zaria LGA, Hon. Shuaibu Abdullahi Mai Canter, on 20 October 2026",
@@ -451,8 +455,30 @@
       date: "2026-05-07",
       displayDate: "7 May 2026",
       upperDate: "MAY 07, 2026",
-      image: null,
-      gallery: [],
+      image: "assets/aistudio/cover_ac243f97.jpg",
+      imagePosition: "center 65%",
+      gallery: [
+        "assets/aistudio/cover_ac243f97.jpg",
+        "assets/aistudio/IMG-20260507-WA0001_629183b1.jpg",
+        "assets/aistudio/IMG-20260507-WA0002_09193d5c.jpg",
+        "assets/aistudio/IMG-20260507-WA0003_0e33cde3.jpg",
+        "assets/aistudio/IMG-20260507-WA0004_d0a43eb1.jpg",
+        "assets/aistudio/IMG-20260507-WA0005_f5c1d2c9.jpg",
+        "assets/aistudio/IMG-20260507-WA0006_cadc725c.jpg",
+        "assets/aistudio/IMG-20260507-WA0009_82ad5cee.jpg",
+        "assets/aistudio/IMG-20260507-WA0011_ca0a56f2.jpg",
+        "assets/aistudio/IMG-20260507-WA0012_d1256d3f.jpg",
+        "assets/aistudio/IMG-20260507-WA0013_fe326741.jpg",
+        "assets/aistudio/IMG-20260507-WA0014_05ec57b3.jpg",
+        "assets/aistudio/IMG-20260507-WA0015_a6388061.jpg",
+        "assets/aistudio/IMG-20260507-WA0016_17f6560c.jpg",
+        "assets/aistudio/IMG-20260507-WA0017_38ca5b06.jpg",
+        "assets/aistudio/IMG-20260507-WA0018_947afbce.jpg",
+        "assets/aistudio/IMG-20260507-WA0020_26cfb044.jpg",
+        "assets/aistudio/IMG-20260507-WA0021_4f5c9929.jpg",
+        "assets/aistudio/IMG-20260507-WA0024_38fe67c3.jpg",
+        "assets/aistudio/IMG-20260507-WA0025_2b21a73c.jpg"
+      ],
       caption:
         "Adolescent girls during the Personal Hygiene Training organized and sponsored by the United Community Support Initiative (UCSI) at NILEST, Zaria, on 7th May, 2026.",
       alt: "Adolescent girls during the Personal Hygiene Training organized by UCSI at NILEST, Zaria, on 7 May 2026",
@@ -519,7 +545,10 @@
       date: "2026-11-28",
       displayDate: "28 November 2026",
       upperDate: "NOVEMBER 28, 2026",
-      image: null,
+      image: "assets/aistudio/news17_cover_7936b5a1.jpg",
+      imagePosition: "center center",
+      video: "assets/aistudio/WhatsApp_Video_2026-12-27_at_8.42.06_PM_7936b5a1.mp4",
+      poster: "assets/aistudio/news17_poster_7936b5a1.jpg",
       gallery: [],
       caption:
         "Members of the UCSI P2P Girls Unit during a Capacity Building Training conducted by their Manager, Mrs. Aisha Aliyu Gambo, on 28th November, 2026.",
@@ -565,10 +594,29 @@
     const imgClass = opts.imgClass || "";
     const loading = opts.loading || "lazy";
 
-    if (article && article.image) {
-      const objFit = opts.fit || "cover";
-      const objPos = objFit === "contain" ? "center center" : (article.imagePosition || "center top");
+    const objFit = opts.fit || "cover";
+
+    if (article && article.video && objFit === "contain") {
+      const posterAttr = article.poster
+        ? ' poster="' + escapeHtml(article.poster) + '"'
+        : (article.image ? ' poster="' + escapeHtml(article.image) + '"' : "");
       return (
+        '<video class="ucsi-detail-video" controls playsinline preload="metadata"' +
+        posterAttr +
+        ' aria-label="' +
+        escapeHtml(article.alt || article.headline) +
+        '">' +
+        '<source src="' +
+        escapeHtml(article.video) +
+        '" type="video/mp4" />' +
+        "Your browser does not support HTML5 video playback." +
+        "</video>"
+      );
+    }
+
+    if (article && article.image) {
+      const objPos = objFit === "contain" ? "center center" : (article.imagePosition || "center top");
+      const imgHtml =
         '<img src="' +
         escapeHtml(article.image) +
         '" alt="' +
@@ -581,8 +629,18 @@
         escapeHtml(objFit) +
         ';object-position:' +
         escapeHtml(objPos) +
-        ';display:block;" />'
-      );
+        ';display:block;" />';
+      if (article.video) {
+        return (
+          '<span class="ucsi-video-thumb-wrap">' +
+          imgHtml +
+          '<span class="ucsi-video-play-icon" aria-hidden="true">' +
+          '<i class="bi bi-play-fill"></i>' +
+          "</span>" +
+          "</span>"
+        );
+      }
+      return imgHtml;
     }
 
     const numLabel =
