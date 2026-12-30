@@ -70,7 +70,7 @@ body.preloader-active {
   margin: 0 auto 18px;
   border-radius: 50%;
   background: #C6AC65;
-  color: var(--ink);
+  color: #064E1B;
   display: grid;
   place-items: center;
   font-size: 28px;
@@ -280,7 +280,7 @@ img {
 }
 
 .topbar i {
-  color: var(--coral-light);
+  color: #22C55E;
   margin-right: 6px;
 }
 
@@ -335,7 +335,7 @@ header.scrolled {
   height: 43px;
   border-radius: 50%;
   background: #C6AC65;
-  color: var(--ink);
+  color: #064E1B;
   display: grid;
   place-items: center;
   font-size: 18px;
@@ -523,7 +523,7 @@ em, cite, dfn, var, address {
   height: 65px;
   border-radius: 50%;
   background: white;
-  color: var(--coral);
+  color: #0D7A2B;
   display: grid;
   place-items: center;
   font-size: 26px;
@@ -561,7 +561,7 @@ footer {
 
 .footer-brand .logo-mark {
   background: var(--coral);
-  color: var(--ink);
+  color: #064E1B;
 }
 
 .footer-brand .logo-text strong {
@@ -598,6 +598,32 @@ footer {
   background: rgba(255, 255, 255, .08);
   color: white;
   border-color: var(--coral-light);
+}
+
+/* Use green for all icons across P2P Girls pages */
+i.fas,
+i.fab,
+i.far {
+  color: #0D7A2B;
+}
+
+.topbar i,
+footer i,
+.btn-outline i,
+.btn-dark i,
+.photo-card-caption span i,
+.lightbox i {
+  color: #22C55E !important;
+}
+
+.logo-mark i,
+.p2p-preloader-emblem i,
+.btn-primary i,
+.nav-cta i,
+.btn-outline:hover i,
+.btn-dark:hover i,
+.btn-plum-outline:hover i {
+  color: #064E1B !important;
 }
 
 .footer-column h4 {

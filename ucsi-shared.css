@@ -700,7 +700,7 @@ a:hover {
 }
 
 .footer-contact-item i {
-  color: #C6AC65;
+  color: #22C55E;
   margin-top: 0.2rem;
   flex-shrink: 0;
 }
@@ -827,7 +827,36 @@ a:hover {
 
 .text-primary,
 .text-success {
-  color: #BA801D !important;
+  color: #9B6C14 !important;
+}
+
+/* Use green for all icons across UCSI pages */
+i.bi,
+i.text-primary,
+i.text-success,
+.dropdown-item-ucsi i,
+.dropdown-menu-ucsi i,
+.nav-dropdown-panel i,
+.ucsi-breadcrumb i,
+.mobile-menu-btn i,
+.btn-ucsi-outline i {
+  color: #0D7A2B !important;
+}
+
+.site-header .nav-link-ucsi i,
+.site-header .mobile-menu-btn i,
+.ucsi-dark-band i,
+.ucsi-page-hero i,
+.btn-ucsi-forest i,
+.btn-nav-member i,
+.ucsi-footer i {
+  color: #22C55E !important;
+}
+
+.btn-ucsi-primary i,
+.btn-primary i,
+.btn-nav-donate i {
+  color: #064E1B !important;
 }
 
 .bg-primary,
@@ -932,7 +961,7 @@ em, cite, dfn, var, address {
   height: 56px;
   border-radius: 50%;
   background: rgba(198, 172, 101, 0.92);
-  color: #17251B;
+  color: #064E1B;
   display: inline-flex;
   align-items: center;
   justify-content: center;
