@@ -1,11 +1,11 @@
 :root {
   --ucsi-navy: #17251B;
   --ucsi-navy-dark: #17251B;
-  --ucsi-blue: #0D7A2B;
-  --ucsi-blue-hover: #075C20;
-  --ucsi-forest: #075C20;
-  --ucsi-green: #0D7A2B;
-  --ucsi-green-bright: #0D7A2B;
+  --ucsi-blue: #9B6C14;
+  --ucsi-blue-hover: #7E560E;
+  --ucsi-forest: #7E560E;
+  --ucsi-green: #9B6C14;
+  --ucsi-green-bright: #9B6C14;
   --ucsi-ivory: #F8FAF5;
   --ucsi-beige: #F8FAF5;
   --ucsi-charcoal: #17251B;
@@ -98,7 +98,7 @@ img {
 .preloader-progress-bar {
   height: 100%;
   width: 28%;
-  background: linear-gradient(90deg, #0D7A2B 0%, #BA801D 100%);
+  background: linear-gradient(90deg, #9B6C14 0%, #C6AC65 100%);
   border-radius: 2px;
   transition: width 0.25s var(--ucsi-ease);
 }
@@ -343,9 +343,9 @@ a:hover {
 }
 
 .btn-nav-member {
-  background-color: transparent;
-  color: #FFFFFF;
-  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  background-color: rgba(198, 172, 101, 0.1);
+  color: #F5E6B3;
+  border: 1.5px solid rgba(198, 172, 101, 0.72);
   border-radius: var(--ucsi-radius);
   padding: 0.5rem 1rem;
   font-size: 0.875rem;
@@ -354,20 +354,20 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.18s, border-color 0.18s, transform 0.18s;
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s, transform 0.18s;
 }
 
 .btn-nav-member:hover,
 .btn-nav-member.is-active {
-  background-color: rgba(255, 255, 255, 0.12);
-  border-color: #FFFFFF;
+  background-color: rgba(198, 172, 101, 0.24);
+  border-color: #C6AC65;
   color: #FFFFFF;
 }
 
 .btn-nav-donate {
-  background-color: var(--ucsi-blue);
-  color: #FFFFFF;
-  border: 1.5px solid var(--ucsi-blue);
+  background-color: #C6AC65;
+  color: #17251B;
+  border: 1.5px solid #C6AC65;
   border-radius: var(--ucsi-radius);
   padding: 0.5rem 1.15rem;
   font-size: 0.875rem;
@@ -376,14 +376,14 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.18s, border-color 0.18s, transform 0.18s;
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s, transform 0.18s;
 }
 
 .btn-nav-donate:hover,
 .btn-nav-donate.is-active {
-  background-color: var(--ucsi-blue-hover);
-  border-color: var(--ucsi-blue-hover);
-  color: #FFFFFF;
+  background-color: #B5984E;
+  border-color: #B5984E;
+  color: #17251B;
 }
 
 .mobile-menu-btn {
@@ -468,9 +468,9 @@ a:hover {
   position: relative;
   padding: 4.5rem 0 4rem;
   background:
-    radial-gradient(circle at 85% 20%, rgba(186, 128, 29, 0.22), transparent 46%),
-    radial-gradient(circle at 12% 85%, rgba(13, 122, 43, 0.28), transparent 44%),
-    linear-gradient(135deg, #17251B 0%, #075C20 100%);
+    radial-gradient(circle at 85% 20%, rgba(198, 172, 101, 0.22), transparent 46%),
+    radial-gradient(circle at 12% 85%, rgba(198, 172, 101, 0.16), transparent 44%),
+    linear-gradient(135deg, #17251B 0%, #241F13 100%);
   color: #FFFFFF;
   overflow: hidden;
 }
@@ -542,7 +542,7 @@ a:hover {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: #937334;
+  color: #9B6C14;
   margin-bottom: 0.75rem;
 }
 
@@ -551,9 +551,9 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  background-color: var(--ucsi-blue);
-  color: #FFFFFF;
-  border: 1.5px solid var(--ucsi-blue);
+  background-color: #C6AC65;
+  color: #17251B;
+  border: 1.5px solid #C6AC65;
   border-radius: var(--ucsi-radius);
   padding: 0.75rem 1.4rem;
   font-size: 0.9375rem;
@@ -563,11 +563,11 @@ a:hover {
 }
 
 .btn-ucsi-primary:hover {
-  background-color: var(--ucsi-blue-hover);
-  border-color: var(--ucsi-blue-hover);
-  color: #FFFFFF;
+  background-color: #B5984E;
+  border-color: #B5984E;
+  color: #17251B;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(13, 122, 43, 0.2);
+  box-shadow: 0 8px 20px rgba(186, 128, 29, 0.24);
 }
 
 .btn-ucsi-forest {
@@ -575,9 +575,9 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  background-color: var(--ucsi-green);
-  color: #FFFFFF;
-  border: 1.5px solid var(--ucsi-green);
+  background-color: #C6AC65;
+  color: #17251B;
+  border: 1.5px solid #C6AC65;
   border-radius: var(--ucsi-radius);
   padding: 0.75rem 1.4rem;
   font-size: 0.9375rem;
@@ -587,11 +587,11 @@ a:hover {
 }
 
 .btn-ucsi-forest:hover {
-  background-color: var(--ucsi-forest);
-  border-color: var(--ucsi-forest);
-  color: #FFFFFF;
+  background-color: #B5984E;
+  border-color: #B5984E;
+  color: #17251B;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(7, 92, 32, 0.2);
+  box-shadow: 0 8px 20px rgba(186, 128, 29, 0.24);
 }
 
 .btn-ucsi-outline {
@@ -812,12 +812,12 @@ a:hover {
 
 /* Official UCSI / P2P Brand Palette Overrides for Bootstrap Utilities */
 :root {
-  --bs-primary: #0D7A2B;
-  --bs-primary-rgb: 13, 122, 43;
-  --bs-success: #0D7A2B;
-  --bs-success-rgb: 13, 122, 43;
-  --bs-link-color: #0D7A2B;
-  --bs-link-hover-color: #075C20;
+  --bs-primary: #9B6C14;
+  --bs-primary-rgb: 155, 108, 20;
+  --bs-success: #9B6C14;
+  --bs-success-rgb: 155, 108, 20;
+  --bs-link-color: #9B6C14;
+  --bs-link-hover-color: #7E560E;
   --bs-body-color: #4B5563;
   --bs-heading-color: #17251B;
   --bs-border-color: #E5E7EB;
@@ -827,37 +827,40 @@ a:hover {
 
 .text-primary,
 .text-success {
-  color: #0D7A2B !important;
+  color: #BA801D !important;
 }
 
 .bg-primary,
 .bg-success {
-  background-color: #0D7A2B !important;
+  background-color: #C6AC65 !important;
 }
 
 .border-primary,
 .border-success {
-  border-color: #0D7A2B !important;
+  border-color: #C6AC65 !important;
 }
 
 .btn-primary {
-  --bs-btn-bg: #0D7A2B;
-  --bs-btn-border-color: #0D7A2B;
-  --bs-btn-hover-bg: #075C20;
-  --bs-btn-hover-border-color: #075C20;
-  --bs-btn-active-bg: #075C20;
-  --bs-btn-active-border-color: #075C20;
-  --bs-btn-color: #FFFFFF;
+  --bs-btn-bg: #C6AC65;
+  --bs-btn-border-color: #C6AC65;
+  --bs-btn-hover-bg: #B5984E;
+  --bs-btn-hover-border-color: #B5984E;
+  --bs-btn-active-bg: #B5984E;
+  --bs-btn-active-border-color: #B5984E;
+  --bs-btn-color: #17251B;
+  --bs-btn-hover-color: #17251B;
+  --bs-btn-active-color: #17251B;
 }
 
 .btn-outline-primary {
-  --bs-btn-color: #0D7A2B;
-  --bs-btn-border-color: #0D7A2B;
-  --bs-btn-hover-bg: #0D7A2B;
-  --bs-btn-hover-border-color: #0D7A2B;
-  --bs-btn-hover-color: #FFFFFF;
-  --bs-btn-active-bg: #075C20;
-  --bs-btn-active-border-color: #075C20;
+  --bs-btn-color: #9B6C14;
+  --bs-btn-border-color: #C6AC65;
+  --bs-btn-hover-bg: #C6AC65;
+  --bs-btn-hover-border-color: #C6AC65;
+  --bs-btn-hover-color: #17251B;
+  --bs-btn-active-bg: #B5984E;
+  --bs-btn-active-border-color: #B5984E;
+  --bs-btn-active-color: #17251B;
 }
 
 .text-secondary,
@@ -880,7 +883,7 @@ em, cite, dfn, var, address {
   gap: 0.5rem;
   padding: 1.5rem;
   background:
-    linear-gradient(135deg, rgba(13, 122, 43, 0.06) 0%, rgba(23, 37, 27, 0.03) 100%),
+    linear-gradient(135deg, rgba(198, 172, 101, 0.08) 0%, rgba(23, 37, 27, 0.03) 100%),
     #F8FAF5;
   border-bottom: 1px solid #E5E7EB;
   text-align: center;
@@ -903,7 +906,7 @@ em, cite, dfn, var, address {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #0D7A2B;
+  color: #9B6C14;
 }
 
 .ucsi-photo-pending-note {
@@ -928,8 +931,8 @@ em, cite, dfn, var, address {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: rgba(13, 122, 43, 0.88);
-  color: #FFFFFF;
+  background: rgba(198, 172, 101, 0.92);
+  color: #17251B;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -943,7 +946,7 @@ em, cite, dfn, var, address {
 
 a:hover .ucsi-video-play-icon {
   transform: translate(-50%, -50%) scale(1.08);
-  background: #075C20;
+  background: #B5984E;
 }
 
 .ucsi-detail-video {

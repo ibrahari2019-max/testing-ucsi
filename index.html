@@ -40,9 +40,9 @@
       :root {
         --ucsi-navy: #17251B;
         --ucsi-navy-dark: #17251B;
-        --ucsi-blue: #0D7A2B;
-        --ucsi-forest: #075C20;
-        --ucsi-green: #0D7A2B;
+        --ucsi-blue: #9B6C14;
+        --ucsi-forest: #7E560E;
+        --ucsi-green: #9B6C14;
         --ucsi-ivory: #F8FAF5;
         --ucsi-beige: #F8FAF5;
         --ucsi-charcoal: #17251B;
@@ -111,7 +111,7 @@
   height: 440px;
   right: -210px;
   top: -190px;
-  border: 1px solid rgba(7, 92, 32, .10);
+  border: 1px solid rgba(186, 128, 29, .14);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -623,38 +623,39 @@
       }
 
       .btn-nav-member {
-        background-color: transparent;
-        color: #FFFFFF;
-        border: 1.5px solid rgba(255, 255, 255, 0.4);
+        background-color: rgba(198, 172, 101, 0.1);
+        color: #F5E6B3;
+        border: 1.5px solid rgba(198, 172, 101, 0.72);
         border-radius: var(--ucsi-radius);
         padding: 0.5rem 1rem;
         font-size: 0.875rem;
         font-weight: 600;
         white-space: nowrap;
-        transition: background-color 0.18s, border-color 0.18s;
+        transition: background-color 0.18s, border-color 0.18s, color 0.18s;
       }
 
       .btn-nav-member:hover {
-        background-color: rgba(255, 255, 255, 0.1);
-        border-color: #FFFFFF;
+        background-color: rgba(198, 172, 101, 0.24);
+        border-color: #C6AC65;
         color: #FFFFFF;
       }
 
       .btn-nav-donate {
-        background-color: var(--ucsi-blue);
-        color: #FFFFFF;
-        border: 1.5px solid var(--ucsi-blue);
+        background-color: #C6AC65;
+        color: #17251B;
+        border: 1.5px solid #C6AC65;
         border-radius: var(--ucsi-radius);
         padding: 0.5rem 1.15rem;
         font-size: 0.875rem;
         font-weight: 700;
         white-space: nowrap;
-        transition: background-color 0.18s;
+        transition: background-color 0.18s, border-color 0.18s, color 0.18s;
       }
 
       .btn-nav-donate:hover {
-        background-color: #075C20;
-        color: #FFFFFF;
+        background-color: #B5984E;
+        border-color: #B5984E;
+        color: #17251B;
       }
 
       .mobile-menu-btn {
@@ -821,7 +822,7 @@
         text-transform: uppercase;
         color: #F5F398;
         margin-bottom: 1.25rem;
-        background: rgba(13, 122, 43, 0.18);
+        background: rgba(198, 172, 101, 0.16);
         padding: 0.4rem 1rem;
         border-radius: 50px;
         border: 1px solid rgba(245, 243, 152, 0.3);
@@ -841,7 +842,7 @@
         font-size: clamp(1.05rem, 1.8vw, 1.2rem);
         line-height: 1.75;
         font-weight: 500;
-        color: #FFFFFF;
+        color: #D1D5DB;
         text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72), 0 1px 3px rgba(0, 0, 0, 0.6);
         max-width: 66ch;
         margin: 0 auto 2.5rem;
@@ -856,21 +857,22 @@
       }
 
       .btn-hero-primary {
-        background-color: var(--ucsi-blue);
-        color: #FFFFFF;
-        border: 1.5px solid var(--ucsi-blue);
+        background-color: #C6AC65;
+        color: #17251B;
+        border: 1.5px solid #C6AC65;
         border-radius: var(--ucsi-radius);
         padding: 0.75rem 1.75rem;
         font-size: 1rem;
         font-weight: 700;
-        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s, box-shadow 0.2s;
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
       }
 
       .btn-hero-primary:hover {
-        background-color: #075C20;
-        color: #FFFFFF;
+        background-color: #B5984E;
+        border-color: #B5984E;
+        color: #17251B;
         transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(13, 122, 43, 0.35);
+        box-shadow: 0 8px 24px rgba(198, 172, 101, 0.35);
       }
 
       .btn-hero-outline {
@@ -900,20 +902,21 @@
         width: 48px;
         height: 48px;
         border-radius: 50%;
-        background: rgba(23, 37, 27, 0.6);
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        color: #FFFFFF;
+        background: rgba(198, 172, 101, 0.92);
+        border: 1px solid #C6AC65;
+        color: #17251B;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 1.25rem;
-        transition: background-color 0.2s, transform 0.2s, border-color 0.2s;
+        transition: background-color 0.2s, transform 0.2s, border-color 0.2s, color 0.2s;
         cursor: pointer;
       }
 
       .hero-nav-arrow:hover {
-        background: var(--ucsi-blue);
-        border-color: var(--ucsi-blue);
+        background: #B5984E;
+        border-color: #B5984E;
+        color: #17251B;
         transform: translateY(-50%) scale(1.05);
       }
 
@@ -958,7 +961,7 @@
 
       .btn-primary:hover, .btn-outline-primary:hover, .btn-nav-donate:hover, .btn-nav-member:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(13, 122, 43, 0.25);
+        box-shadow: 0 6px 20px rgba(186, 128, 29, 0.28);
       }
 
       .btn-primary:active, .btn-outline-primary:active {
@@ -996,8 +999,8 @@
         align-items: center;
         justify-content: center;
         border-radius: var(--ucsi-radius);
-        background-color: rgba(13, 122, 43, 0.1);
-        color: var(--ucsi-blue);
+        background-color: rgba(198, 172, 101, 0.14);
+        color: #BA801D;
         font-size: 1.35rem;
         margin-bottom: 1.25rem;
       }
@@ -1135,7 +1138,7 @@
     border-color: rgba(198, 172, 101, 0.4);
 
     box-shadow:
-        0 12px 28px rgba(7, 92, 32, 0.08),
+        0 12px 28px rgba(186, 128, 29, 0.1),
         0 0 15px rgba(186, 128, 29, 0.08);
 }
 
@@ -1160,7 +1163,7 @@
         #F8FAF5
     );
 
-    color: #0D7A2B !important;
+    color: #BA801D !important;
     font-size: 20px !important;
     flex-shrink: 0;
 }
@@ -1282,7 +1285,7 @@
   width: 480px;
   height: 480px;
   border-radius: 50%;
-  background: rgba(13, 122, 43, 0.035);
+  background: rgba(198, 172, 101, 0.05);
   pointer-events: none;
 }
 
@@ -1304,7 +1307,7 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 22px;
-  color: #0D7A2B;
+  color: #9B6C14;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -1314,7 +1317,7 @@
 .eyebrow-line {
   width: 27px;
   height: 2px;
-  background: #0D7A2B;
+  background: #9B6C14;
   display: inline-block;
 }
 
@@ -1331,7 +1334,7 @@
 
 .about-title span {
   display: block;
-  color: #0D7A2B;
+  color: #9B6C14;
 }
 
 .about-lead {
@@ -1364,21 +1367,21 @@
   justify-content: center;
   gap: 13px;
   padding: 14px 21px;
-  border: 1px solid #0D7A2B;
+  border: 1px solid #C6AC65;
   border-radius: 5px;
-  background: #0D7A2B;
-  color: #fff;
+  background: #C6AC65;
+  color: #17251B;
   font-size: 13px;
   font-weight: 700;
   transition: background .3s ease, transform .3s ease, box-shadow .3s ease;
 }
 
 .btn-about-primary:hover {
-  background: #075C20;
-  border-color: #075C20;
-  color: #fff;
+  background: #B5984E;
+  border-color: #B5984E;
+  color: #17251B;
   transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(13, 122, 43, .18);
+  box-shadow: 0 10px 25px rgba(186, 128, 29, .24);
 }
 
 .btn-about-primary i {
@@ -1395,7 +1398,7 @@
 }
 
 .about-action-note i {
-  color: #0D7A2B;
+  color: #BA801D;
   font-size: 17px;
 }
 
@@ -1464,7 +1467,7 @@
   place-items: center;
   border-radius: 5px;
   background: #F8FAF5;
-  color: #0D7A2B;
+  color: #BA801D;
   font-size: 21px;
 }
 
@@ -1489,7 +1492,7 @@
   bottom: 0;
   width: 65%;
   height: 75%;
-  border: 2px solid #0D7A2B;
+  border: 2px solid #C6AC65;
   border-radius: 7px;
   z-index: 1;
 }
@@ -1533,7 +1536,7 @@
   place-items: center;
   border-radius: 5px;
   background: #F8FAF5;
-  color: #0D7A2B;
+  color: #BA801D;
   font-size: 20px;
 }
 
@@ -1594,7 +1597,7 @@
   border: 1px solid #E5E7EB;
   border-radius: 50%;
   background: #F8FAF5;
-  color: #0D7A2B;
+  color: #BA801D;
   font-size: 30px;
 }
 
@@ -1633,13 +1636,13 @@
 
 .governance-tab:hover {
   background: #F8FAF5;
-  color: #0D7A2B;
+  color: #9B6C14;
 }
 
 .governance-tab.is-active {
-  background: #0D7A2B;
-  color: #fff;
-  box-shadow: 0 5px 14px rgba(13, 122, 43, .15);
+  background: #C6AC65;
+  color: #17251B;
+  box-shadow: 0 5px 14px rgba(186, 128, 29, .2);
 }
 
 /* PANEL */
@@ -1687,7 +1690,7 @@
 .team-role {
   display: inline-block;
   margin-bottom: 10px;
-  color: #0D7A2B;
+  color: #9B6C14;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.6px;
@@ -1758,7 +1761,7 @@
   margin-bottom: 20px;
   border-radius: 5px;
   background: #F8FAF5;
-  color: #0D7A2B;
+  color: #BA801D;
   font-size: 20px;
 }
 
@@ -1822,7 +1825,7 @@
   margin-top: 22px;
   padding-top: 15px;
   border-top: 1px solid #F8FAF5;
-  color: #0D7A2B;
+  color: #9B6C14;
   font-size: 11px;
   font-weight: 700;
 }
@@ -1844,7 +1847,7 @@
   place-items: center;
   border-radius: 7px;
   background: #F8FAF5;
-  color: #0D7A2B;
+  color: #BA801D;
   font-size: 31px;
 }
 
@@ -2043,7 +2046,7 @@
   width: 470px;
   height: 470px;
   border-radius: 50%;
-  background: rgba(13, 122, 43, .035);
+  background: rgba(198, 172, 101, .05);
   pointer-events: none;
 }
 
@@ -2071,7 +2074,7 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 18px;
-  color: #0D7A2B;
+  color: #9B6C14;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -2082,7 +2085,7 @@
   display: inline-block;
   width: 27px;
   height: 2px;
-  background: #0D7A2B;
+  background: #9B6C14;
 }
 
 .projects-title {
@@ -2096,7 +2099,7 @@
 }
 
 .projects-title span {
-  color: #0D7A2B;
+  color: #9B6C14;
 }
 
 .projects-intro {
@@ -2126,7 +2129,7 @@
   border: 1px solid #E5E7EB;
   border-radius: 50%;
   background: #fff;
-  color: #0D7A2B;
+  color: #BA801D;
   font-size: 25px;
 }
 
@@ -2187,13 +2190,13 @@
 .project-filter-btn:hover {
   border-color: #E5E7EB;
   background: #F8FAF5;
-  color: #0D7A2B;
+  color: #9B6C14;
 }
 
 .project-filter-btn.is-active {
-  border-color: #0D7A2B;
-  background: #0D7A2B;
-  color: #fff;
+  border-color: #C6AC65;
+  background: #C6AC65;
+  color: #17251B;
 }
 
 .filter-dot {
@@ -2209,11 +2212,11 @@
 }
 
 .completed-dot {
-  background: #0D7A2B;
+  background: #9B6C14;
 }
 
 .project-filter-btn.is-active .filter-dot {
-  background: #fff;
+  background: #17251B;
 }
 
 /* RESULTS BAR */
@@ -2239,7 +2242,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #0D7A2B;
+  background: #9B6C14;
 }
 
 .projects-results-caption {
@@ -2335,7 +2338,7 @@
   border: 1px solid rgba(255,255,255,.45);
   border-radius: 3px;
   background: rgba(255,255,255,.96);
-  color: #0D7A2B;
+  color: #9B6C14;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: .7px;
@@ -2347,12 +2350,12 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #0D7A2B;
+  background: #9B6C14;
 }
 
 .project-status.ongoing,
 .project-status[data-status="ongoing"] {
-  color: #937334;
+  color: #9B6C14;
 }
 
 .project-status.ongoing::before,
@@ -2362,12 +2365,12 @@
 
 .project-status.completed,
 .project-status[data-status="completed"] {
-  color: #0D7A2B;
+  color: #9B6C14;
 }
 
 .project-status.completed::before,
 .project-status[data-status="completed"]::before {
-  background: #0D7A2B;
+  background: #9B6C14;
 }
 
 /* CARD BODY */
@@ -2382,7 +2385,7 @@
 .project-category {
   display: inline-block;
   margin-bottom: 11px;
-  color: #0D7A2B;
+  color: #9B6C14;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.3px;
@@ -2424,7 +2427,7 @@
 }
 
 .project-meta i {
-  color: #0D7A2B;
+  color: #BA801D;
   font-size: 13px;
 }
 
@@ -2432,7 +2435,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #0D7A2B;
+  color: #9B6C14;
   font-size: 11px;
   font-weight: 800;
   text-decoration: none;
@@ -2441,7 +2444,7 @@
 
 .project-link:hover {
   gap: 12px;
-  color: #075C20;
+  color: #7E560E;
 }
 
 /* EMPTY STATE */
@@ -2466,7 +2469,7 @@
   margin: 0 auto 17px;
   border-radius: 50%;
   background: #F8FAF5;
-  color: #0D7A2B;
+  color: #BA801D;
   font-size: 25px;
 }
 
@@ -2490,15 +2493,15 @@
   padding: 10px 15px;
   border: 0;
   border-radius: 4px;
-  background: #0D7A2B;
-  color: #fff;
+  background: #C6AC65;
+  color: #17251B;
   font-size: 11px;
   font-weight: 700;
   transition: background .25s ease;
 }
 
 .empty-reset-btn:hover {
-  background: #075C20;
+  background: #B5984E;
 }
 
 /* BOTTOM NOTE */
@@ -2509,7 +2512,7 @@
   gap: 15px;
   margin-top: 35px;
   padding: 21px 23px;
-  border-left: 3px solid #0D7A2B;
+  border-left: 3px solid #C6AC65;
   background: #F8FAF5;
 }
 
@@ -2521,7 +2524,7 @@
   place-items: center;
   border-radius: 50%;
   background: #fff;
-  color: #0D7A2B;
+  color: #BA801D;
   font-size: 19px;
 }
 
@@ -2647,7 +2650,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #0D7A2B;
+  color: #9B6C14;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -2657,7 +2660,7 @@
 .publications-section .pub-eyebrow-line {
   width: 27px;
   height: 2px;
-  background: #0D7A2B;
+  background: #9B6C14;
 }
 
 .publications-section .section-heading {
@@ -2671,7 +2674,7 @@
 }
 
 .publications-section .section-heading span {
-  color: #0D7A2B;
+  color: #9B6C14;
 }
 
 .publications-section .publications-header p {
@@ -2698,8 +2701,9 @@
 }
 
 .publications-section .pub-explore-btn:hover {
-  background: #0D7A2B;
-  border-color: #0D7A2B;
+  background: #C6AC65;
+  border-color: #C6AC65;
+  color: #17251B;
   transform: translateY(-3px);
 }
 
@@ -2738,8 +2742,8 @@
   padding: 26px;
   color: white;
   background:
-    radial-gradient(circle at 85% 20%, rgba(13, 122, 43, .32), transparent 35%),
-    linear-gradient(145deg, #17251B, #17251B);
+    radial-gradient(circle at 85% 20%, rgba(198, 172, 101, .28), transparent 35%),
+    linear-gradient(145deg, #17251B, #241F13);
   box-shadow: 0 22px 45px rgba(23, 37, 27, .2);
   transform: rotate(-2deg);
   transition: transform .5s ease;
@@ -2811,7 +2815,7 @@
   gap: 8px;
   padding: 10px 13px;
   background: #fff;
-  color: #0D7A2B;
+  color: #9B6C14;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1px;
@@ -2827,7 +2831,7 @@
 
 .publications-section .pub-featured-overline,
 .publications-section .pub-small-label {
-  color: #0D7A2B;
+  color: #9B6C14;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.8px;
@@ -2869,7 +2873,7 @@
 }
 
 .publications-section .pub-info-list i {
-  color: #0D7A2B;
+  color: #BA801D;
   font-size: 14px;
 }
 
@@ -2891,8 +2895,9 @@
 }
 
 .publications-section .pub-primary-action:hover {
-  background: #0D7A2B;
-  border-color: #0D7A2B;
+  background: #C6AC65;
+  border-color: #C6AC65;
+  color: #17251B;
   transform: translateY(-3px);
 }
 
@@ -2981,11 +2986,11 @@
 }
 
 .publications-section .pub-cover-blue {
-  background: linear-gradient(145deg, #0D7A2B, #17251B);
+  background: linear-gradient(145deg, #8F6412, #17251B);
 }
 
 .publications-section .pub-cover-green {
-  background: linear-gradient(145deg, #0D7A2B, #17251B);
+  background: linear-gradient(145deg, #8F6412, #17251B);
 }
 
 .publications-section .pub-cover-slate {
@@ -3057,7 +3062,7 @@
 }
 
 .publications-section .pub-item-meta span:first-child {
-  color: #0D7A2B;
+  color: #9B6C14;
 }
 
 .publications-section .pub-item-details h4 {
@@ -3083,7 +3088,7 @@
   background: transparent;
   border: none;
   padding: 0;
-  color: #0D7A2B;
+  color: #9B6C14;
   font-size: 12px;
   font-weight: 750;
   cursor: pointer;
@@ -3179,7 +3184,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #0D7A2B;
+  color: #9B6C14;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -3190,7 +3195,7 @@
   display: inline-block;
   width: 28px;
   height: 2px;
-  background: #0D7A2B;
+  background: #9B6C14;
 }
 
 .news-section .section-heading {
@@ -3204,7 +3209,7 @@
 }
 
 .news-section .section-heading span {
-  color: #0D7A2B;
+  color: #9B6C14;
 }
 
 .news-section .news-heading-content p {
@@ -3279,8 +3284,8 @@
   top: 25px;
   left: 25px;
   padding: 10px 14px;
-  background: #0D7A2B;
-  color: white;
+  background: #C6AC65;
+  color: #17251B;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -3306,7 +3311,7 @@
 }
 
 .news-section .news-category {
-  color: #0D7A2B;
+  color: #9B6C14;
 }
 
 .news-section .news-meta-dot {
@@ -3340,7 +3345,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #0D7A2B;
+  color: #9B6C14;
   font-size: 13px;
   font-weight: 750;
   cursor: pointer;
@@ -3364,7 +3369,7 @@
 }
 
 .news-section .featured-index > span:first-child {
-  color: #0D7A2B;
+  color: #9B6C14;
   font-size: 15px;
 }
 
@@ -3384,7 +3389,7 @@
 }
 
 .news-section .news-list-eyebrow {
-  color: #0D7A2B;
+  color: #9B6C14;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.8px;
@@ -3455,7 +3460,7 @@
   display: grid;
   place-items: center;
   background: #fff;
-  color: #0D7A2B;
+  color: #BA801D;
   border-radius: 50%;
   opacity: 0;
   transform: translateY(8px);
@@ -3601,12 +3606,42 @@
         border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       }
 
+      .footer-contact-band .section-eyebrow {
+        color: #C6AC65;
+      }
+
+      .footer-contact-band .section-heading {
+        color: #C6AC65;
+      }
+
+      .footer-contact-label {
+        color: #C6AC65;
+      }
+
       .footer-contact-form-panel {
         background-color: var(--ucsi-white);
         color: var(--ucsi-charcoal);
         border-radius: var(--ucsi-radius);
         padding: 2.25rem;
         box-shadow: var(--ucsi-shadow-md);
+      }
+
+      .footer-contact-form-panel h3 {
+        color: #9B6C14;
+      }
+
+      .footer-contact-form-panel #contact-submit-btn {
+        background-color: #C6AC65;
+        border-color: #C6AC65;
+        color: #17251B;
+        font-weight: 700;
+      }
+
+      .footer-contact-form-panel #contact-submit-btn:hover,
+      .footer-contact-form-panel #contact-submit-btn:focus {
+        background-color: #B5984E;
+        border-color: #B5984E;
+        color: #17251B;
       }
 
       .footer-info-list {
@@ -3635,17 +3670,17 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        border: 1px solid rgba(255, 255, 255, 0.25);
+        border: 1px solid rgba(198, 172, 101, 0.48);
         border-radius: var(--ucsi-radius);
-        color: #FFFFFF;
+        color: #C6AC65;
         background: transparent;
-        transition: background-color 0.18s, border-color 0.18s;
+        transition: background-color 0.18s, border-color 0.18s, color 0.18s;
       }
 
       .footer-social-btn:hover {
-        background-color: var(--ucsi-blue);
-        border-color: var(--ucsi-blue);
-        color: #FFFFFF;
+        background-color: #C6AC65;
+        border-color: #C6AC65;
+        color: #17251B;
       }
 
       .footer-main-band {
@@ -3698,7 +3733,7 @@
     border: 1px solid rgba(198, 172, 101, 0.22);
 
     box-shadow:
-        0 5px 20px rgba(7, 92, 32, 0.045),
+        0 5px 20px rgba(186, 128, 29, 0.06),
         inset 0 1px 0 rgba(255,255,255,0.9);
 
     transition: transform 0.35s ease,
@@ -3726,7 +3761,7 @@
 .impact-card:hover {
     transform: translateY(-4px);
     box-shadow:
-        0 12px 28px rgba(13, 122, 43, 0.09),
+        0 12px 28px rgba(186, 128, 29, 0.12),
         0 0 18px rgba(186, 128, 29, 0.08);
 }
 
@@ -3746,7 +3781,7 @@
     );
 
     border: 1px solid rgba(245, 243, 152, 0.35);
-    color: #0D7A2B;
+    color: #BA801D;
     font-size: 20px;
 }
 
@@ -3847,7 +3882,7 @@
       .form-control:focus,
       .form-select:focus {
         border-color: var(--ucsi-blue);
-        box-shadow: 0 0 0 0.2rem rgba(13, 122, 43, 0.2);
+        box-shadow: 0 0 0 0.2rem rgba(186, 128, 29, 0.22);
       }
 
       .invalid-feedback-ucsi {
@@ -4025,36 +4060,36 @@
 
       /* Official UCSI / P2P Brand Palette Overrides for Bootstrap Utilities */
       :root {
-        --bs-primary: #0D7A2B;
-        --bs-primary-rgb: 13, 122, 43;
-        --bs-success: #0D7A2B;
-        --bs-success-rgb: 13, 122, 43;
-        --bs-link-color: #0D7A2B;
-        --bs-link-hover-color: #075C20;
+        --bs-primary: #9B6C14;
+        --bs-primary-rgb: 155, 108, 20;
+        --bs-success: #9B6C14;
+        --bs-success-rgb: 155, 108, 20;
+        --bs-link-color: #9B6C14;
+        --bs-link-hover-color: #7E560E;
         --bs-body-color: #4B5563;
         --bs-heading-color: #17251B;
         --bs-border-color: #E5E7EB;
         --bs-light: #F8FAF5;
         --bs-light-rgb: 248, 250, 245;
       }
-      .text-primary, .text-success { color: #0D7A2B !important; }
-      .bg-primary, .bg-success { background-color: #0D7A2B !important; }
-      .border-primary, .border-success { border-color: #0D7A2B !important; }
+      .text-primary, .text-success { color: #BA801D !important; }
+      .bg-primary, .bg-success { background-color: #C6AC65 !important; }
+      .border-primary, .border-success { border-color: #C6AC65 !important; }
       .btn-primary {
-        --bs-btn-bg: #0D7A2B; --bs-btn-border-color: #0D7A2B;
-        --bs-btn-hover-bg: #075C20; --bs-btn-hover-border-color: #075C20;
-        --bs-btn-active-bg: #075C20; --bs-btn-active-border-color: #075C20;
-        --bs-btn-color: #FFFFFF;
+        --bs-btn-bg: #C6AC65; --bs-btn-border-color: #C6AC65;
+        --bs-btn-hover-bg: #B5984E; --bs-btn-hover-border-color: #B5984E;
+        --bs-btn-active-bg: #B5984E; --bs-btn-active-border-color: #B5984E;
+        --bs-btn-color: #17251B; --bs-btn-hover-color: #17251B; --bs-btn-active-color: #17251B;
       }
       .btn-outline-primary {
-        --bs-btn-color: #0D7A2B; --bs-btn-border-color: #0D7A2B;
-        --bs-btn-hover-bg: #0D7A2B; --bs-btn-hover-border-color: #0D7A2B;
-        --bs-btn-hover-color: #FFFFFF;
-        --bs-btn-active-bg: #075C20; --bs-btn-active-border-color: #075C20;
+        --bs-btn-color: #9B6C14; --bs-btn-border-color: #C6AC65;
+        --bs-btn-hover-bg: #C6AC65; --bs-btn-hover-border-color: #C6AC65;
+        --bs-btn-hover-color: #17251B;
+        --bs-btn-active-bg: #B5984E; --bs-btn-active-border-color: #B5984E; --bs-btn-active-color: #17251B;
       }
       .text-secondary, .text-muted { color: #4B5563 !important; }
-      .section-eyebrow { color: #937334; }
-      .preloader-progress-bar { background: linear-gradient(90deg, #0D7A2B 0%, #BA801D 100%); }
+      .section-eyebrow { color: #9B6C14; }
+      .preloader-progress-bar { background: linear-gradient(90deg, #9B6C14 0%, #C6AC65 100%); }
     </style>
     <noscript><style>#ucsi-preloader{display:none!important;}body.preloader-active{overflow:auto!important;}</style></noscript>
   </head>
@@ -4686,8 +4721,8 @@
 .gallery-controls button {
     width: 46px;
     height: 46px;
-    border: 1px solid #E5E7EB;
-    background: #fff;
+    border: 1px solid #C6AC65;
+    background: #C6AC65;
     color: #17251B;
     border-radius: 50%;
     display: flex;
@@ -4699,9 +4734,9 @@
 }
 
 .gallery-controls button:hover {
-    background: #17251B;
-    color: #fff;
-    border-color: #17251B;
+    background: #B5984E;
+    color: #17251B;
+    border-color: #B5984E;
     transform: translateY(-3px);
 }
 
@@ -5356,7 +5391,7 @@ document.addEventListener("DOMContentLoaded", function () {
     border-color: rgba(198, 172, 101, 0.4);
 
     box-shadow:
-        0 12px 28px rgba(7, 92, 32, 0.08),
+        0 12px 28px rgba(186, 128, 29, 0.1),
         0 0 15px rgba(186, 128, 29, 0.08);
 }
 
@@ -5382,7 +5417,7 @@ document.addEventListener("DOMContentLoaded", function () {
         #F8FAF5
     );
 
-    color: #0D7A2B;
+    color: #BA801D;
     font-size: 20px;
 
     flex-shrink: 0;
@@ -5641,7 +5676,7 @@ document.addEventListener("DOMContentLoaded", function () {
 }
 
 .news-heading-content .section-heading span {
-  color: #0D7A2B;
+  color: #9B6C14;
 }
 
 .news-heading-content p {
@@ -5678,8 +5713,8 @@ document.addEventListener("DOMContentLoaded", function () {
 }
 
 .news-view-all:hover {
-  border-color: #0D7A2B;
-  color: #0D7A2B;
+  border-color: #C6AC65;
+  color: #9B6C14;
   background: #F8FAF5;
 }
 
@@ -5694,9 +5729,9 @@ document.addEventListener("DOMContentLoaded", function () {
 .news-slider-btn {
   width: 44px;
   height: 44px;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #C6AC65;
   border-radius: 50%;
-  background: #ffffff;
+  background: #C6AC65;
   color: #17251B;
   display: flex;
   align-items: center;
@@ -5707,14 +5742,15 @@ document.addEventListener("DOMContentLoaded", function () {
 }
 
 .news-slider-btn:hover:not(:disabled) {
-  background: #0D7A2B;
-  color: #ffffff;
-  border-color: #0D7A2B;
+  background: #B5984E;
+  color: #17251B;
+  border-color: #B5984E;
 }
 
 .news-slider-btn:disabled {
+  background: #F3F4F6;
   color: #9CA3AF;
-  border-color: #F3F4F6;
+  border-color: #E5E7EB;
   cursor: not-allowed;
 }
 
@@ -5796,8 +5832,8 @@ document.addEventListener("DOMContentLoaded", function () {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: rgba(13, 122, 43, 0.88);
-  color: #FFFFFF;
+  background: rgba(198, 172, 101, 0.92);
+  color: #17251B;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -5811,7 +5847,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 .news-section .news-item:hover .ucsi-video-play-icon {
   transform: translate(-50%, -50%) scale(1.08);
-  background: #075C20;
+  background: #B5984E;
 }
 
 
@@ -5838,7 +5874,7 @@ document.addEventListener("DOMContentLoaded", function () {
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #0D7A2B;
+  color: #9B6C14;
 }
 
 .news-section .news-meta time {
@@ -5871,7 +5907,7 @@ document.addEventListener("DOMContentLoaded", function () {
   gap: 8px;
   align-self: flex-start;
   margin-top: auto;
-  color: #0D7A2B;
+  color: #9B6C14;
   font-size: 13.5px;
   font-weight: 700;
   transition: gap .25s ease, color .25s ease;
@@ -5879,7 +5915,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 .news-section .news-item:hover .news-read-link {
   gap: 13px;
-  color: #075C20;
+  color: #7E560E;
 }
 
 /* Branded frame for authentic news awaiting uploaded photographs */
@@ -5893,7 +5929,7 @@ document.addEventListener("DOMContentLoaded", function () {
   gap: 0.5rem;
   padding: 1.5rem;
   background:
-    linear-gradient(135deg, rgba(13, 122, 43, 0.06) 0%, rgba(23, 37, 27, 0.03) 100%),
+    linear-gradient(135deg, rgba(198, 172, 101, 0.08) 0%, rgba(23, 37, 27, 0.03) 100%),
     #F8FAF5;
   border-bottom: 1px solid #E5E7EB;
   text-align: center;
@@ -5916,7 +5952,7 @@ document.addEventListener("DOMContentLoaded", function () {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #0D7A2B;
+  color: #9B6C14;
 }
 
 .ucsi-photo-pending-note {
@@ -6076,8 +6112,8 @@ document.addEventListener("DOMContentLoaded", function () {
         <div class="container">
           <div class="row g-5 align-items-start">
             <div class="col-lg-5">
-              <span class="section-eyebrow text-info">Get in Touch</span>
-              <h2 class="section-heading text-white">Connect With UCSI.</h2>
+              <span class="section-eyebrow">Get in Touch</span>
+              <h2 class="section-heading">Connect With UCSI.</h2>
               <p class="mb-4 text-light opacity-75">
                 Have questions about our skill acquisition hubs, community health initiatives, or
                 volunteer membership? Send us an inquiry.
@@ -6087,28 +6123,28 @@ document.addEventListener("DOMContentLoaded", function () {
                 <li>
                   <i class="bi bi-envelope" aria-hidden="true"></i>
                   <div>
-                    <div class="small text-uppercase fw-semibold text-info">Official Email</div>
+                    <div class="small text-uppercase fw-semibold footer-contact-label">Official Email</div>
                     <a href="mailto:info@ucsi.org.ng" class="text-light">info@ucsi.org.ng</a>
                   </div>
                 </li>
                 <li>
                   <i class="bi bi-telephone" aria-hidden="true"></i>
                   <div>
-                    <div class="small text-uppercase fw-semibold text-info">Official Phone</div>
+                    <div class="small text-uppercase fw-semibold footer-contact-label">Official Phone</div>
                     <a href="tel:+2348031774446" class="text-light">+234 803 177 4446</a>
                   </div>
                 </li>
                 <li>
                   <i class="bi bi-geo-alt" aria-hidden="true"></i>
                   <div>
-                    <div class="small text-uppercase fw-semibold text-info">Office Address</div>
+                    <div class="small text-uppercase fw-semibold footer-contact-label">Office Address</div>
                     <span>B29, Circular Road, G.R.A., Zaria, Kaduna State, Nigeria.</span>
                   </div>
                 </li>
               </ul>
 
               <div>
-                <div class="small text-uppercase fw-semibold mb-2 text-info">Social Media Links</div>
+                <div class="small text-uppercase fw-semibold mb-2 footer-contact-label">Social Media Links</div>
                 <div class="d-flex gap-2">
                   <button type="button" class="footer-social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></button>
                   <button type="button" class="footer-social-btn" aria-label="Twitter"><i class="bi bi-twitter-x"></i></button>
@@ -6121,7 +6157,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <div class="col-lg-7">
               <div class="footer-contact-form-panel">
                 <h3 class="h4 font-heading mb-1">Send Us a Message</h3>
-                <p class="small text-muted mb-4">Frontend demonstration form with local validation.</p>
+                <p class="small text-muted mb-4">Send inquiries regarding programmes, partnerships, or volunteering.</p>
 
                 <div id="contact-form-feedback" class="alert d-none mb-3" role="alert" aria-live="polite"></div>
 
@@ -6206,7 +6242,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             <div class="col-md-4 col-lg-3">
               <div class="footer-col-title">Newsletter</div>
-              <p class="small text-light opacity-75 mb-3">Subscribe for prototype updates.</p>
+              <p class="small text-light opacity-75 mb-3">Subscribe for UCSI programme updates and community stories.</p>
               <form id="ucsi-newsletter-form" novalidate>
                 <div class="input-group mb-2">
                   <input type="email" id="newsletter-email" class="form-control" placeholder="Your email" required />
@@ -6221,11 +6257,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       <div class="footer-bottom-band">
         <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
-          <div>&copy; 2026 United Community Support Initiative (UCSI). Prototype Demonstration.</div>
-          <div class="d-flex gap-3">
-            <button type="button" class="footer-legal-btn" data-open-legal="privacy">Privacy Policy</button>
-            <button type="button" class="footer-legal-btn" data-open-legal="terms">Terms &amp; Conditions</button>
-          </div>
+          <div>&copy; 2026 United Community Support Initiative (UCSI). All rights reserved.</div>
         </div>
       </div>
     </footer>
@@ -6237,7 +6269,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
           <div class="modal-header border-bottom">
-            <h2 class="modal-title h5 font-heading">Join as a Member (Prototype)</h2>
+            <h2 class="modal-title h5 font-heading">Join as a Member</h2>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
@@ -6275,11 +6307,11 @@ document.addEventListener("DOMContentLoaded", function () {
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
-            <p class="small text-secondary mb-3">Demonstration pledge form (no real payment is processed).</p>
+            <p class="small text-secondary mb-3">Submit your support pledge details below to contribute toward UCSI community initiatives.</p>
             <div id="donate-feedback" class="alert d-none" role="alert"></div>
             <form id="donate-form" novalidate>
               <div class="mb-3">
-                <label class="form-label small fw-bold d-block">Sample Amount (NGN)</label>
+                <label class="form-label small fw-bold d-block">Select Amount (NGN)</label>
                 <div class="d-flex gap-2 flex-wrap">
                   <button type="button" class="btn btn-sm btn-outline-secondary donate-preset-btn" data-amount="5000">&#8358;5,000</button>
                   <button type="button" class="btn btn-sm btn-outline-secondary donate-preset-btn" data-amount="15000">&#8358;15,000</button>
@@ -6294,7 +6326,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <label for="donate-email" class="form-label small fw-bold">Supporter Email *</label>
                 <input type="email" class="form-control" id="donate-email" placeholder="supporter@example.org" required />
               </div>
-              <button type="submit" class="btn btn-primary w-100">Confirm Demonstration Pledge</button>
+              <button type="submit" class="btn btn-primary w-100">Confirm Support Pledge</button>
             </form>
           </div>
         </div>
@@ -6314,7 +6346,6 @@ document.addEventListener("DOMContentLoaded", function () {
           </div>
           <div class="modal-body" id="detailModalBody"></div>
           <div class="modal-footer border-top">
-            <span class="small text-muted me-auto">Prototype content</span>
             <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
           </div>
         </div>
@@ -6773,15 +6804,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
             return;
           }
-
-          const legalBtn = e.target.closest("[data-open-legal]");
-          if (legalBtn && detailModal && window.bootstrap) {
-            const type = legalBtn.getAttribute("data-open-legal");
-            detailKicker.textContent = "Legal Notice";
-            detailLabel.textContent = type === 'privacy' ? 'Privacy Policy' : 'Terms and Conditions';
-            detailBody.innerHTML = `<p>This homepage is a frontend prototype for United Community Support Initiative (UCSI). No personal data is transmitted or stored.</p>`;
-            window.bootstrap.Modal.getOrCreateInstance(detailModal).show();
-          }
         });
 
         // Contact form validation
@@ -6802,7 +6824,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             contactFeedback.className = "alert alert-success mb-3";
-            contactFeedback.textContent = "Thank you, " + name + ". Your message passed local validation (prototype demonstration).";
+            contactFeedback.textContent = "Thank you, " + name + ". Your inquiry has been received.";
             contactForm.reset();
           });
         }
@@ -6820,7 +6842,7 @@ document.addEventListener("DOMContentLoaded", function () {
               return;
             }
             fb.style.color = "#F5F398";
-            fb.textContent = "Subscribed successfully (prototype demo).";
+            fb.textContent = "Thank you for subscribing to UCSI updates.";
             newsletterForm.reset();
           });
         }

@@ -1,5 +1,5 @@
 :root {
-  --plum: #0D7A2B;
+  --plum: #9B6C14;
   --plum-dark: #17251B;
   --coral: #BA801D;
   --coral-light: #F5F398;
@@ -7,7 +7,7 @@
   --white: #FFFFFF;
   --ink: #17251B;
   --muted: #4B5563;
-  --green: #0D7A2B;
+  --green: #9B6C14;
   --line: #E5E7EB;
   --serif: 'Playfair Display', Georgia, serif;
   --sans: 'DM Sans', sans-serif;
@@ -69,8 +69,8 @@ body.preloader-active {
   height: 78px;
   margin: 0 auto 18px;
   border-radius: 50%;
-  background: var(--plum);
-  color: var(--white);
+  background: #C6AC65;
+  color: var(--ink);
   display: grid;
   place-items: center;
   font-size: 28px;
@@ -99,7 +99,7 @@ body.preloader-active {
   max-width: 210px;
   height: 3px;
   margin: 0 auto;
-  background: rgba(13, 122, 43, 0.14);
+  background: rgba(186, 128, 29, 0.16);
   border-radius: 2px;
   overflow: hidden;
 }
@@ -209,12 +209,13 @@ img {
 }
 
 .btn-primary {
-  background: var(--plum);
-  color: white;
+  background: #C6AC65;
+  color: var(--ink);
 }
 
 .btn-primary:hover {
-  background: #075C20;
+  background: #B5984E;
+  color: var(--ink);
   transform: translateY(-3px);
 }
 
@@ -224,8 +225,9 @@ img {
 }
 
 .btn-outline:hover {
-  background: white;
-  color: var(--plum);
+  background: #C6AC65;
+  border-color: #C6AC65;
+  color: var(--ink);
 }
 
 .btn-dark {
@@ -234,7 +236,8 @@ img {
 }
 
 .btn-dark:hover {
-  background: var(--plum);
+  background: #C6AC65;
+  color: var(--ink);
   transform: translateY(-3px);
 }
 
@@ -245,8 +248,9 @@ img {
 }
 
 .btn-plum-outline:hover {
-  background: var(--plum);
-  color: white;
+  background: #C6AC65;
+  border-color: #C6AC65;
+  color: var(--ink);
   transform: translateY(-2px);
 }
 
@@ -330,8 +334,8 @@ header.scrolled {
   width: 43px;
   height: 43px;
   border-radius: 50%;
-  background: var(--plum);
-  color: white;
+  background: #C6AC65;
+  color: var(--ink);
   display: grid;
   place-items: center;
   font-size: 18px;
@@ -383,14 +387,14 @@ header.scrolled {
 .nav-cta {
   padding: 12px 18px !important;
   border-radius: 4px;
-  background: var(--plum);
-  color: white !important;
+  background: #C6AC65;
+  color: var(--ink) !important;
 }
 
 .nav-cta:hover,
 .nav-cta.active {
-  background: #075C20;
-  color: white !important;
+  background: #B5984E;
+  color: var(--ink) !important;
 }
 
 .menu-toggle {
@@ -428,7 +432,7 @@ header.scrolled {
   width: 360px;
   height: 360px;
   border-radius: 50%;
-  border: 1px solid rgba(13, 122, 43, .10);
+  border: 1px solid rgba(186, 128, 29, .18);
   right: -140px;
   top: -130px;
   pointer-events: none;
@@ -469,7 +473,7 @@ header.scrolled {
 }
 
 .p2p-breadcrumb a:hover {
-  color: #075C20;
+  color: #7E560E;
 }
 
 .page-hero h1 {
